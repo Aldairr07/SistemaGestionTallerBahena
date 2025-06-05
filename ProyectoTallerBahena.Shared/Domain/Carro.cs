@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ProyectoTallerBahena.Shared.Domain
+{
+    public class Carro
+    {
+        public int Id { get; set; }
+        public int IdCarro { get; set; }
+        public string Modelo { get; set; }
+        public DateOnly Año { get; set; }
+		public string Marca { get; set; } 
+    }
+}

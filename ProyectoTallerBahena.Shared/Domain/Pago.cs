@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ProyectoTallerBahena.Shared.Domain
+{
+    public class Pago
+    {
+        public int Id { get; set; }
+        public decimal Monto { get; set; }
+        public decimal? Anticipo { get; set; }
+        public DateOnly FechaPago { get; set; }
+    }
+}
