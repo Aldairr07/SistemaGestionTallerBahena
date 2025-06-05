@@ -50,8 +50,9 @@ classDiagram
 	}
 
 
-	class Piezas{
+	class Producto{
 		+Id : int
+		+Categoria : CategoriaEmum
 		+Nombre : string
 		+Marca : string
 		+NombreRefaccionaria : string
