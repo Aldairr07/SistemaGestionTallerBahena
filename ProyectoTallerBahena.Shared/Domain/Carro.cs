@@ -9,7 +9,6 @@ namespace ProyectoTallerBahena.Shared.Domain
     public class Carro
     {
         public int Id { get; set; }
-        public int IdCarro { get; set; }
         public string Modelo { get; set; }
         public DateOnly Año { get; set; }
 		public string Marca { get; set; } 
