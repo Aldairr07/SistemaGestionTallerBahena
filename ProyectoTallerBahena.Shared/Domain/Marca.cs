@@ -6,12 +6,10 @@ using System.Threading.Tasks;
 
 namespace ProyectoTallerBahena.Shared.Domain
 {
-    public class Piezas
+    public class Marca
     {
         public int Id { get; set; }
-        public string Nombre { get; set; }
-        public string Marca { get; set; }
-        public string NombreRefaccionaria { get; set; }
-        public decimal Precio { get; set; }
+        public string Nombre { get; set; }  
+        public List<Producto> productos { get; set; }
     }
 }

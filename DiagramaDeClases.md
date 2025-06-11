@@ -14,6 +14,7 @@ classDiagram
 	}
 	class Carro{
 		+Id : int
+		+IdCliente : int
 		+Modelo : string
 		+Año : DateOnly
 		+Marca : string
@@ -27,6 +28,8 @@ classDiagram
 
 	class Servicio{
 		+Id : int
+		+IdCliente : int 
+		+IdCarro : int
 		+Nombre : string
 		+Descripcion : string
 		+Tipo : ServicioEnum
@@ -44,6 +47,7 @@ classDiagram
 	
 	class Pago{
 		+Id : int
+		+IdServicio : int
 		+Monto : decimal
 		+Anticipo : decimal?
 		+FechaPago : DateOnly
@@ -52,11 +56,24 @@ classDiagram
 
 	class Producto{
 		+Id : int
+		+IdServicio : int
 		+Categoria : CategoriaEmum
 		+Nombre : string
-		+Marca : string
-		+NombreRefaccionaria : string
+		+Marca : int
+		+Refaccionaria : int
 		+Precio : decimal
+	}
+	class Refaccionaria{
+		+Id : int
+		+IdProducto : int
+		+Nombre : string 
+		+Direccion : string 
+		+Telefono : int
+	}
+	class Marca{
+		+Id : int
+		+IdProducto : int
+		+Nombre : string
 	}
  }
  Cliente "1"--> "1..*" Carro : has
@@ -65,9 +82,12 @@ classDiagram
  Empleado --> GenderEnum : has
  Carro  "1" --> "1..*"Servicio : has
  Servicio --> EstatusEnum : has
- Servicio "1" --> "1..*" Piezas : has
+ Servicio "1" --> "1..*" Producto : has
  Servicio --> ServicioEnum : has
  Servicio "1"--> "1..*" Pago : has 
+ Producto --> CategoriaEnum : has
+ Producto "1"--> "1..*"Marca : has
+ Producto "1"--> "1..*" Refaccionaria : has
    namespace TallerMecanicoBahena.Shared.Enums {
 	class GenderEnum {
 			<<enumeration>>
@@ -88,6 +108,20 @@ classDiagram
 		Espera : 0
 		Servicio : 1
 		Terminado : 2
+	}
+	class CategoriaEnum{
+		<<enumeration>>
+		Motor : 0
+		Suspension : 1
+		Direccion : 2
+		Carburacion : 3
+		Diferencial : 4
+		Encendido : 5
+		Enfriamiento : 6
+		Frenos : 7
+		Fuel Injection : 8
+		Transmision : 9
+		Miscelaneos : 10
 	}
  }
 
