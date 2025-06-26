@@ -13,11 +13,14 @@ namespace ProyectoTallerBahena.Shared.Domain
         public string Nombre { get; set; }
         public CategoriaEnum Categoria { get; set; }
         public decimal Precio { get; set; }
-        public int IdServicio { get; set; } 
-        public Servicio Servicio {  get; set; }
-        public int IdMarca {  get; set; }
+
+        public int IdMarca { get; set; }
         public Marca Marca { get; set; }
+
         public int IdRefaccionaria { get; set; }
         public Refaccionaria Refaccionaria { get; set; }
+
+        public List<ServicioProducto> ServicioProductos { get; set; } = new();
     }
 }
+

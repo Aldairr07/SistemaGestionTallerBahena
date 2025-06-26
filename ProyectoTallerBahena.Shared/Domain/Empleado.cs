@@ -15,3 +15,4 @@ namespace ProyectoTallerBahena.Shared.Domain
         public GeneroEnum Sexo { get; set; }
     }
 }
+

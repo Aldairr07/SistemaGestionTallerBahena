@@ -14,21 +14,25 @@ namespace ProyectoTallerBahena.Shared.Domain
         public string Descripcion { get; set; }
         public ServicioEnum Tipo { get; set; }
         public EstatusEnum Estatus { get; set; }
-        public List<Producto> PiezasUtilizadas { get; set; }
+
         public DateOnly FechaAgendada { get; set; }
         public DateOnly FechaInicio { get; set; }
         public DateOnly FechaConclusion { get; set; }
         public DateOnly? ProximoServicio { get; set; }
         public DateOnly FechaEntrega { get; set; }
+
         public decimal PrecioServicio { get; set; }
         public decimal PrecioTotal { get; set; }
         public decimal? Adeudo { get; set; }
+
         public int IdCliente { get; set; }
         public Cliente Cliente { get; set; }
+
         public int IdCarro { get; set; }
         public Carro Carro { get; set; }
-        public List<Producto> Productos { get; set; }
-        public List<Pago> Pagos { get; set; }
-    }
 
+        public List<ServicioProducto> ServicioProductos { get; set; } = new();
+        public List<Pago> Pagos { get; set; } = new();
+    }
 }
+

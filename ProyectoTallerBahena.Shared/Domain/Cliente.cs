@@ -19,3 +19,4 @@ namespace ProyectoTallerBahena.Shared.Domain
         public List<Servicio> Servicios { get; set; }
     }
 }
+

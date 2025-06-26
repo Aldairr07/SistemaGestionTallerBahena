@@ -1,0 +1,50 @@
+﻿using Microsoft.Extensions.Logging;
+using Microsoft.EntityFrameworkCore;
+using ProyectoTallerBahena.App.Contracts.Repositories;
+using ProyectoTallerBahena.App.Contracts.Services;
+using ProyectoTallerBahena.App.Data;
+using ProyectoTallerBahena.App.Repositories;
+using ProyectoTallerBahena.App.Services;
+
+namespace ProyectoTallerBahena.App
+{
+    public static class MauiProgram
+    {
+        public static MauiApp CreateMauiApp()
+        {
+            var builder = MauiApp.CreateBuilder();
+            builder
+                .UseMauiApp<App>()
+                .ConfigureFonts(fonts =>
+                {
+                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                });
+
+            builder.Services.AddDbContext<TallerDbContext>(options =>
+                options.UseSqlite("Filename=taller.db"));
+
+            // Repos
+            builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
+            builder.Services.AddScoped<ICarroRepository, CarroRepository>();
+            builder.Services.AddScoped<IEmpleadoRepository, EmpleadoRepository>();
+            builder.Services.AddScoped<IServicioRepository, ServicioRepository>();
+            builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
+            builder.Services.AddScoped<IMarcaRepository, MarcaRepository>();
+            builder.Services.AddScoped<IRefaccionariaRepository, RefaccionariaRepository>();
+            builder.Services.AddScoped<IPagoRepository, PagoRepository>();
+            builder.Services.AddScoped<IServicioProductoRepository, ServicioProductoRepository>();
+
+            // Servicios
+            builder.Services.AddScoped<IClienteService, ClienteService>();
+            builder.Services.AddScoped<ICarroService, CarroService>();
+            builder.Services.AddScoped<IEmpleadoService, EmpleadoService>();
+            builder.Services.AddScoped<IServicioService, ServicioService>();
+            builder.Services.AddScoped<IProductoService, ProductoService>();
+            builder.Services.AddScoped<IMarcaService, MarcaService>();
+            builder.Services.AddScoped<IRefaccionariaService, RefaccionariaService>();
+            builder.Services.AddScoped<IPagoService, PagoService>();
+
+            return builder.Build();
+        }
+    }
+}
