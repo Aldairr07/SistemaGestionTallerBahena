@@ -1,8 +1,8 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using Microsoft.AspNetCore.Components.WebView.Maui;
 using Microsoft.EntityFrameworkCore;
 using ProyectoTallerBahena.App.Contracts.Repositories;
 using ProyectoTallerBahena.App.Contracts.Services;
-using ProyectoTallerBahena.App.Data;
+using TallerMecanicoBahena.App.Data;
 using ProyectoTallerBahena.App.Repositories;
 using ProyectoTallerBahena.App.Services;
 
@@ -13,6 +13,7 @@ namespace ProyectoTallerBahena.App
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
+
             builder
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>
@@ -20,10 +21,17 @@ namespace ProyectoTallerBahena.App
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 });
 
-            builder.Services.AddDbContext<TallerDbContext>(options =>
-                options.UseSqlite("Filename=taller.db"));
+            builder.Services.AddMauiBlazorWebView();
+#if DEBUG
+            builder.Services.AddBlazorWebViewDeveloperTools();
+#endif
 
-            // Repos
+            // Configuración del DbContext con SQLite
+            var dbPath = Path.Combine(FileSystem.AppDataDirectory, "taller.db");
+            builder.Services.AddDbContext<TallerDbContext>(options =>
+                options.UseSqlite($"Data Source={dbPath}"));
+
+            // Repositorios
             builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
             builder.Services.AddScoped<ICarroRepository, CarroRepository>();
             builder.Services.AddScoped<IEmpleadoRepository, EmpleadoRepository>();
@@ -43,6 +51,7 @@ namespace ProyectoTallerBahena.App
             builder.Services.AddScoped<IMarcaService, MarcaService>();
             builder.Services.AddScoped<IRefaccionariaService, RefaccionariaService>();
             builder.Services.AddScoped<IPagoService, PagoService>();
+            builder.Services.AddScoped<IServicioProductoService, ServicioProductoService>();
 
             return builder.Build();
         }
