@@ -15,8 +15,9 @@ namespace ProyectoTallerBahena.Shared.Domain
         public string? RFC { get; set; }
         public DateTime FechaNacimiento { get; set; }
 
-        public List<Carro> Carros { get; set; }
-        public List<Servicio> Servicios { get; set; }
+        public List<Carro>? Carros { get; set; }
+        public List<Servicio>? Servicios { get; set; }
+        public List<Pago>? Pagos { get; set; }
     }
 }
 

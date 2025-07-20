@@ -9,7 +9,7 @@ namespace ProyectoTallerBahena.App.Contracts.Repositories
 {
     public interface IMarcaRepository
     {
-        Task<List<Marca>> GetAllAsync();
+        Task<IEnumerable<Marca>> GetAllAsync();
         Task<Marca?> GetByIdAsync(int id);
         Task AddAsync(Marca marca);
         Task UpdateAsync(Marca marca);

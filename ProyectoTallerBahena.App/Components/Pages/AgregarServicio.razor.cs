@@ -1,0 +1,41 @@
+﻿using Microsoft.AspNetCore.Components;
+using ProyectoTallerBahena.App.Contracts.Services;
+using ProyectoTallerBahena.Shared.Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ProyectoTallerBahena.App.Components.Pages
+{
+    public partial class AgregarServicio
+    {
+        [SupplyParameterFromForm]
+        public Servicio Servicio { get; set; }
+        [Inject]
+        public IServicioService ServicioService { get; set; }
+        [Inject]
+        public IClienteService ClienteService { get; set; }
+        public List<Cliente> Clientes { get; set; } = [];
+        protected string Message = string.Empty;
+        protected bool IsSaved = false;
+
+        protected override void OnInitialized()
+        {
+            this.Servicio ??= new ();
+        }
+
+        private async Task OnSubmit()
+        {
+            await ServicioService.CrearServicioAsync(this.Servicio);
+            this.Message = "Agregado";
+            this.IsSaved = true;
+        }
+        protected override async Task OnInitializedAsync()
+        {
+            this.Clientes = (await ClienteService.ObtenerClientesAsync()).ToList();
+        }
+
+    }
+}

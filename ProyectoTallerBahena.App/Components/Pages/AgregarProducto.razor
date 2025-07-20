@@ -1,0 +1,79 @@
+﻿@using ProyectoTallerBahena.Shared.Enums
+@page "/agregarproducto"
+<h3>AgregarProducto</h3>
+
+@if (!this.IsSaved)
+{
+             <EditForm method="post" Model="Producto" OnSubmit="OnSubmit" Enhance FormName="AgregarProducto">
+                <div class="row mb-3">
+                    <label for="name" class="col-form-label col-md-3"> Nombre </label>
+                    <div class="col-md-8">
+                        <InputText id="Nombre" class="form-control col-md-8"
+                                   @bind-Value="@Producto.Nombre" placeholder="Introduce el nombre del producto"></InputText>
+                    </div>
+                </div>
+                    <div class="row col-md-8">
+                        <label for="name" class="col-form-label col-md-3"> Categoria </label>
+                            <InputSelect id="categoria" class="form-select col-md-1" @bind-Value="@this.Producto.Categoria">
+                                <option value="@CategoriaEnum.Encendido">Encendido</option>
+                                <option value="@CategoriaEnum.Suspension">Suspensión</option>
+                                <option value="@CategoriaEnum.Carburacion">Carburación</option>
+                                <option value="@CategoriaEnum.Motor">Motor</option>
+                                <option value="@CategoriaEnum.Direccion">Dirección</option>
+                                <option value="@CategoriaEnum.Diferencial">Diferencial</option>
+                                <option value="@CategoriaEnum.Enfriamiento">Enfriamiento</option>
+                                <option value="@CategoriaEnum.Frenos">Frenos</option>
+                                <option value="@CategoriaEnum.FuelInjection">Fuel Injectión</option>
+                                <option value="@CategoriaEnum.Transmision">Transmisión</option>
+                                <option value="@CategoriaEnum.Miscelaneos">Miscelaneos</option>
+                            </InputSelect>
+                    </div>
+
+
+                  <div class="row mb-3">
+                     <label for="latitud" class="col-form-label col-md-3"> Precio </label>
+                     <div class="col-md-8">
+                        <InputNumber id="precio" class="form-control col-md-8"
+                             @bind-Value="@Producto.Precio" placeholder="Introduce el precio del producto"></InputNumber>
+                     </div>
+                  </div>
+                    <div class="row mb-3">
+                        <label for="marca" class="col-form-label col-md-3"> Marca del producto </label>
+                        <div class="col-md-8">
+                            <InputSelect id="marcacategoria" class="form-control col-md-8"
+                                         @bind-Value="@Producto.IdMarca">
+                                @foreach (var marca in this.Marcas)
+                                {
+                                    <option value="@marca.Id">
+                                        @marca.Nombre
+                                    </option>
+                                }
+                            </InputSelect>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label for="refaccionaria" class="col-form-label col-md-3"> Refaccionaria del producto </label>
+                        <div class="col-md-8">
+                            <InputSelect id="refaccionaria" class="form-control col-md-8"
+                                         @bind-Value="@Producto.IdRefaccionaria">
+                                @foreach (var refaccionaria in this.Refaccionarias)
+                                {
+                                    <option value="@refaccionaria.Id">
+                                        @refaccionaria.Nombre
+                                    </option>
+                                }
+                            </InputSelect>
+                        </div>
+                    </div>
+
+
+
+                <div>
+                    <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
+                </div>
+
+
+             </EditForm>
+
+
+}

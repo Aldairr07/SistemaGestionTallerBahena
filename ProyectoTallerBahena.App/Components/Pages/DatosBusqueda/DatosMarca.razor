@@ -1,0 +1,19 @@
+﻿@page "/marcas/detalles/{Id:int}"
+
+<h3 class="mb-4">Detalles de la Marca</h3>
+
+@if (Marca is null)
+{
+        <p>Cargando información...</p>
+}
+else
+{
+        <div class="card shadow p-4">
+            <div class="mb-3">
+                <strong>Nombre:</strong> @Marca.Nombre
+            </div>
+
+            <button class="btn btn-secondary" @onclick="Volver">Volver</button>
+            <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>
+        </div>
+}

@@ -1,0 +1,70 @@
+﻿@page "/agregarcliente"
+<h3>Agregar Cliente</h3>
+
+@if(!this.IsSaved)
+{
+     <EditForm method="post" Model="Cliente" OnSubmit="OnSubmit" Enhance FormName="AgregarCliente">
+        <div class="row mb-3">
+            <label for="name" class="col-form-label col-md-3"> Nombre </label>
+            <div class="col-md-8">
+                <InputText id="Nombre" class="form-control col-md-8"
+                           @bind-Value="@Cliente.Nombre" placeholder="Introduce El Nombre"></InputText>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="name" class="col-form-label col-md-3"> Teléfono </label>
+            <div class="col-md-8">
+                <InputText id="telefono" class="form-control col-md-8"
+                           @bind-Value="@Cliente.Telefono" placeholder="Introduce el número de teléfono"></InputText>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="name" class="col-form-label col-md-3"> Correo electrónico </label>
+            <div class="col-md-8">
+                <InputText id="email" class="form-control col-md-8"
+                           @bind-Value="@Cliente.Email" placeholder="Introduce el correo electrónico "></InputText>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="name" class="col-form-label col-md-3"> RFC </label>
+            <div class="col-md-8">
+                <InputText id="rfc" class="form-control col-md-8"
+                           @bind-Value="@Cliente.RFC" placeholder="Introduce el RFC "></InputText>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="fechanacimiento" class="col-form-label col-md-3"> Fecha de nacimiento </label>
+            <div class="col-md-8">
+                <InputDate id="fechanacimiento" class="form-control col-md-8" @bind-Value="@Cliente.FechaNacimiento" placeholder="Introduce la fecha de nacimiento">
+                </InputDate>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="name" class="col-form-label col-md-3"> Modelo </label>
+            <div class="col-md-8">
+                <InputText id="modelo" class="form-control col-md-8"
+                           @bind-Value="@Carro.Modelo" placeholder="Introduce el modelo del carro "></InputText>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="añocarro" class="col-form-label col-md-3"> Año</label>
+            <div class="col-md-8">
+                <InputDate id="añocarro" class="form-control col-md-8" @bind-Value="@Carro.Año" placeholder="Introduce el año del carro">
+                </InputDate>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="name" class="col-form-label col-md-3"> Marca </label>
+            <div class="col-md-8">
+                <InputText id="marca" class="form-control col-md-8"
+                           @bind-Value="@Carro.Marca" placeholder="Introduce la marca del carro "></InputText>
+            </div>
+        </div>
+        <div>
+            <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
+        </div>
+
+
+     </EditForm>
+
+}

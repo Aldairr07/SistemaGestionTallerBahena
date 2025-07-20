@@ -8,11 +8,11 @@ namespace ProyectoTallerBahena.Shared.Domain
 {
     public class ServicioProducto
     {
-        public int ServicioId { get; set; }
-        public Servicio Servicio { get; set; }
+        public int? ServicioId { get; set; }
+        public Servicio? Servicio { get; set; }
 
-        public int ProductoId { get; set; }
-        public Producto Producto { get; set; }
+        public int? ProductoId { get; set; }
+        public Producto? Producto { get; set; }
 
         public int Cantidad { get; set; }
         public decimal PrecioUnitario { get; set; }

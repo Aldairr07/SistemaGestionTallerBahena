@@ -1,0 +1,35 @@
+﻿@page "/agregarcarro"
+<h3>Agregar Carro</h3>
+
+@if (!this.IsSaved)
+{
+    <EditForm method="post" Model="Carro" OnSubmit="OnSubmit" Enhance FormName="AgregarCarro">
+        <div class="row mb-3">
+            <label for="name" class="col-form-label col-md-3"> Modelo </label>
+            <div class="col-md-8">
+                <InputText id="modelo" class="form-control col-md-8"
+                           @bind-Value="@Carro.Modelo" placeholder="Introduce el modelo del carro "></InputText>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="añocarro" class="col-form-label col-md-3"> Año</label>
+            <div class="col-md-8">
+                <InputDate id="añocarro" class="form-control col-md-8" @bind-Value="@Carro.Año" placeholder="Introduce el año del carro">
+                </InputDate>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="name" class="col-form-label col-md-3"> Marca </label>
+            <div class="col-md-8">
+                <InputText id="marca" class="form-control col-md-8"
+                           @bind-Value="@Carro.Marca" placeholder="Introduce la marca del carro "></InputText>
+            </div>
+        </div>
+        <div>
+            <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
+        </div>
+
+
+    </EditForm>
+
+}

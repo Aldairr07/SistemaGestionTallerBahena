@@ -3,3 +3,35 @@
 <h1>Hello, world!</h1>
 
 Welcome to your new app.
+
+<h3>Eliminar Base de Datos</h3>
+
+<p>@mensaje</p>
+
+<button @onclick="EliminarBaseDeDatos">Eliminar taller.db</button>
+
+@code {
+    string mensaje = "";
+
+    private void EliminarBaseDeDatos()
+    {
+        try
+        {
+            var dbPath = Path.Combine(FileSystem.AppDataDirectory, "taller.db");
+
+            if (File.Exists(dbPath))
+            {
+                File.Delete(dbPath);
+                mensaje = "✅ Base de datos eliminada correctamente.";
+            }
+            else
+            {
+                mensaje = "⚠️ La base de datos no existe.";
+            }
+        }
+        catch (Exception ex)
+        {
+            mensaje = $"❌ Error al eliminar la base de datos: {ex.Message}";
+        }
+    }
+}

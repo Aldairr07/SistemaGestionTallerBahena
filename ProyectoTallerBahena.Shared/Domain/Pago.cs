@@ -12,8 +12,10 @@ namespace ProyectoTallerBahena.Shared.Domain
         public decimal Monto { get; set; }
         public decimal? Anticipo { get; set; }
         public DateOnly FechaPago { get; set; }
-        public int IdServicio { get; set; }
-        public Servicio Servicio { get; set; }
+        public int? IdServicio { get; set; }
+        public Servicio? Servicio { get; set; }
+        public int? IdCliente { get; set; }
+        public Cliente Cliente { get; set; }    
     }
 }
 

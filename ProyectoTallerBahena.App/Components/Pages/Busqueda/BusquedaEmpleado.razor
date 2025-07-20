@@ -1,0 +1,40 @@
+﻿@page "/empleados"
+
+
+
+<h3 class="mb-4">Listado de Empleados</h3>
+
+@if (Empleados is null)
+{
+    <p>Cargando Empleados...</p>
+}
+else if (Empleados.Count == 0)
+{
+    <p>No hay empleados registrados.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var empleados in Empleados)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm rounded">
+                    <div class="card-body">
+                        <h5 class="card-title">@empleados.Nombre</h5>
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <button class="btn btn-primary"
+                                    @onclick="@(() => IrADetalles(empleados.Id))">
+                                Detalles
+                            </button>
+                            <button class="btn btn-warning"
+                                    @onclick="@(() => IrAEditar(empleados.Id))">
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

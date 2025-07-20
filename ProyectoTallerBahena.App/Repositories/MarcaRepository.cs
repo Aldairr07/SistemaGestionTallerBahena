@@ -15,7 +15,7 @@ namespace ProyectoTallerBahena.App.Repositories
         private readonly TallerDbContext _context;
         public MarcaRepository(TallerDbContext context) => _context = context;
 
-        public async Task<List<Marca>> GetAllAsync() => await _context.Marcas.ToListAsync();
+        public async Task<IEnumerable<Marca>> GetAllAsync() => await _context.Marcas.ToListAsync();
         public async Task<Marca?> GetByIdAsync(int id) => await _context.Marcas.FindAsync(id);
         public async Task AddAsync(Marca marca) { _context.Marcas.Add(marca); await _context.SaveChangesAsync(); }
         public async Task UpdateAsync(Marca marca) { _context.Marcas.Update(marca); await _context.SaveChangesAsync(); }

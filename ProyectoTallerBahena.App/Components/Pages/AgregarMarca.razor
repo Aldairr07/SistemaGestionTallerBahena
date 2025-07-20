@@ -1,0 +1,24 @@
+﻿@page "/agregarmarca"
+
+<h3>Agregar Marca</h3>
+
+@if(!this.IsSaved)
+{
+    <EditForm method="post" Model="Marca" OnSubmit="OnSubmit" Enhance FormName="AgregarMarca">
+
+        <div class="row mb-3">
+            <label for="name" class="col-form-label col-md-3"> Nombre </label>
+            <div class="col-md-8">
+                <InputText id="Nombre" class="form-control col-md-8"
+                           @bind-Value="@Marca.Nombre" placeholder="Introduce El Nombre"></InputText>
+            </div>
+        </div>
+        <div>
+            <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
+        </div>
+
+    
+    </EditForm>
+
+
+}

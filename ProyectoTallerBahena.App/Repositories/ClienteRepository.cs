@@ -29,15 +29,17 @@ namespace ProyectoTallerBahena.App.Repositories
             return await _context.Clientes.FindAsync(id);
         }
 
-        public async Task AddAsync(Cliente cliente)
+        public async Task<Cliente>AddAsync(Cliente cliente)
         {
-            _context.Clientes.Add(cliente);
+            var addcli = _context.Clientes.Add(cliente);
             await _context.SaveChangesAsync();
+            return addcli.Entity;
+
         }
 
         public async Task UpdateAsync(Cliente cliente)
         {
-            _context.Clientes.Update(cliente);
+           _context.Clientes.Update(cliente);
             await _context.SaveChangesAsync();
         }
 

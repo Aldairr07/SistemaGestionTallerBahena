@@ -28,9 +28,9 @@ namespace ProyectoTallerBahena.App.Services
             return await _clienteRepository.GetByIdAsync(id);
         }
 
-        public async Task CrearClienteAsync(Cliente cliente)
+        public  Task<Cliente> CrearClienteAsync(Cliente cliente)
         {
-            await _clienteRepository.AddAsync(cliente);
+           return _clienteRepository.AddAsync(cliente);
         }
 
         public async Task ActualizarClienteAsync(Cliente cliente)

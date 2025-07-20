@@ -1,0 +1,68 @@
+﻿@page "/agregarpago"
+
+<h3>Agregar Pago</h3>
+
+
+@if(!this.IsSaved)
+{
+        <EditForm method="post" Model="Pago" OnSubmit="OnSubmit" Enhance FormName="AgregarMarca">
+
+                 <div class="row mb-3">
+                     <label for="monto" class="col-form-label col-md-3"> Monto a pagar </label>
+                       <div class="col-md-8">
+                            <InputNumber id="monto" class="form-control col-md-8"
+                                 @bind-Value="@Pago.Monto" placeholder="Introduce el precio del monto"></InputNumber>
+                       </div>
+                 </div>
+
+                     <div class="row mb-3">
+                         <label for="anticipo" class="col-form-label col-md-3"> Anticipo </label>
+                           <div class="col-md-8">
+                                <InputNumber id="anticipo" class="form-control col-md-8"
+                                     @bind-Value="@Pago.Anticipo" placeholder="Introduce el precio del anticipo"></InputNumber>
+                           </div>
+                     </div>
+                   <div class="row mb-3">
+                            <label for="fechapago" class="col-form-label col-md-3"> Fecha de pago </label>
+                            <div class="col-md-8">
+                                <InputDate id="fechapago" class="form-control col-md-8" @bind-Value="@Pago.FechaPago" placeholder="Introduce la fecha del pago">
+                               </InputDate>
+                            </div>
+                 </div>
+                  <div class="row mb-3">
+                       <label for="servicio" class="col-form-label col-md-3"> Servicio </label>
+                          <div class="col-md-8">
+                               <InputSelect id="servicio" class="form-control col-md-8"
+                                             @bind-Value="@Pago.IdServicio">
+                                        @foreach (var servicio in this.Servicio)
+                                        {
+                                              <option value="@servicio.Id">
+                                                @servicio.Nombre
+                                               </option>
+                                        }
+                                </InputSelect>
+                            </div>
+                  </div>
+                    <div class="row mb-3">
+                        <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
+                        <div class="col-md-8">
+                            <InputSelect id="cliente" class="form-control col-md-8"
+                                         @bind-Value="@Pago.IdCliente">
+                                @foreach (var cliente in this.Clientes)
+                                {
+                                    <option value="@cliente.Id">
+                                        @cliente.Nombre
+                                    </option>
+                                }
+                            </InputSelect>
+                        </div>
+                    </div>
+
+             <div>
+                <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
+            </div>
+
+
+        </EditForm>
+
+}

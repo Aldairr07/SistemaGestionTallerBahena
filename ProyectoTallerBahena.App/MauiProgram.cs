@@ -53,7 +53,15 @@ namespace ProyectoTallerBahena.App
             builder.Services.AddScoped<IPagoService, PagoService>();
             builder.Services.AddScoped<IServicioProductoService, ServicioProductoService>();
 
-            return builder.Build();
+            var app = builder.Build();
+
+            // ✅ Crear la base de datos SQLite si no existe
+            using var scope = app.Services.CreateScope();
+            var context = scope.ServiceProvider.GetRequiredService<TallerDbContext>();
+            context.Database.EnsureCreated();
+
+            return app;
+
         }
     }
 }

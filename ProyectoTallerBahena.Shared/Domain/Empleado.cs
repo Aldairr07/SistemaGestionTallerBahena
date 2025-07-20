@@ -11,7 +11,7 @@ namespace ProyectoTallerBahena.Shared.Domain
     {
         public int Id { get; set; }
         public string Nombre { get; set; }
-        public DateOnly FechaNacimiento { get; set; }
+        public DateOnly? FechaNacimiento { get; set; }
         public GeneroEnum Sexo { get; set; }
     }
 }

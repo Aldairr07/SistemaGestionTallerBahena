@@ -1,0 +1,128 @@
+﻿@using ProyectoTallerBahena.Shared.Enums
+@page "/agregarservicios"
+
+<h3>Agregar Servicio</h3>
+
+@if(!this.IsSaved)
+{
+    <EditForm method="post" Model="Servicio" OnSubmit="OnSubmit" Enhance FormName="Agregarservicio">
+        <div class="row mb-3">
+            <label for="name" class="col-form-label col-md-3"> Nombre de servicio </label>
+            <div class="col-md-8">
+                <InputText id="Nombre" class="form-control col-md-8"
+                           @bind-Value="@Servicio.Nombre" placeholder="Introduce el Nombre"></InputText>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="descripcion" class="col-form-label col-md-3"> Descripción del servicio realizado </label>
+            <div class="col-md-8">
+                <InputText id="descripcion" class="form-control col-md-8"
+                           @bind-Value="@Servicio.Descripcion" placeholder="Servicio realizado"></InputText>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="clie" class="col-form-label col-md-3"> Cliente </label>
+            <div class="col-md-8">
+                <InputSelect id="clientes" class="form-control col-md-8"
+                             @bind-Value="@Servicio.IdCliente">
+                    @foreach (var clientes in this.Clientes)
+                    {
+                        <option value="@clientes.Id">
+                            @clientes.Nombre
+                        </option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <InputRadioGroup Name="tipoRadioGroup" @bind-Value="@Servicio.Tipo">
+                <label class="col-form-label col-md-3">Tipo de servicio</label>
+                <div class="col-md-3">
+                    @foreach (var ser in (ServicioEnum[])Enum.GetValues(typeof(ServicioEnum)))
+                    {
+                        <InputRadio Name="tipoRadioGroup" Value="ser" class="form-check-input" />
+                        <label class="form-check-label">@ser</label>
+                        <br />
+                    }
+                </div>
+            </InputRadioGroup>
+        </div>
+        <div class="row mb-3">
+            <label for="fechaagenda" class="col-form-label col-md-3"> Fecha de agenda </label>
+            <div class="col-md-8">
+                <InputDate id="fechaagenda" class="form-control col-md-8" @bind-Value="@Servicio.FechaAgendada" placeholder="Introduce la fecha agendada">
+                </InputDate>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="fechainicio" class="col-form-label col-md-3"> Fecha de inicio de servicio </label>
+            <div class="col-md-8">
+                <InputDate id="fechainicio" class="form-control col-md-8" @bind-Value="@Servicio.FechaInicio" placeholder="Introduce la fecha de inicio del servicio">
+                </InputDate>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="fechaconclusion" class="col-form-label col-md-3"> Fecha de conslusión de servicio </label>
+            <div class="col-md-8">
+                <InputDate id="fechaconclusion" class="form-control col-md-8" @bind-Value="@Servicio.FechaConclusion" placeholder="Introduce la fecha de conslusión del servicio">
+                </InputDate>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="proximoservicio" class="col-form-label col-md-3"> Fecha del próximo servicio </label>
+            <div class="col-md-8">
+                <InputDate id="proximoservicio" class="form-control col-md-8" @bind-Value="@Servicio.ProximoServicio" placeholder="Introduce la fecha del próximo servicio">
+                </InputDate>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="fechaentrega" class="col-form-label col-md-3"> Fecha de entrega </label>
+            <div class="col-md-8">
+                <InputDate id="fechaconclusion" class="form-control col-md-8" @bind-Value="@Servicio.FechaEntrega" placeholder="Introduce la fecha de entrega">
+                </InputDate>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <InputRadioGroup Name="statusRadioGroup" @bind-Value="@Servicio.Estatus">
+                <label class="col-form-label col-md-3">Estatus</label>
+                <div class="col-md-3">
+                    @foreach (var est in (EstatusEnum[])Enum.GetValues(typeof(EstatusEnum)))
+                    {
+                        <InputRadio Name="statusRadioGroup" Value="est" class="form-check-input" />
+                        <label class="form-check-label">@est</label>
+                        <br />
+                    }
+                </div>
+            </InputRadioGroup>
+        </div>
+
+        <div class="row mb-3">
+            <label for="precioservicio" class="col-form-label col-md-3"> Precio del servicio realizado </label>
+            <div class="col-md-8">
+                <InputNumber id="precioservicio" class="form-control col-md-8"
+                             @bind-Value="@Servicio.PrecioServicio" placeholder="Introduce el precio del servicio realizado"></InputNumber>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="total" class="col-form-label col-md-3"> Precio total </label>
+            <div class="col-md-8">
+                <InputNumber id="total" class="form-control col-md-8"
+                             @bind-Value="@Servicio.PrecioTotal" placeholder="Introduce el total "></InputNumber>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="adeudo" class="col-form-label col-md-3"> Adeudo </label>
+            <div class="col-md-8">
+                <InputNumber id="adeudo" class="form-control col-md-8"
+                             @bind-Value="@Servicio.Adeudo" placeholder="Introduce el adeudo "></InputNumber>
+            </div>
+        </div>
+          <div>
+             <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
+          </div>
+
+
+    </EditForm>
+}

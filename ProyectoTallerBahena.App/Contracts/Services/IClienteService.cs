@@ -11,7 +11,7 @@ namespace ProyectoTallerBahena.App.Contracts.Services
     {
         Task<List<Cliente>> ObtenerClientesAsync();
         Task<Cliente?> ObtenerClientePorIdAsync(int id);
-        Task CrearClienteAsync(Cliente cliente);
+        Task <Cliente>CrearClienteAsync(Cliente cliente);
         Task ActualizarClienteAsync(Cliente cliente);
         Task EliminarClienteAsync(int id);
     }

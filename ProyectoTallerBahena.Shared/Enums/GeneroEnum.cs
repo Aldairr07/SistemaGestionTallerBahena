@@ -8,7 +8,7 @@ namespace ProyectoTallerBahena.Shared.Enums
 {
     public enum GeneroEnum
     {
-        PrefieroNoDecirlo = 0,
+        Otro = 0,
         Hombre = 1,
         Mujer = 2
     }

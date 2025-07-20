@@ -18,7 +18,7 @@ namespace ProyectoTallerBahena.App.Services
             _repo = repo;
         }
 
-        public Task<List<Marca>> ObtenerMarcasAsync() => _repo.GetAllAsync();
+        public Task<IEnumerable<Marca>> ObtenerMarcasAsync() => _repo.GetAllAsync();
 
         public Task<Marca?> ObtenerMarcaPorIdAsync(int id) => _repo.GetByIdAsync(id);
 
