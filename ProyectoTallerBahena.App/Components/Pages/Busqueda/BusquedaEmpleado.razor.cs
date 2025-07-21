@@ -18,7 +18,13 @@ namespace ProyectoTallerBahena.App.Components.Pages.Busqueda
 
         [Inject]
         public NavigationManager Navigation { get; set; }
+        protected string Busqueda { get; set; } = string.Empty;
 
+        protected List<Empleado> EmpleadosFiltrados => string.IsNullOrWhiteSpace(Busqueda)
+            ? Empleados
+            : Empleados
+                .Where(e => e.Nombre.Contains(Busqueda, StringComparison.OrdinalIgnoreCase))
+                .ToList();
         protected override async Task OnInitializedAsync()
         {
             Empleados = (await EmpleadoService.ObtenerEmpleadosAsync()).ToList();

@@ -1,0 +1,42 @@
+﻿using Microsoft.AspNetCore.Components;
+using ProyectoTallerBahena.App.Contracts.Services;
+using ProyectoTallerBahena.Shared.Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
+{
+    public partial class DatosServicios
+    {
+        [Parameter]
+        public int Id { get; set; }
+
+        [Inject]
+        public IServicioService ServicioService { get; set; }
+
+        [Inject]
+        public NavigationManager Navigation { get; set; }
+
+        protected Servicio Servicio { get; set; }
+        protected override async Task OnInitializedAsync()
+        {
+            Servicio = await ServicioService.ObtenerServicioPorIdAsync(Id);
+        }
+
+        protected void Volver()
+        {
+            Navigation.NavigateTo("/servicios");
+        }
+        protected async Task Eliminar()
+        {
+            await ServicioService.EliminarServicioAsync(Id);
+            Navigation.NavigateTo("/servicios");
+        }
+
+
+
+    }
+}

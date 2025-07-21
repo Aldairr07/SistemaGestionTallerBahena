@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
+using ProyectoTallerBahena.App.Contracts.Services;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
 using System.Collections.Generic;
@@ -14,6 +15,9 @@ namespace ProyectoTallerBahena.App.Components.Pages
         public Carro Carro { get; set; }
         [Inject]
         public ICarroService CarroService { get; set; }
+        [Inject]    
+        public IClienteService ClienteService { get; set; }
+        public List<Cliente> Cliente { get; set; } = [];
         protected string Message = string.Empty;
         protected bool IsSaved = false;
 
@@ -28,6 +32,9 @@ namespace ProyectoTallerBahena.App.Components.Pages
             this.Message = "GUARDADO CON EXITO";
             this.IsSaved = true;
         }
-
+        protected override async Task OnInitializedAsync()
+        {
+            this.Cliente = (await ClienteService.ObtenerClientesAsync()).ToList();
+        }
     }
 }

@@ -1,0 +1,43 @@
+﻿@page "/clientes"
+
+<h3 class="mb-4">Listado de Clientes</h3>
+
+<input class="form-control mb-3"
+       placeholder="Buscar por nombre..."
+       @bind="Busqueda"
+       @bind:event="oninput" />
+
+@if (Clientes is null)
+{
+    <p>Cargando Clientes...</p>
+}
+else if (ClientesFiltrados.Count == 0)
+{
+    <p>No hay clientes que coincidan con la búsqueda.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var clientes in ClientesFiltrados)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm rounded">
+                    <div class="card-body">
+                        <h5 class="card-title">@clientes.Nombre</h5>
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <button class="btn btn-primary"
+                                    @onclick="@(() => IrADetalles(clientes.Id))">
+                                Detalles
+                            </button>
+                            <button class="btn btn-warning"
+                                    @onclick="@(() => IrAEditar(clientes.Id))">
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

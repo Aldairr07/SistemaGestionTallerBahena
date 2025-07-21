@@ -1,0 +1,26 @@
+﻿@page "/carros/detalles/{Id:int}"
+
+<h3 class="mb-4">Detalles de los Carros</h3>
+
+@if (Carro is null)
+{
+            <p>Cargando información...</p>
+}
+else
+{
+            <div class="card shadow p-4">
+                <div class="mb-3">
+                    <strong>Modelo:</strong> @Carro.Modelo
+                </div>
+                <div class="mb-3">
+                    <strong>Año:</strong> @Carro.Año
+                </div>
+                <div class="mb-3">
+                    <strong>Marca:</strong> @Carro.Marca
+                </div>
+
+
+                <button class="btn btn-secondary" @onclick="Volver">Volver</button>
+                <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>
+            </div>
+}

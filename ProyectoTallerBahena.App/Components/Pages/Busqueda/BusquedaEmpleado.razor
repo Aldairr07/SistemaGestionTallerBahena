@@ -1,21 +1,24 @@
 ﻿@page "/empleados"
 
-
-
 <h3 class="mb-4">Listado de Empleados</h3>
+
+<input class="form-control mb-3"
+       placeholder="Buscar por nombre..."
+       @bind="Busqueda"
+       @bind:event="oninput" />
 
 @if (Empleados is null)
 {
     <p>Cargando Empleados...</p>
 }
-else if (Empleados.Count == 0)
+else if (EmpleadosFiltrados.Count == 0)
 {
-    <p>No hay empleados registrados.</p>
+    <p>No hay empleados que coincidan con la búsqueda.</p>
 }
 else
 {
     <div class="row">
-        @foreach (var empleados in Empleados)
+        @foreach (var empleados in EmpleadosFiltrados)
         {
             <div class="col-md-4 mb-3">
                 <div class="card shadow-sm rounded">

@@ -78,4 +78,8 @@
       <ProjectReference Include="..\ProyectoTallerBahena.Shared\ProyectoTallerBahena.Shared.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="wwwroot\images\" />
+    </ItemGroup>
+
 </Project>

@@ -14,13 +14,15 @@ namespace ProyectoTallerBahena.App.Components.Pages
 
         protected List<MenuItem> MenuItems = new()
         {
-            new MenuItem("Clientes", "/clientes", "images/clientes.png"),
+            new MenuItem("Clientes", "/clientes", "images/Cliente.jpg"),
             new MenuItem("Pagos", "/pagos", "images/pagos.png"),
             new MenuItem("Servicios", "/servicios", "images/servicios.png"),
             new MenuItem("Marcas", "/marcas", "images/marcas.png"),
-            new MenuItem("Refaccionarias", "/refaccionarias", "images/refaccionarias.png"),
-            new MenuItem("Productos", "/productos", "images/productos.png"),
-            new MenuItem("Empleados", "/empleados", "images/empleados.png"),
+            new MenuItem("Refaccionarias", "/refaccionarias", "images/refaccionarias.jpg"),
+            new MenuItem("Productos", "/productos", "images/productos.jpg"),
+            new MenuItem("Empleados", "/empleados", "images/empleados.jpg"),
+            new MenuItem("Carros", "/carros", "images/carros.jpg"),
+
         };
 
         protected class MenuItem

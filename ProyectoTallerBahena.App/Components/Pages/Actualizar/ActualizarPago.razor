@@ -1,0 +1,33 @@
+﻿@using ProyectoTallerBahena.Shared.Enums
+@page "/pagos/editar/{Id:int}"
+
+<h3>Actualizar Pagos</h3>
+
+@if (Pago is null)
+{
+        <p>Cargando datos...</p>
+}
+else
+{
+        <EditForm Model="Pago" OnValidSubmit="GuardarCambios">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="mb-3">
+                <label class="form-label">Monto</label>
+                <InputNumber class="form-control" @bind-Value="Pago.Monto" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Anticipo</label>
+                <InputNumber class="form-control" @bind-Value="Pago.Anticipo" />
+            </div>
+
+            <div class="mb-3">
+                <label  class="form-label"> Fecha de pago</label>
+                    <InputDate class="form-control" @bind-Value="@Pago.FechaPago"/>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <button class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>
+        </EditForm>
+}

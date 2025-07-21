@@ -13,7 +13,7 @@ namespace ProyectoTallerBahena.Shared.Domain
         public string Telefono { get; set; }
         public string? Email { get; set; }
         public string? RFC { get; set; }
-        public DateTime FechaNacimiento { get; set; }
+        public DateTime? FechaNacimiento { get; set; }
 
         public List<Carro>? Carros { get; set; }
         public List<Servicio>? Servicios { get; set; }

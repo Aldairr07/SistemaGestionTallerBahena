@@ -1,0 +1,76 @@
+﻿@using ProyectoTallerBahena.Shared.Enums
+@page "/servicios/editar/{Id:int}"
+
+<h3>Actualizar Servicio</h3>
+
+@if (Servicio is null)
+{
+    <p>Cargando datos...</p>
+}
+else
+{
+    <EditForm Model="Servicio" OnValidSubmit="GuardarCambios">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <InputText class="form-control" @bind-Value="Servicio.Nombre" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Descripcion del servicio realizado</label>
+            <InputText class="form-control" @bind-Value="Servicio.Descripcion" />
+        </div>
+        <div class="row col-md-12">
+            <label for="name" class="col-form-label col-md-3"> Categoria </label>
+            <InputSelect id="tipo" class="form-select col-md-1" @bind-Value="@this.Servicio.Tipo">
+                <option value="@ServicioEnum.Correctivo">Correctivo</option>
+                <option value="@ServicioEnum.Preventivo">Preventivo</option>
+                <option value="@ServicioEnum.Reparacion">Reparación</option>
+            </InputSelect>
+        </div>
+        <div class="row col-md-12">
+            <label for="name" class="col-form-label col-md-3"> Categoria </label>
+            <InputSelect id="status" class="form-select col-md-1" @bind-Value="@this.Servicio.Estatus">
+                <option value="@EstatusEnum.Espera">Espera</option>
+                <option value="@EstatusEnum.Terminado">Terminado</option>
+                <option value="@EstatusEnum.Servicio">Servicio</option>
+            </InputSelect>
+        </div>
+        <div class="mb-3">
+            <label class="form-label"> Fecha de agendada </label>
+            <InputDate class="form-control" @bind-Value="@Servicio.FechaAgendada" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label"> Fecha de inicio </label>
+            <InputDate class="form-control" @bind-Value="@Servicio.FechaInicio" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label"> Fecha de Conclusión </label>
+            <InputDate class="form-control" @bind-Value="@Servicio.FechaConclusion" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label"> Próximo servicio</label>
+            <InputDate class="form-control" @bind-Value="@Servicio.ProximoServicio" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label"> Fecha de entrega </label>
+            <InputDate class="form-control" @bind-Value="@Servicio.FechaEntrega" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Precio del servicio realizado</label>
+            <InputNumber class="form-control" @bind-Value="Servicio.PrecioServicio" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Precio total</label>
+            <InputNumber class="form-control" @bind-Value="Servicio.PrecioTotal" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Adeudo</label>
+            <InputNumber class="form-control" @bind-Value="Servicio.Adeudo" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>
+    </EditForm>
+}

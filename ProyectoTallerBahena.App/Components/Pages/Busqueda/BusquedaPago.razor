@@ -1,0 +1,35 @@
+﻿@page "/pagos"
+
+<h3 class="mb-4">Listado de Pagos</h3>
+
+
+@if (Pagos is null)
+{
+    <p>Cargando Pagos...</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var pagos in Pagos)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm rounded">
+                    <div class="card-body">
+                        <h5 class="card-title">$@pagos.Monto</h5>
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <button class="btn btn-primary"
+                                    @onclick="@(() => IrADetalles(pagos.Id))">
+                                Detalles
+                            </button>
+                            <button class="btn btn-warning"
+                                    @onclick="@(() => IrAEditar(pagos.Id))">
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

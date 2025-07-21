@@ -44,7 +44,7 @@ namespace TallerMecanicoBahena.App.Data
             // Relaciones entre Cliente y Carro
             modelBuilder.Entity<Carro>()
                 .HasOne<Cliente>()
-                .WithMany()
+                .WithMany(c => c.Carros)
                 .HasForeignKey(c => c.IdCliente)
                 .OnDelete(DeleteBehavior.Cascade);
 
@@ -80,7 +80,7 @@ namespace TallerMecanicoBahena.App.Data
                 .HasOne<Refaccionaria>()
                 .WithMany()
                 .HasForeignKey(p => p.IdRefaccionaria)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Restrict); 
         }
     }
 }

@@ -25,6 +25,21 @@
                            @bind-Value="@Carro.Marca" placeholder="Introduce la marca del carro "></InputText>
             </div>
         </div>
+        <div class="row mb-3">
+            <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
+            <div class="col-md-8">
+                <InputSelect id="cliente" class="form-control col-md-8"
+                             @bind-Value="@Carro.IdCliente">
+                    @foreach (var cliente in this.Cliente)
+                    {
+                        <option value="@cliente.Id">
+                            @cliente.Nombre
+                        </option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+
         <div>
             <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
         </div>

@@ -1,0 +1,43 @@
+﻿@page "/productos"
+
+<h3 class="mb-4">Listado de Productos</h3>
+
+<input class="form-control mb-3"
+       placeholder="Buscar por nombre..."
+       @bind="Busqueda"
+       @bind:event="oninput" />
+
+@if (Productos is null)
+{
+    <p>Cargando productos...</p>
+}
+else if (ProductosFiltrados.Count == 0)
+{
+    <p>No hay productos que coincidan con la búsqueda.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var productos in ProductosFiltrados)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm rounded">
+                    <div class="card-body">
+                        <h5 class="card-title">@productos.Nombre</h5>
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <button class="btn btn-primary"
+                                    @onclick="@(() => IrADetalles(productos.Id))">
+                                Detalles
+                            </button>
+                            <button class="btn btn-warning"
+                                    @onclick="@(() => IrAEditar(productos.Id))">
+                                Actualizar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
