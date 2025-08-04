@@ -21,6 +21,31 @@ else
             <label class="form-label">Descripcion del servicio realizado</label>
             <InputText class="form-control" @bind-Value="Servicio.Descripcion" />
         </div>
+        <div class="row mb-3">
+            <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
+            <div class="col-md-8">
+                <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Servicio.IdCliente">
+                    <option value="">-- Seleccione un cliente --</option>
+                    @foreach (var cliente in Clientes)
+                    {
+                        <option value="@cliente.Id">@cliente.Nombre</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="cliente" class="col-form-label col-md-3"> Carro </label>
+            <div class="col-md-8">
+                <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Servicio.IdCarro">
+                    <option value="">-- Seleccione un Carro --</option>
+                    @foreach (var carro in Carros)
+                    {
+                        <option value="@carro.Id">@carro.Modelo, @carro.Año</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+
         <div class="row col-md-12">
             <label for="name" class="col-form-label col-md-3"> Categoria </label>
             <InputSelect id="tipo" class="form-select col-md-1" @bind-Value="@this.Servicio.Tipo">

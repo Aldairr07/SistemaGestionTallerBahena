@@ -26,6 +26,30 @@ else
                 <label  class="form-label"> Fecha de pago</label>
                     <InputDate class="form-control" @bind-Value="@Pago.FechaPago"/>
             </div>
+        <div class="row mb-3">
+            <label for="servicio" class="col-form-label col-md-3"> Servicio </label>
+            <div class="col-md-8">
+                <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Pago.IdServicio">
+                    <option value="">-- Seleccione un Servicio --</option>
+                    @foreach (var servicio in Servicio)
+                    {
+                        <option value="@servicio.Id">@servicio.Nombre</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
+            <div class="col-md-8">
+                <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Pago.IdCliente">
+                    <option value="">-- Seleccione un Cliente --</option>
+                    @foreach (var cliente in Clientes)
+                    {
+                        <option value="@cliente.Id">@cliente.Nombre</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
 
             <button type="submit" class="btn btn-primary">Guardar</button>
             <button class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>

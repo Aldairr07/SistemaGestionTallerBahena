@@ -21,15 +21,18 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         public NavigationManager Navigation { get; set; }
 
         protected Servicio Servicio { get; set; }
-        //[Inject]
-        //public IClienteService ClienteService { get; set; }
-        //public List<Cliente> Clientes { get; set; } = [];
+        [Inject]
+        public IClienteService ClienteService { get; set; }
+        public List<Cliente> Clientes { get; set; } = [];
+        [Inject]
+        public ICarroService CarroService { get; set; }
+        public List<Carro> Carros { get; set; } = [];
 
         protected override async Task OnInitializedAsync()
         {
             Servicio = await ServicioService.ObtenerServicioPorIdAsync(Id);
-            //this.Clientes = (await ClienteService.ObtenerClientesAsync()).ToList();
-
+            this.Clientes = (await ClienteService.ObtenerClientesAsync()).ToList();
+            this.Carros = (await CarroService.ObtenerCarrosAsync()).ToList();
         }
 
         protected async Task GuardarCambios()

@@ -4,29 +4,61 @@
 
 @if (Cliente is null)
 {
-        <p>Cargando información...</p>
+    <p>Cargando información...</p>
 }
 else
 {
-        <div class="card shadow p-4">
-            <div class="mb-3">
-                <strong>Nombre:</strong> @Cliente.Nombre
-            </div>
-            <div class="mb-3">
-                <strong>Teléfono:</strong> @Cliente.Telefono
-            </div>
-            <div class="mb-3">
-                <strong>Correo electrónico:</strong> @Cliente.Email
-            </div>
-            <div class="mb-3">
-                <strong>RFC:</strong> @Cliente.RFC
-            </div>
-            <div class="mb-3">
-                <strong>Fecha de nacimiento:</strong> @Cliente.FechaNacimiento
-            </div>
+    <div class="card shadow p-4">
+        <div class="mb-3"><strong>Nombre:</strong> @Cliente.Nombre</div>
+        <div class="mb-3"><strong>Teléfono:</strong> @Cliente.Telefono</div>
+        <div class="mb-3"><strong>Correo electrónico:</strong> @Cliente.Email</div>
+        <div class="mb-3"><strong>RFC:</strong> @Cliente.RFC</div>
+        <div class="mb-3"><strong>Fecha de nacimiento:</strong> @Cliente.FechaNacimiento</div>
 
+    </div>
 
-            <button class="btn btn-secondary" @onclick="Volver">Volver</button>
-            <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>
-        </div>
+    @if (Cliente.Carros?.Any() == true)
+    {
+        <h4 class="mt-4">Carros del Cliente</h4>
+        <ul>
+            @foreach (var carro in Cliente.Carros)
+            {
+                <li>
+                    <strong>Modelo:</strong> @carro.Modelo,
+                    <br /><br /><strong>Año:</strong> @carro.Año
+                </li>
+            }
+        </ul>
+    }
+
+    @if (Cliente.Servicios?.Any() == true)
+    {
+        <h4 class="mt-4">Servicios del Cliente</h4>
+        <ul>
+            @foreach (var servicio in Cliente.Servicios)
+            {
+                <li>
+                    <strong>Servicio:</strong> @servicio.Nombre,
+                    <br /><br /><strong>Descripción:</strong> @servicio.Descripcion
+                </li>
+            }
+        </ul>
+    }
+
+    @if (Cliente.Pagos?.Any() == true)
+    {
+        <h4 class="mt-4">Pagos del Cliente</h4>
+        <ul>
+            @foreach (var pago in Cliente.Pagos)
+            {
+                <li>
+                    <strong>Monto:</strong> @pago.Monto,
+                    <br /><br /><strong>Fecha:</strong> @pago.FechaPago
+                </li>
+            }
+        </ul>
+    }
+
+    <button class="btn btn-secondary" @onclick="Volver">Volver</button>
+    <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>
 }

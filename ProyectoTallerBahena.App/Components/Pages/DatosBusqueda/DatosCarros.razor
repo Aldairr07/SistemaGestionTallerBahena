@@ -18,7 +18,25 @@ else
                 <div class="mb-3">
                     <strong>Marca:</strong> @Carro.Marca
                 </div>
+                <div class="mb-3">
+                    <strong>Cliente:</strong> @(Carro.Cliente != null ? Carro.Cliente.Nombre  : "Sin cliente")
+                </div>
 
+                @if (Carro.Servicios?.Any() == true)
+                {
+                    <h4 class="mt-4">Servicios del Carro Realizados</h4>
+                    <ul>
+                        @foreach (var servicio in Carro.Servicios)
+                        {
+                            <li>
+                                <strong>Servicio:</strong> @servicio.Nombre,
+                                <br /><br /><strong>Descripción:</strong> @servicio.Descripcion
+                                <br /><br /><strong>Fecha de entrega:</strong> @servicio.FechaEntrega,
+                                <br /><br /><strong>Precio total:</strong> $@servicio.PrecioTotal
+                            </li>
+                        }
+                    </ul>
+                }
 
                 <button class="btn btn-secondary" @onclick="Volver">Volver</button>
                 <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>

@@ -28,7 +28,6 @@ namespace TallerMecanicoBahena.App.Data
             modelBuilder.Entity<ServicioProducto>()
                 .HasKey(sp => new { sp.ServicioId, sp.ProductoId });
 
-            // Relaciones de ServicioProducto
             modelBuilder.Entity<ServicioProducto>()
                 .HasOne(sp => sp.Servicio)
                 .WithMany(s => s.ServicioProductos)
@@ -41,46 +40,52 @@ namespace TallerMecanicoBahena.App.Data
                 .HasForeignKey(sp => sp.ProductoId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Relaciones entre Cliente y Carro
+            // Cliente y Carro
             modelBuilder.Entity<Carro>()
-                .HasOne<Cliente>()
+                .HasOne(c => c.Cliente)
                 .WithMany(c => c.Carros)
                 .HasForeignKey(c => c.IdCliente)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Relaciones entre Cliente y Servicio
+            // Cliente y Servicio
             modelBuilder.Entity<Servicio>()
-                .HasOne<Cliente>()
-                .WithMany()
+                .HasOne(s => s.Cliente)
+                .WithMany(c => c.Servicios)
                 .HasForeignKey(s => s.IdCliente)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Relaciones entre Carro y Servicio
+            // Carro y Servicio
             modelBuilder.Entity<Servicio>()
-                .HasOne<Carro>()
-                .WithMany()
+                .HasOne(s => s.Carro)
+                .WithMany(c => c.Servicios)
                 .HasForeignKey(s => s.IdCarro)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Relaciones entre Servicio y Pago
+            // Pago con Cliente y Servicio
             modelBuilder.Entity<Pago>()
-                .HasOne<Servicio>()
-                .WithMany()
+                .HasOne(p => p.Cliente)
+                .WithMany(c => c.Pagos)
+                .HasForeignKey(p => p.IdCliente)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Pago>()
+                .HasOne(p => p.Servicio)
+                .WithMany(s => s.Pagos)
                 .HasForeignKey(p => p.IdServicio)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Relaciones de Producto con Marca y Refaccionaria
+            // Producto con Marca y Refaccionaria
             modelBuilder.Entity<Producto>()
-                .HasOne<Marca>()
-                .WithMany()
+                .HasOne(p => p.Marca)
+                .WithMany(m => m.Productos)
                 .HasForeignKey(p => p.IdMarca)
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Producto>()
-                .HasOne<Refaccionaria>()
-                .WithMany()
+                .HasOne(p => p.Refaccionaria)
+                .WithMany(r => r.Productos)
                 .HasForeignKey(p => p.IdRefaccionaria)
-                .OnDelete(DeleteBehavior.Restrict); 
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

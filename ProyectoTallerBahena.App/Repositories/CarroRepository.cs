@@ -26,7 +26,10 @@ namespace ProyectoTallerBahena.App.Repositories
 
         public async Task<Carro?> GetByIdAsync(int id)
         {
-            return await _context.Carros.FindAsync(id);
+            return await _context.Carros.Include(c => c.Cliente)
+                .Include(c => c.Servicios)
+                .FirstOrDefaultAsync(c => c.Id == id);
+
         }
 
         public async Task<List<Carro>> GetByClienteIdAsync(int clienteId)

@@ -32,27 +32,23 @@
                   <div class="row mb-3">
                        <label for="servicio" class="col-form-label col-md-3"> Servicio </label>
                           <div class="col-md-8">
-                               <InputSelect id="servicio" class="form-control col-md-8"
-                                             @bind-Value="@Pago.IdServicio">
-                                        @foreach (var servicio in this.Servicio)
-                                        {
-                                              <option value="@servicio.Id">
-                                                @servicio.Nombre
-                                               </option>
-                                        }
-                                </InputSelect>
-                            </div>
+                            <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Pago.IdServicio">
+                                <option value="">-- Seleccione un Servicio --</option>
+                                @foreach (var servicio in Servicio)
+                                {
+                                    <option value="@servicio.Id">@servicio.Nombre</option>
+                                }
+                            </InputSelect>
+                          </div>
                   </div>
                     <div class="row mb-3">
                         <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
                         <div class="col-md-8">
-                            <InputSelect id="cliente" class="form-control col-md-8"
-                                         @bind-Value="@Pago.IdCliente">
-                                @foreach (var cliente in this.Clientes)
+                            <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Pago.IdCliente">
+                                <option value="">-- Seleccione un Cliente --</option>
+                                @foreach (var cliente in Clientes)
                                 {
-                                    <option value="@cliente.Id">
-                                        @cliente.Nombre
-                                    </option>
+                                    <option value="@cliente.Id">@cliente.Nombre</option>
                                 }
                             </InputSelect>
                         </div>

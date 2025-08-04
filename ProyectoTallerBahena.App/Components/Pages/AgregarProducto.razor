@@ -40,13 +40,11 @@
                     <div class="row mb-3">
                         <label for="marca" class="col-form-label col-md-3"> Marca del producto </label>
                         <div class="col-md-8">
-                            <InputSelect id="marcacategoria" class="form-control col-md-8"
-                                         @bind-Value="@Producto.IdMarca">
-                                @foreach (var marca in this.Marcas)
+                            <InputSelect id="marca" class="form-control col-md-8" @bind-Value="@Producto.IdMarca">
+                                <option value="">-- Seleccione una Marca --</option>
+                                @foreach (var marca in Marcas)
                                 {
-                                    <option value="@marca.Id">
-                                        @marca.Nombre
-                                    </option>
+                                    <option value="@marca.Id">@marca.Nombre</option>
                                 }
                             </InputSelect>
                         </div>
@@ -54,15 +52,13 @@
                     <div class="row mb-3">
                         <label for="refaccionaria" class="col-form-label col-md-3"> Refaccionaria del producto </label>
                         <div class="col-md-8">
-                            <InputSelect id="refaccionaria" class="form-control col-md-8"
-                                         @bind-Value="@Producto.IdRefaccionaria">
-                                @foreach (var refaccionaria in this.Refaccionarias)
-                                {
-                                    <option value="@refaccionaria.Id">
-                                        @refaccionaria.Nombre
-                                    </option>
-                                }
-                            </InputSelect>
+                                <InputSelect id="refaccionaria" class="form-control col-md-8" @bind-Value="@Producto.IdRefaccionaria">
+                                    <option value="">-- Seleccione una Refaccionaria --</option>
+                                    @foreach (var refaccionaria in Refaccionarias)
+                                    {
+                                        <option value="@refaccionaria.Id">@refaccionaria.Nombre</option>
+                                    }
+                                </InputSelect>
                         </div>
                     </div>
 

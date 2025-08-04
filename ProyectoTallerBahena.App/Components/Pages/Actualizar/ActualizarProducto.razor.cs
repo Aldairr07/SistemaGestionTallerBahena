@@ -21,10 +21,19 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         public NavigationManager Navigation { get; set; }
 
         protected Producto Producto { get; set; }
+        [Inject]
+        public IMarcaService MarcaService { get; set; }
+        public List<Marca> Marcas { get; set; } = [];
+        [Inject]
+        public IRefaccionariaService refaccionariaService { get; set; }
+        public List<Refaccionaria> Refaccionarias { get; set; } = [];
 
         protected override async Task OnInitializedAsync()
         {
             Producto = await ProductoService.ObtenerProductoPorIdAsync(Id);
+            this.Marcas = (await MarcaService.ObtenerMarcasAsync()).ToList();
+            this.Refaccionarias = (await refaccionariaService.ObtenerRefaccionariasAsync()).ToList();
+
         }
 
         protected async Task GuardarCambios()

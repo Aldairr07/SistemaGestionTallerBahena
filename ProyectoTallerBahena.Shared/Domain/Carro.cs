@@ -10,11 +10,11 @@ namespace ProyectoTallerBahena.Shared.Domain
     {
         public int Id { get; set; }
         public int? IdCliente { get; set; }
-        public Cliente? Cliente { get; set; }
+        public Cliente? Cliente { get; set; } = null!;
         public string Modelo { get; set; }
-        public DateOnly Año { get; set; }
+        public int? Año { get; set; }
         public string Marca { get; set; }
 
-        public List<Servicio>? Servicios { get; set; }
+        public List<Servicio>? Servicios { get; set; } = new();
     }
 }

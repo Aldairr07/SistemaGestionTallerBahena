@@ -10,7 +10,14 @@ else
 {
             <div class="card shadow p-4">
                 <div class="mb-3">
-                    <strong>Nombre:</strong> @Servicio.Nombre
+                    <strong>Cliente (Nombre):</strong> @(Servicio.Cliente != null ? Servicio.Cliente.Nombre : "Sin cliente")
+                </div>
+                <div class="mb-3">
+                    <strong>Carro (Modelo)</strong> @(Servicio.Carro  != null ? Servicio.Carro.Modelo : "Sin Carro")
+                    <br /><strong>Carro (Año):</strong> @(Servicio.Carro != null ? Servicio.Carro.Año : "Sin Carro")
+                </div>
+                <div class="mb-3">
+                    <strong>Servicio (Nombre):</strong> @Servicio.Nombre
                 </div>
                 <div class="mb-3">
                     <strong>Descripción del servicio:</strong> @Servicio.Descripcion
@@ -45,6 +52,34 @@ else
                 <div class="mb-3">
                     <strong>Adeudo:</strong> @Servicio.Adeudo
                 </div>
+                @if (Servicio.Pagos?.Any() == true)
+                {
+                    <h4 class="mt-4">Pagos del servicio realizados</h4>
+                    <ul>
+                        @foreach (var pago in Servicio.Pagos)
+                        {
+                            <li>
+                                <strong>Monto del pago:</strong> @pago.Monto,
+                                <br/><strong>Fecha del pago:</strong> @pago.FechaPago
+                            </li>
+                        }
+                    </ul>
+                }
+                @if (Servicio.Productos?.Any() == true)
+                {
+                    <h4 class="mt-4">Productos del servicio realizados</h4>
+                    <ul>
+                        @foreach (var producto in Servicio.Productos)
+                        {
+                            <li>
+                                <strong>Producto:</strong> @producto.Nombre,
+                                <br /><strong>Categoría:</strong> @producto.Categoria
+                                <br /><strong>Precio:</strong> $@producto.Precio
+@*                                 <br /><strong>Refaccionaria:</strong> $@producto.Refaccionaria.Nombre
+ *@                            </li>
+                        }
+                    </ul>
+                }
 
                 <button class="btn btn-secondary" @onclick="Volver">Volver</button>
                 <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>

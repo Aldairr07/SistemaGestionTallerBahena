@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components;
+using ProyectoTallerBahena.App.Contracts.Repositories;
+using ProyectoTallerBahena.App.Contracts.Services;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
 using System.Collections.Generic;
@@ -15,15 +17,17 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         [Inject]
         public ICarroService CarroService { get; set; }
-
+        [Inject]
+        public IClienteService ClienteService { get; set; }   
         [Inject]
         public NavigationManager Navigation { get; set; }
 
         protected Carro Carro { get; set; }
-
+        public List<Cliente> Cliente { get; set; } = [];
         protected override async Task OnInitializedAsync()
         {
             Carro = await CarroService.ObtenerCarroPorIdAsync(Id);
+            Cliente =( await ClienteService.ObtenerClientesAsync()).ToList();
         }
 
         protected async Task GuardarCambios()

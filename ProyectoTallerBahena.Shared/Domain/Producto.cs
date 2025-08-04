@@ -15,10 +15,10 @@ namespace ProyectoTallerBahena.Shared.Domain
         public decimal Precio { get; set; }
 
         public int? IdMarca { get; set; }
-        public Marca? Marca { get; set; }
+        public Marca? Marca { get; set; } = null!;
 
         public int? IdRefaccionaria { get; set; }
-        public Refaccionaria? Refaccionaria { get; set; }
+        public Refaccionaria? Refaccionaria { get; set; } = null!;
 
         public List<ServicioProducto>? ServicioProductos { get; set; } = new();
     }

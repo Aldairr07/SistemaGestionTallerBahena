@@ -26,10 +26,10 @@ namespace ProyectoTallerBahena.Shared.Domain
         public decimal? Adeudo { get; set; }
 
         public int? IdCliente { get; set; }
-        public Cliente? Cliente { get; set; }
+        public Cliente? Cliente { get; set; } = null!;
 
         public int? IdCarro { get; set; }
-        public Carro? Carro { get; set; }
+        public Carro? Carro { get; set; } = null!;
 
         public List<ServicioProducto>? ServicioProductos { get; set; } = new();
         public List<Pago>? Pagos { get; set; } = new();

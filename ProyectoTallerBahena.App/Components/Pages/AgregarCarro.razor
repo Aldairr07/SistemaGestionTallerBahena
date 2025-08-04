@@ -12,10 +12,15 @@
             </div>
         </div>
         <div class="row mb-3">
-            <label for="añocarro" class="col-form-label col-md-3"> Año</label>
+            <label for="añocarro" class="col-form-label col-md-3">Año</label>
             <div class="col-md-8">
-                <InputDate id="añocarro" class="form-control col-md-8" @bind-Value="@Carro.Año" placeholder="Introduce el año del carro">
-                </InputDate>
+                <select id="añocarro" class="form-control" @bind="Carro.Año">
+                    <option value="">-- Selecciona el año --</option>
+                    @foreach (var año in Enumerable.Range(1980, DateTime.Now.Year - 1980 + 1).Reverse())
+                    {
+                        <option value="@año">@año</option>
+                    }
+                </select>
             </div>
         </div>
         <div class="row mb-3">
@@ -28,13 +33,11 @@
         <div class="row mb-3">
             <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
             <div class="col-md-8">
-                <InputSelect id="cliente" class="form-control col-md-8"
-                             @bind-Value="@Carro.IdCliente">
-                    @foreach (var cliente in this.Cliente)
+                <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Carro.IdCliente">
+                    <option value="">-- Seleccione un cliente --</option>
+                    @foreach (var cliente in Cliente)
                     {
-                        <option value="@cliente.Id">
-                            @cliente.Nombre
-                        </option>
+                        <option value="@cliente.Id">@cliente.Nombre</option>
                     }
                 </InputSelect>
             </div>

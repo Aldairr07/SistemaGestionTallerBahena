@@ -18,6 +18,10 @@ namespace ProyectoTallerBahena.App.Components.Pages
         [Inject]
         public IClienteService ClienteService { get; set; }
         public List<Cliente> Clientes { get; set; } = [];
+        [Inject]
+        public ICarroService CarroService { get; set; }
+        public List<Carro> Carros { get; set; } = [];
+
         protected string Message = string.Empty;
         protected bool IsSaved = false;
 
@@ -35,6 +39,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         protected override async Task OnInitializedAsync()
         {
             this.Clientes = (await ClienteService.ObtenerClientesAsync()).ToList();
+            this.Carros = (await CarroService.ObtenerCarrosAsync()).ToList();
+
         }
 
     }

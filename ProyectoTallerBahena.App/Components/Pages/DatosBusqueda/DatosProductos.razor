@@ -18,6 +18,13 @@ else
                 <div class="mb-3">
                     <strong>Precio:</strong> $@Producto.Precio
                 </div>
+                <div class="mb-3">
+                    <strong>Marca:</strong> @(Producto.Marca != null ? Producto.Marca.Nombre : "Sin marca")
+                </div>
+                <div class="mb-3">
+                    <strong>Refaccionaria:</strong> @(Producto.Refaccionaria != null ? Producto.Refaccionaria.Nombre : "Sin refaccionaria")
+                </div>
+
                 <button class="btn btn-secondary" @onclick="Volver">Volver</button>
                 <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>
             </div>

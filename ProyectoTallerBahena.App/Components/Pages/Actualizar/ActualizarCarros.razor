@@ -17,14 +17,34 @@ else
                     <InputText class="form-control" @bind-Value="Carro.Modelo" />
                 </div>
 
-                <div class="mb-3">
-                    <label  class="form-label"> Año De Carro</label>
-                        <InputDate class="form-control" @bind-Value="@Carro.Año"/>
+                <div class="row mb-3">
+                    <label for="añocarro" class="col-form-label col-md-3">Año del carro</label>
+                    <div class="col-md-8">
+                        <select id="añocarro" class="form-control" @bind="Carro.Año">
+                            <option value="">-- Selecciona el año --</option>
+                            @foreach (var año in Enumerable.Range(1980, DateTime.Now.Year - 1980 + 1).Reverse())
+                            {
+                                <option value="@año">@año</option>
+                            }
+                        </select>
+                    </div>
                 </div>
-            <div class="mb-3">
-                <label class="form-label">Marca</label>
-                <InputText class="form-control" @bind-Value="Carro.Marca" />
-            </div>
+                <div class="mb-3">
+                        <label class="form-label">Marca</label>
+                        <InputText class="form-control" @bind-Value="Carro.Marca" />
+                    </div>
+                <div class="row mb-3">
+                    <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
+                    <div class="col-md-8">
+                        <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Carro.IdCliente">
+                            <option value="">-- Seleccione un cliente --</option>
+                            @foreach (var cliente in Cliente)
+                            {
+                                <option value="@cliente.Id">@cliente.Nombre</option>
+                            }
+                        </InputSelect>
+                    </div>
+                </div>
 
                 <button type="submit" class="btn btn-primary">Guardar</button>
                 <button class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>
