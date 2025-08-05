@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using ProyectoTallerBahena.App.Contracts.Services;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
@@ -15,15 +16,15 @@ namespace ProyectoTallerBahena.App.Components.Pages
         public Pago Pago { get; set; }
         [Inject]
         public IPagoService PagoService { get; set; }
-        protected string Message = string.Empty;
-        protected bool IsSaved = false;
         [Inject]
         public IServicioService servicioService { get; set; }
         public List<Servicio> Servicio { get; set; } = [];
         [Inject]
         public IClienteService clienteService { get; set; }
         public List<Cliente> Clientes { get; set; } = [];
-
+        [Inject]
+        public IJSRuntime JS {  get; set; }
+        protected bool IsSaved = false;
 
         protected override void OnInitialized()
         {
@@ -32,8 +33,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         private async Task OnSubmit()
         {
             await PagoService.CrearPagoAsync(this.Pago);
-            this.Message = "GUARDADO";
             this.IsSaved = true;
+            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
         }
 
         protected override async Task OnInitializedAsync()

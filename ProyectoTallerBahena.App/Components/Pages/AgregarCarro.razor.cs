@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using CurrieTechnologies.Razor.SweetAlert2;
+using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using ProyectoTallerBahena.App.Contracts.Services;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
@@ -18,8 +20,9 @@ namespace ProyectoTallerBahena.App.Components.Pages
         [Inject]    
         public IClienteService ClienteService { get; set; }
         public List<Cliente> Cliente { get; set; } = [];
-        protected string Message = string.Empty;
         protected bool IsSaved = false;
+        [Inject]
+        public IJSRuntime JS {  get; set; }   
 
         protected override void OnInitialized()
         {
@@ -29,8 +32,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         private async Task OnSubmit()
         {
             await CarroService.CrearCarroAsync(this.Carro);
-            this.Message = "GUARDADO CON EXITO";
             this.IsSaved = true;
+            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
         }
         protected override async Task OnInitializedAsync()
         {

@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using ProyectoTallerBahena.App.Contracts.Services;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
@@ -13,27 +14,22 @@ namespace ProyectoTallerBahena.App.Components.Pages
     {
         [SupplyParameterFromForm]
         public Cliente Cliente { get; set; }
-        //[SupplyParameterFromForm]
-        //public Carro Carro { get; set; }
         [Inject]
         public IClienteService ClientesService { get; set; }
-        //[Inject]
-        //public ICarroService CarroService { get; set; }
-        protected string Message = string.Empty;
+        [Inject]
+        public IJSRuntime JS { get; set; }
         protected bool IsSaved = false;
 
         protected override void OnInitialized()
         {
             this.Cliente ??= new();
-            //this.Carro ??= new();
         }
 
         private async Task OnSubmit()
         {
             await ClientesService.CrearClienteAsync(this.Cliente);
-            //await CarroService.CrearCarroAsync(this.Carro);
-            this.Message = "Agregado Con Exito";
             this.IsSaved = true;
+            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
 
         }
 

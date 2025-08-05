@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
@@ -20,7 +21,8 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
 
         [Inject]
         public NavigationManager Navigation { get; set; }
-
+        [Inject]
+        IJSRuntime JS {  get; set; }
         protected Refaccionaria Refaccionaria { get; set; }
         protected override async Task OnInitializedAsync()
         {
@@ -33,8 +35,20 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
         }
         protected async Task Eliminar()
         {
-            await RefaccionariaService.EliminarRefaccionariaAsync(Id);
-            Navigation.NavigateTo("/refaccionarias");
+            var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionEliminacion");
+            if (resultado.TryGetProperty("isConfirmed", out JsonElement isConfirmedProp))
+            {
+                bool isConfirmed = isConfirmedProp.GetBoolean();
+
+                if (isConfirmed)
+                {
+
+                    await RefaccionariaService.EliminarRefaccionariaAsync(Id);
+                    Navigation.NavigateTo("/refaccionarias");
+                    await JS.InvokeVoidAsync("mostrarAlertaSimple", "Eliminado", "El registro fue eliminado correctamente", "success");
+                }
+            }
+
         }
 
     }

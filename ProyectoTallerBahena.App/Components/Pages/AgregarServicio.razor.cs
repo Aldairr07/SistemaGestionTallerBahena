@@ -23,8 +23,10 @@ namespace ProyectoTallerBahena.App.Components.Pages
         [Inject]
         public ICarroService CarroService { get; set; }
         public List<Carro> Carros { get; set; } = [];
-
-        protected string Message = string.Empty;
+        [Inject]
+        public NavigationManager NavigationManager { get; set; }
+        [Inject]
+        public IJSRuntime JS {  get; set; }
         protected bool IsSaved = false;
 
         protected override void OnInitialized()
@@ -35,8 +37,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         private async Task OnSubmit()
         {
             await ServicioService.CrearServicioAsync(this.Servicio);
-            this.Message = "Agregado";
             this.IsSaved = true;
+            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
         }
         protected override async Task OnInitializedAsync()
         {
@@ -44,6 +46,5 @@ namespace ProyectoTallerBahena.App.Components.Pages
             this.Carros = (await CarroService.ObtenerCarrosAsync()).ToList();
 
         }
-
     }
 }

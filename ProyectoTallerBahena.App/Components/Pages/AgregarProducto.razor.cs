@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using ProyectoTallerBahena.App.Contracts.Services;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
@@ -21,7 +22,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         [Inject]
         public IRefaccionariaService refaccionariaService { get; set; }
         public List<Refaccionaria> Refaccionarias { get; set; } = [];
-        protected string Message = string.Empty;
+        [Inject]
+        public IJSRuntime JS { get; set; }
         protected bool IsSaved = false;
 
         protected override void OnInitialized()
@@ -32,8 +34,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         private async Task OnSubmit()
         {
             await ProductoService.CrearProductoAsync(this.Producto);
-            this.Message = "REGISTRO AGREGADO";
             this.IsSaved = true;
+            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
         }
         protected async override Task OnInitializedAsync()
         {

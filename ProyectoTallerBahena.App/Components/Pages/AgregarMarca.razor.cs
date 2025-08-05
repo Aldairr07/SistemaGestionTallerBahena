@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using ProyectoTallerBahena.App.Contracts.Services;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
@@ -15,7 +16,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         public Marca Marca { get; set; }
         [Inject]
         public IMarcaService MarcaService { get; set; }
-        protected string Message = string.Empty;
+        [Inject]
+        public IJSRuntime JS {  get; set; }
         protected bool IsSaved = false;
 
         protected override void OnInitialized()
@@ -26,8 +28,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         private async Task OnSubmit()
         {
             await MarcaService.CrearMarcaAsync(this.Marca);
-            this.Message = "GUARDADO CON EXITO";
             this.IsSaved = true;
+            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
         }
     }
 }

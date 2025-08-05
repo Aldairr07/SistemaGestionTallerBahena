@@ -5,7 +5,7 @@ using ProyectoTallerBahena.App.Contracts.Services;
 using TallerMecanicoBahena.App.Data;
 using ProyectoTallerBahena.App.Repositories;
 using ProyectoTallerBahena.App.Services;
-
+using CurrieTechnologies.Razor.SweetAlert2;
 namespace ProyectoTallerBahena.App
 {
     public static class MauiProgram
@@ -53,6 +53,7 @@ namespace ProyectoTallerBahena.App
             builder.Services.AddScoped<IPagoService, PagoService>();
             builder.Services.AddScoped<IServicioProductoService, ServicioProductoService>();
 
+            builder.Services.AddSweetAlert2();
             var app = builder.Build();
 
             // ✅ Crear la base de datos SQLite si no existe

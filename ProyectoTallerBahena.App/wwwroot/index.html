@@ -9,7 +9,47 @@
     <link rel="stylesheet" href="css/app.css" />
     <link rel="stylesheet" href="ProyectoTallerBahena.App.styles.css" />
     <link rel="icon" href="data:,">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+    <script>
+        window.mostrarAlertaSimple = function (titulo, mensaje, tipo) {
+            return Swal.fire({
+                title: titulo,
+                text: mensaje,
+                icon: tipo,
+                confirmButtonText: "Aceptar"
+            });
+        };
+        window.mostrarConfirmacionEliminacion = async function () {
+            const result = await Swal.fire({
+                title: '¿Estás seguro?',
+                text: 'Esta acción no se puede deshacer.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            });
+
+            return result;
+        };
+        window.mostrarConfirmacionActualizacion = async function () {
+            const result = await Swal.fire({
+                title: '¿Estás seguro?',
+                text: 'Se actualizaran los datos',
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Confirmar',
+                cancelButtonText: 'Cancelar'
+            });
+
+            return result;
+        };
+
+    </script>
 </head>
 
 <body>
