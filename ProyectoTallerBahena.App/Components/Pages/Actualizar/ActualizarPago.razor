@@ -13,18 +13,24 @@ else
             <DataAnnotationsValidator />
             <ValidationSummary />
 
-            <div class="mb-3">
-                <label class="form-label">Monto</label>
-                <InputNumber class="form-control" @bind-Value="Pago.Monto" />
+            <div class="row mb-3">
+                <label class="col-form-label col-md-3">Monto</label>
+                <div class="col-md-8">
+                    <InputNumber class="form-control" @bind-Value="Pago.Monto" />
+                </div>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Anticipo</label>
-                <InputNumber class="form-control" @bind-Value="Pago.Anticipo" />
+            <div class="row mb-3">
+                <label class="col-form-label col-md-3">Anticipo</label>
+                <div class="col-md-8">
+                    <InputNumber class="form-control" @bind-Value="Pago.Anticipo" />
+                </div>
             </div>
 
-            <div class="mb-3">
-                <label  class="form-label"> Fecha de pago</label>
+            <div class="row mb-3">
+                <label class="col-form-label col-md-3"> Fecha de pago</label>
+                <div class="col-md-8">
                     <InputDate class="form-control" @bind-Value="@Pago.FechaPago"/>
+                </div>
             </div>
         <div class="row mb-3">
             <label for="servicio" class="col-form-label col-md-3"> Servicio </label>

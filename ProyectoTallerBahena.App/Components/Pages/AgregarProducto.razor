@@ -12,9 +12,11 @@
                                    @bind-Value="@Producto.Nombre" placeholder="Introduce el nombre del producto"></InputText>
                     </div>
                 </div>
-                    <div class="row col-md-8">
-                        <label for="name" class="col-form-label col-md-3"> Categoria </label>
-                            <InputSelect id="categoria" class="form-select col-md-1" @bind-Value="@this.Producto.Categoria">
+                    <div class="row mb-3">
+                        <label for="categoria" class="col-form-label col-md-3">Categoría</label>
+                        <div class="col-md-8">
+                            <InputSelect id="categoria" class="form-select" @bind-Value="@this.Producto.Categoria">
+                                <option disabled value="">-- Selecciona una categoría --</option>
                                 <option value="@CategoriaEnum.Encendido">Encendido</option>
                                 <option value="@CategoriaEnum.Suspension">Suspensión</option>
                                 <option value="@CategoriaEnum.Carburacion">Carburación</option>
@@ -25,8 +27,9 @@
                                 <option value="@CategoriaEnum.Frenos">Frenos</option>
                                 <option value="@CategoriaEnum.FuelInjection">Fuel Injectión</option>
                                 <option value="@CategoriaEnum.Transmision">Transmisión</option>
-                                <option value="@CategoriaEnum.Miscelaneos">Miscelaneos</option>
+                                <option value="@CategoriaEnum.Miscelaneos">Misceláneos</option>
                             </InputSelect>
+                        </div>
                     </div>
 
 

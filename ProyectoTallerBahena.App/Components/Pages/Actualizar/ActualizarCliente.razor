@@ -13,26 +13,36 @@ else
             <DataAnnotationsValidator />
             <ValidationSummary />
 
-            <div class="mb-3">
-                <label class="form-label">Nombre</label>
-                <InputText class="form-control" @bind-Value="Cliente.Nombre" />
+            <div class="row mb-3">
+                <label class="col-form-label col-md-3">Nombre</label>
+                <div class="col-md-8">
+                    <InputText class="form-control" @bind-Value="Cliente.Nombre" />
+                </div>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Teléfono</label>
-                <InputText class="form-control" @bind-Value="Cliente.Telefono" />
+            <div class="row mb-3">
+            <label class="col-form-label col-md-3">Teléfono</label>
+                <div class="col-md-8">
+                    <InputText class="form-control" @bind-Value="Cliente.Telefono" />
+                </div>
             </div>
-            <div class="mb-3">
-                <label class="form-label">RFC</label>
-                <InputText class="form-control" @bind-Value="Cliente.RFC" />
+            <div class="row mb-3">
+            <label class="col-form-label col-md-3">RFC</label>
+                <div class="col-md-8">
+                    <InputText class="form-control" @bind-Value="Cliente.RFC" />
+                </div>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Correo Electrónico</label>
-                <InputText class="form-control" @bind-Value="Cliente.Email" />
+            <div class="row mb-3">
+            <label class="col-form-label col-md-3">Correo Electrónico</label>
+                <div class="col-md-8">
+                    <InputText class="form-control" @bind-Value="Cliente.Email" />
+                </div>
             </div>
 
-            <div class="mb-3">
-                <label  class="form-label"> Fecha de nacimiento </label>
+            <div class="row mb-3">
+            <label class="col-form-label col-md-3"> Fecha de nacimiento </label>
+                <div class="col-md-8">
                     <InputDate class="form-control" @bind-Value="@Cliente.FechaNacimiento"/>
+                </div>
             </div>
             <button type="submit" class="btn btn-primary">Guardar</button>
             <button class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>

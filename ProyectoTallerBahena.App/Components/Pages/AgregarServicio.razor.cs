@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using ProyectoTallerBahena.App.Contracts.Services;
 using ProyectoTallerBahena.Shared.Domain;
+using ProyectoTallerBahena.Shared.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;

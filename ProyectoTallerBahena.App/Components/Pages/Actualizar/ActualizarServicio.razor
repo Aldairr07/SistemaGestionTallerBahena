@@ -13,13 +13,17 @@ else
         <DataAnnotationsValidator />
         <ValidationSummary />
 
-        <div class="mb-3">
-            <label class="form-label">Nombre</label>
-            <InputText class="form-control" @bind-Value="Servicio.Nombre" />
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3">Nombre</label>
+            <div class="col-md-8">
+                <InputText class="form-control" @bind-Value="Servicio.Nombre" />
+            </div>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Descripcion del servicio realizado</label>
-            <InputText class="form-control" @bind-Value="Servicio.Descripcion" />
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3">Descripcion del servicio realizado</label>
+            <div class="col-md-8">
+                <InputText class="form-control" @bind-Value="Servicio.Descripcion" />
+            </div>
         </div>
         <div class="row mb-3">
             <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
@@ -62,37 +66,53 @@ else
                 <option value="@EstatusEnum.Servicio">Servicio</option>
             </InputSelect>
         </div>
-        <div class="mb-3">
-            <label class="form-label"> Fecha de agendada </label>
-            <InputDate class="form-control" @bind-Value="@Servicio.FechaAgendada" />
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3"> Fecha de agendada </label>
+            <div class="col-md-8">
+                <InputDate class="form-control" @bind-Value="@Servicio.FechaAgendada" />
+            </div>
         </div>
-        <div class="mb-3">
-            <label class="form-label"> Fecha de inicio </label>
-            <InputDate class="form-control" @bind-Value="@Servicio.FechaInicio" />
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3"> Fecha de inicio </label>
+            <div class="col-md-8">
+                <InputDate class="form-control" @bind-Value="@Servicio.FechaInicio" />
+            </div>
         </div>
-        <div class="mb-3">
-            <label class="form-label"> Fecha de Conclusión </label>
-            <InputDate class="form-control" @bind-Value="@Servicio.FechaConclusion" />
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3"> Fecha de Conclusión </label>
+            <div class="col-md-8">
+                <InputDate class="form-control" @bind-Value="@Servicio.FechaConclusion" />
+            </div>
         </div>
-        <div class="mb-3">
-            <label class="form-label"> Próximo servicio</label>
-            <InputDate class="form-control" @bind-Value="@Servicio.ProximoServicio" />
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3"> Próximo servicio</label>
+            <div class="col-md-8">
+                <InputDate class="form-control" @bind-Value="@Servicio.ProximoServicio" />
+            </div>
         </div>
-        <div class="mb-3">
-            <label class="form-label"> Fecha de entrega </label>
-            <InputDate class="form-control" @bind-Value="@Servicio.FechaEntrega" />
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3"> Fecha de entrega </label>
+            <div class="col-md-8">
+                <InputDate class="form-control" @bind-Value="@Servicio.FechaEntrega" />
+            </div>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Precio del servicio realizado</label>
-            <InputNumber class="form-control" @bind-Value="Servicio.PrecioServicio" />
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3">Precio del servicio realizado</label>
+            <div class="col-md-8">
+                <InputNumber class="form-control" @bind-Value="Servicio.PrecioServicio" />
+            </div>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Precio total</label>
-            <InputNumber class="form-control" @bind-Value="Servicio.PrecioTotal" />
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3">Precio total</label>
+            <div class="col-md-8">
+                <InputNumber class="form-control" @bind-Value="Servicio.PrecioTotal" />
+            </div>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Adeudo</label>
-            <InputNumber class="form-control" @bind-Value="Servicio.Adeudo" />
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3">Adeudo</label>
+            <div class="col-md-8">
+                <InputNumber class="form-control" @bind-Value="Servicio.Adeudo" />
+            </div>
         </div>
 
         <button type="submit" class="btn btn-primary">Guardar</button>

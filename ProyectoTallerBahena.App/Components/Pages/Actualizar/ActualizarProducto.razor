@@ -13,31 +13,38 @@ else
         <DataAnnotationsValidator />
         <ValidationSummary />
 
-        <div class="mb-3">
-            <label class="form-label">Nombre</label>
-            <InputText class="form-control" @bind-Value="Producto.Nombre" />
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3">Nombre</label>
+            <div class="col-md-8">
+                    <InputText class="form-control" @bind-Value="Producto.Nombre" />
+            </div>
         </div>
-        <div class="row col-md-12">
-            <label for="name" class="col-form-label col-md-3"> Categoria </label>
-            <InputSelect id="categoria" class="form-select col-md-1" @bind-Value="@this.Producto.Categoria">
-                <option value="@CategoriaEnum.Encendido">Encendido</option>
-                <option value="@CategoriaEnum.Suspension">Suspensión</option>
-                <option value="@CategoriaEnum.Carburacion">Carburación</option>
-                <option value="@CategoriaEnum.Motor">Motor</option>
-                <option value="@CategoriaEnum.Direccion">Dirección</option>
-                <option value="@CategoriaEnum.Diferencial">Diferencial</option>
-                <option value="@CategoriaEnum.Enfriamiento">Enfriamiento</option>
-                <option value="@CategoriaEnum.Frenos">Frenos</option>
-                <option value="@CategoriaEnum.FuelInjection">Fuel Injectión</option>
-                <option value="@CategoriaEnum.Transmision">Transmisión</option>
-                <option value="@CategoriaEnum.Miscelaneos">Miscelaneos</option>
-            </InputSelect>
+        <div class="row mb-3">
+            <label for="categoria" class="col-form-label col-md-3">Categoría</label>
+            <div class="col-md-8">
+                <InputSelect id="categoria" class="form-select" @bind-Value="@this.Producto.Categoria">
+                    <option disabled value="">-- Selecciona una categoría --</option>
+                    <option value="@CategoriaEnum.Encendido">Encendido</option>
+                    <option value="@CategoriaEnum.Suspension">Suspensión</option>
+                    <option value="@CategoriaEnum.Carburacion">Carburación</option>
+                    <option value="@CategoriaEnum.Motor">Motor</option>
+                    <option value="@CategoriaEnum.Direccion">Dirección</option>
+                    <option value="@CategoriaEnum.Diferencial">Diferencial</option>
+                    <option value="@CategoriaEnum.Enfriamiento">Enfriamiento</option>
+                    <option value="@CategoriaEnum.Frenos">Frenos</option>
+                    <option value="@CategoriaEnum.FuelInjection">Fuel Injectión</option>
+                    <option value="@CategoriaEnum.Transmision">Transmisión</option>
+                    <option value="@CategoriaEnum.Miscelaneos">Misceláneos</option>
+                </InputSelect>
+            </div>
         </div>
 
-        <div class="mb-3">
-                    <label class="form-label">Precio</label>
-                    <InputNumber class="form-control" @bind-Value="Producto.Precio" />
-         </div>
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3">Precio</label>
+            <div class="col-md-8">
+                <InputNumber class="form-control" @bind-Value="Producto.Precio" />
+            </div>
+        </div>
         <div class="row mb-3">
             <label for="marca" class="col-form-label col-md-3"> Marca del producto </label>
             <div class="col-md-8">
