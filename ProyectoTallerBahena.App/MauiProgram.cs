@@ -6,6 +6,7 @@ using TallerMecanicoBahena.App.Data;
 using ProyectoTallerBahena.App.Repositories;
 using ProyectoTallerBahena.App.Services;
 using CurrieTechnologies.Razor.SweetAlert2;
+using ProyectoTallerBahena.App.Dto;
 namespace ProyectoTallerBahena.App
 {
     public static class MauiProgram
@@ -53,6 +54,9 @@ namespace ProyectoTallerBahena.App
             builder.Services.AddScoped<IPagoService, PagoService>();
             builder.Services.AddScoped<IServicioProductoService, ServicioProductoService>();
 
+
+            builder.Services.AddSingleton<SeleccionProductoService>();
+            builder.Services.AddScoped<ServicioState>();
             builder.Services.AddSweetAlert2();
             var app = builder.Build();
 

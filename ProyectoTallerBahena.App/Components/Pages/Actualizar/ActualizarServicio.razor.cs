@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using ProyectoTallerBahena.App.Contracts.Services;
+using ProyectoTallerBahena.App.Dto;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
 using System.Collections.Generic;
@@ -31,7 +32,10 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         public List<Carro> Carros { get; set; } = [];
         [Inject]
         public IJSRuntime JS { get; set; }
-
+        [Inject]
+        public SeleccionProductoService SeleccionProductoService { get; set; }
+        [Inject]
+        public ServicioState ServicioState { get; set; }
         protected override async Task OnInitializedAsync()
         {
             Servicio = await ServicioService.ObtenerServicioPorIdAsync(Id);
@@ -54,6 +58,13 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
                     await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
                 }
             }
+                            Servicio.ServicioProductos = SeleccionProductoService.ProductosSeleccionados
+                .Select(p => new ServicioProducto
+                {
+                   ProductoId = p.ProductoId,
+                   Cantidad = p.Cantidad
+                }).ToList();
+
 
         }
 
@@ -62,7 +73,16 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
             Navigation.NavigateTo("/servicios");
         }
 
-
-
+        private void IrASeleccionDeCategorias()
+        {
+            ServicioState.ServicioActual = Servicio;
+            Navigation.NavigateTo("/servicios/seleccionar-categoria"); 
+        }
+        private void EliminarProducto(int productoId)
+        {
+            var item = Servicio.ServicioProductos.FirstOrDefault(p => p.ProductoId == productoId);
+            if (item != null)
+                Servicio.ServicioProductos.Remove(item);
+        }
     }
 }

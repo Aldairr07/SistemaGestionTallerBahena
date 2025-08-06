@@ -1,0 +1,14 @@
+﻿@page "/servicios/seleccionar-categoria"
+@using ProyectoTallerBahena.Shared.Enums
+<h3>Selecciona una categoría de productos</h3>
+
+@foreach (var categoria in Enum.GetValues(typeof(CategoriaEnum)).Cast<CategoriaEnum>())
+{
+        <button class="btn btn-primary m-2" @onclick="() => Seleccionarcategoria(categoria)">
+        @categoria
+        </button>
+}
+
+<br />
+<button class="btn btn-outline-danger mt-4" @onclick="Volver">Volver a agregar servicio</button>
+

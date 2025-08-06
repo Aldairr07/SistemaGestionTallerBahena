@@ -16,7 +16,7 @@ namespace ProyectoTallerBahena.App.Repositories
         public ServicioRepository(TallerDbContext context) => _context = context;
 
         public async Task<List<Servicio>> GetAllAsync() => await _context.Servicios.Include(s => s.Productos).ToListAsync();
-        public async Task<Servicio?> GetByIdAsync(int id) => await _context.Servicios.Include(s => s.Productos).Include(s => s.Cliente).Include(s => s.Pagos).Include(s => s.Carro).FirstOrDefaultAsync(s => s.Id == id);
+        public async Task<Servicio?> GetByIdAsync(int id) => await _context.Servicios.Include(s => s.ServicioProductos).ThenInclude(sp => sp.Producto).Include(s => s.Cliente).Include(s => s.Pagos).Include(s => s.Carro).FirstOrDefaultAsync(s => s.Id == id);
         public async Task AddAsync(Servicio servicio) { _context.Servicios.Add(servicio); await _context.SaveChangesAsync(); }
         public async Task UpdateAsync(Servicio servicio) { _context.Servicios.Update(servicio); await _context.SaveChangesAsync(); }
         public async Task DeleteAsync(int id)

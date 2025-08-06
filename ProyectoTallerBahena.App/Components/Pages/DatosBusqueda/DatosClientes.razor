@@ -9,54 +9,71 @@
 else
 {
     <div class="card shadow p-4">
-        <div class="mb-3"><strong>Nombre:</strong> @Cliente.Nombre</div>
-        <div class="mb-3"><strong>Teléfono:</strong> @Cliente.Telefono</div>
-        <div class="mb-3"><strong>Correo electrónico:</strong> @Cliente.Email</div>
-        <div class="mb-3"><strong>RFC:</strong> @Cliente.RFC</div>
-        <div class="mb-3"><strong>Fecha de nacimiento:</strong> @Cliente.FechaNacimiento</div>
-
+        <div class="card shadow p-4">
+            <h4>Datos del Cliente</h4>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr><th>Nombre</th><td>@Cliente.Nombre</td></tr>
+                    <tr><th>Teléfono</th><td>@Cliente.Telefono</td></tr>
+                    <tr><th>Correo electrónico</th><td>@Cliente.Email</td></tr>
+                    <tr><th>RFC</th><td>@Cliente.RFC</td></tr>
+                    <tr><th>Fecha de nacimiento</th><td>@Cliente.FechaNacimiento</td></tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     @if (Cliente.Carros?.Any() == true)
     {
-        <h4 class="mt-4">Carros del Cliente</h4>
-        <ul>
-            @foreach (var carro in Cliente.Carros)
-            {
-                <li>
-                    <strong>Modelo:</strong> @carro.Modelo,
-                    <br /><br /><strong>Año:</strong> @carro.Año
-                </li>
-            }
-        </ul>
+        <div class="card shadow p-4 mt-4">
+            <h4>Carros del Cliente</h4>
+            <table class="table">
+                <thead>
+                    <tr><th>Modelo</th><th>Marca</th><th>Año</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var carro in Cliente.Carros)
+                    {
+                        <tr><td>@carro.Modelo</td><td>@carro.Marca</td><td>@carro.Año</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     }
 
     @if (Cliente.Servicios?.Any() == true)
     {
-        <h4 class="mt-4">Servicios del Cliente</h4>
-        <ul>
-            @foreach (var servicio in Cliente.Servicios)
-            {
-                <li>
-                    <strong>Servicio:</strong> @servicio.Nombre,
-                    <br /><br /><strong>Descripción:</strong> @servicio.Descripcion
-                </li>
-            }
-        </ul>
+        <div class="card shadow p-4 mt-4">
+            <h4>Servicios del Cliente</h4>
+            <table class="table">
+                <thead>
+                    <tr><th>Servicio</th><th>Descripción</th><th>Fecha de entrega</th><th>Carro (Servicio realizado)</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var servicio in Cliente.Servicios)
+                    {
+                        <tr><td>@servicio.Nombre</td><td>@servicio.Descripcion</td><td>@servicio.FechaEntrega</td><td>@servicio.Carro.Modelo</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     }
-
     @if (Cliente.Pagos?.Any() == true)
     {
-        <h4 class="mt-4">Pagos del Cliente</h4>
-        <ul>
-            @foreach (var pago in Cliente.Pagos)
-            {
-                <li>
-                    <strong>Monto:</strong> @pago.Monto,
-                    <br /><br /><strong>Fecha:</strong> @pago.FechaPago
-                </li>
-            }
-        </ul>
+        <div class="card shadow p-4 mt-4">
+            <h4>Pagos del Cliente</h4>
+            <table class="table">
+                <thead>
+                    <tr><th>Monto</th><th>Fecha</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var pago in Cliente.Pagos)
+                    {
+                        <tr><td>$@pago.Monto</td><td>@pago.FechaPago</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     }
 
     <button class="btn btn-secondary" @onclick="Volver">Volver</button>

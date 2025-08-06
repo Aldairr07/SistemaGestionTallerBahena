@@ -9,15 +9,16 @@
 else
 {
         <div class="card shadow p-4">
-            <div class="mb-3">
-                <strong>Nombre:</strong> @Empleado.Nombre
-            </div>
-            <div class="mb-3">
-                <strong>Fecha de nacimiento:</strong> @Empleado.FechaNacimiento
-            </div>
-            <div class="mb-3">
-                <strong>Sexo:</strong> @Empleado.Sexo
-            </div>
+        <div class="card shadow p-4">
+            <h4>Datos del Empleado</h4>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr><th>Nombre</th><td>@Empleado.Nombre</td></tr>
+                    <tr><th>Fecha de nacimiento</th><td>@Empleado.FechaNacimiento</td></tr>
+                    <tr><th>Sexo</th><td>@Empleado.Sexo</td></tr>
+                </tbody>
+            </table>
+        </div>
 
             <button class="btn btn-secondary" @onclick="Volver">Volver</button>
             <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>

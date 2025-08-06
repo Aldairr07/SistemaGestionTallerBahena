@@ -9,34 +9,47 @@
 else
 {
             <div class="card shadow p-4">
-                <div class="mb-3">
-                    <strong>Modelo:</strong> @Carro.Modelo
-                </div>
-                <div class="mb-3">
-                    <strong>Año:</strong> @Carro.Año
-                </div>
-                <div class="mb-3">
-                    <strong>Marca:</strong> @Carro.Marca
-                </div>
-                <div class="mb-3">
-                    <strong>Cliente:</strong> @(Carro.Cliente != null ? Carro.Cliente.Nombre  : "Sin cliente")
+                <div class="card shadow p-4">
+                    <h4>Datos del Carro</h4>
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr><th>Modelo</th><td>@Carro.Modelo</td></tr>
+                            <tr><th>Año</th><td>@Carro.Año</td></tr>
+                            <tr><th>Marca</th><td>@Carro.Marca</td></tr>
+                            <tr><th>Cliente</th><td>@(Carro.Cliente != null ? Carro.Cliente.Nombre : "Sin cliente")</td></tr>
+                        </tbody>
+                    </table>
                 </div>
 
-                @if (Carro.Servicios?.Any() == true)
-                {
-                    <h4 class="mt-4">Servicios del Carro Realizados</h4>
-                    <ul>
-                        @foreach (var servicio in Carro.Servicios)
-                        {
-                            <li>
-                                <strong>Servicio:</strong> @servicio.Nombre,
-                                <br /><br /><strong>Descripción:</strong> @servicio.Descripcion
-                                <br /><br /><strong>Fecha de entrega:</strong> @servicio.FechaEntrega,
-                                <br /><br /><strong>Precio total:</strong> $@servicio.PrecioTotal
-                            </li>
-                        }
-                    </ul>
-                }
+                    @if (Carro.Servicios?.Any() == true)
+                    {
+                        <div class="card shadow p-4 mt-4">
+                            <h4>Servicios del Carro Realizados</h4>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Servicio</th>
+                                        <th>Descripción</th>
+                                        <th>Fecha de entrega</th>
+                                        <th>Próximo servicio </th>
+                                        <th>Precio total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var servicio in Carro.Servicios)
+                                    {
+                                        <tr>
+                                            <td>@servicio.Nombre</td>
+                                            <td>@servicio.Descripcion</td>
+                                            <td>@servicio.FechaEntrega</td>
+                                            <td>@servicio.ProximoServicio</td>
+                                            <td>$@servicio.PrecioTotal</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
 
                 <button class="btn btn-secondary" @onclick="Volver">Volver</button>
                 <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>

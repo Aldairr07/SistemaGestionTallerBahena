@@ -9,21 +9,18 @@
 else
 {
     <div class="card shadow p-4">
-        <div class="mb-3">
-            <strong>Monto:</strong> $@Pago.Monto
-        </div>
-        <div class="mb-3">
-            <strong>Anticipo:</strong> $@Pago.Anticipo
-        </div>
-        <div class="mb-3">
-            <strong>Fecha De Pago:</strong> @Pago.FechaPago
-        </div>
-        <div class="mb-3">
-            <strong>Cliente:</strong> @(Pago.Cliente != null ? Pago.Cliente.Nombre : "Sin cliente")
-        </div>
-        <div class="mb-3">
-            <strong>Servicio (Nombre):</strong> @(Pago.Servicio != null ? Pago.Servicio.Nombre : "Sin servicio")
-            <br/><br/><strong>Servicio (Descripción):</strong> @(Pago.Servicio != null ? Pago.Servicio.Descripcion : "Sin servicio")
+        <div class="card shadow p-4">
+            <h4>Pago</h4>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr><th>Monto</th><td>$@Pago.Monto</td></tr>
+                    <tr><th>Anticipo</th><td>$@Pago.Anticipo</td></tr>
+                    <tr><th>Fecha de Pago</th><td>@Pago.FechaPago</td></tr>
+                    <tr><th>Cliente</th><td>@(Pago.Cliente != null ? Pago.Cliente.Nombre : "Sin cliente")</td></tr>
+                    <tr><th>Servicio (Nombre)</th><td>@(Pago.Servicio != null ? Pago.Servicio.Nombre : "Sin servicio")</td></tr>
+                    <tr><th>Servicio (Descripción)</th><td>@(Pago.Servicio != null ? Pago.Servicio.Descripcion : "Sin servicio")</td></tr>
+                </tbody>
+            </table>
         </div>
 
         <button class="btn btn-secondary" @onclick="Volver">Volver</button>

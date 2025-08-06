@@ -9,10 +9,14 @@
 else
 {
         <div class="card shadow p-4">
-            <div class="mb-3">
-                <strong>Nombre:</strong> @Marca.Nombre
+            <div class="card shadow p-4">
+                <h4>Marca</h4>
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr><th>Nombre</th><td>@Marca.Nombre</td></tr>
+                    </tbody>
+                </table>
             </div>
-
             <button class="btn btn-secondary" @onclick="Volver">Volver</button>
             <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>
         </div>

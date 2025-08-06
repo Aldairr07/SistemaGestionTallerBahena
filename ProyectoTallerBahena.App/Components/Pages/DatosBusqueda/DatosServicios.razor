@@ -8,50 +8,73 @@
 }
 else
 {
-            <div class="card shadow p-4">
-                <div class="mb-3">
-                    <strong>Cliente (Nombre):</strong> @(Servicio.Cliente != null ? Servicio.Cliente.Nombre : "Sin cliente")
-                </div>
-                <div class="mb-3">
-                    <strong>Carro (Modelo)</strong> @(Servicio.Carro  != null ? Servicio.Carro.Modelo : "Sin Carro")
-                    <br /><strong>Carro (Año):</strong> @(Servicio.Carro != null ? Servicio.Carro.Año : "Sin Carro")
-                </div>
-                <div class="mb-3">
-                    <strong>Servicio (Nombre):</strong> @Servicio.Nombre
-                </div>
-                <div class="mb-3">
-                    <strong>Descripción del servicio:</strong> @Servicio.Descripcion
-                </div>
-                <div class="mb-3">
-                    <strong>Tipo:</strong> @Servicio.Tipo
-                </div>
-                <div class="mb-3">
-                    <strong>Estatus:</strong> @Servicio.Estatus
-                </div>
-                <div class="mb-3">
-                    <strong>Fecha agendada:</strong> @Servicio.FechaAgendada
-                </div>
-                <div class="mb-3">
-                    <strong>Fecha de inicio de servicio:</strong> @Servicio.FechaInicio
-                </div>
-                <div class="mb-3">
-                    <strong>Fecha de conslusión de servicio:</strong> @Servicio.FechaConclusion
-                </div>
-                <div class="mb-3">
-                    <strong>Próximo servicio:</strong> @Servicio.ProximoServicio
-                </div>
-                <div class="mb-3">
-                    <strong>Fecha de entrega:</strong> @Servicio.FechaEntrega
-                </div>
-                <div class="mb-3">
-                    <strong>Precio del servicio:</strong> @Servicio.PrecioServicio
-                </div>
-                <div class="mb-3">
-                    <strong>Precio total:</strong> @Servicio.PrecioTotal
-                </div>
-                <div class="mb-3">
-                    <strong>Adeudo:</strong> @Servicio.Adeudo
-                </div>
+    <div class="card shadow p-4">
+        <h4>Datos del servicio</h4>
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <th>Cliente (Nombre)</th>
+                    <td>@(Servicio.Cliente != null ? Servicio.Cliente.Nombre : "Sin cliente")</td>
+                </tr>
+                <tr>
+                    <th>Carro (Modelo)</th>
+                    <td>@(Servicio.Carro != null ? Servicio.Carro.Modelo : "Sin Carro")</td>
+                </tr>
+                <tr>
+                    <th>Carro (Año)</th>
+                    <td>@(Servicio.Carro != null ? Servicio.Carro.Año : "Sin Carro")</td>
+                </tr>
+                <tr>
+                    <th>Servicio (Nombre)</th>
+                    <td>@Servicio.Nombre</td>
+                </tr>
+                <tr>
+                    <th>Descripción del servicio</th>
+                    <td>@Servicio.Descripcion</td>
+                </tr>
+                <tr>
+                    <th>Tipo</th>
+                    <td>@Servicio.Tipo</td>
+                </tr>
+                <tr>
+                    <th>Estatus</th>
+                    <td>@Servicio.Estatus</td>
+                </tr>
+                <tr>
+                    <th>Fecha agendada</th>
+                    <td>@Servicio.FechaAgendada</td>
+                </tr>
+                <tr>
+                    <th>Fecha de inicio de servicio</th>
+                    <td>@Servicio.FechaInicio</td>
+                </tr>
+                <tr>
+                    <th>Fecha de conclusión de servicio</th>
+                    <td>@Servicio.FechaConclusion</td>
+                </tr>
+                <tr>
+                    <th>Próximo servicio</th>
+                    <td>@Servicio.ProximoServicio</td>
+                </tr>
+                <tr>
+                    <th>Fecha de entrega</th>
+                    <td>@Servicio.FechaEntrega</td>
+                </tr>
+                <tr>
+                    <th>Precio del servicio</th>
+                    <td>@Servicio.PrecioServicio</td>
+                </tr>
+                <tr>
+                    <th>Precio total</th>
+                    <td>@Servicio.PrecioTotal</td>
+                </tr>
+                <tr>
+                    <th>Adeudo</th>
+                    <td>@Servicio.Adeudo</td>
+                </tr>
+            </tbody>
+        </table>
+
                 @if (Servicio.Pagos?.Any() == true)
                 {
                     <h4 class="mt-4">Pagos del servicio realizados</h4>
@@ -65,22 +88,28 @@ else
                         }
                     </ul>
                 }
-                @if (Servicio.Productos?.Any() == true)
-                {
-                    <h4 class="mt-4">Productos del servicio realizados</h4>
-                    <ul>
-                        @foreach (var producto in Servicio.Productos)
-                        {
-                            <li>
-                                <strong>Producto:</strong> @producto.Nombre,
-                                <br /><strong>Categoría:</strong> @producto.Categoria
-                                <br /><strong>Precio:</strong> $@producto.Precio
-@*                                 <br /><strong>Refaccionaria:</strong> $@producto.Refaccionaria.Nombre
- *@                            </li>
-                        }
-                    </ul>
-                }
-
+                    <h4>Datos de los productos utilizados</h4>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nombre (Producto)</th>
+                                <th>Cantidad de producto</th>
+                                <th>Precio (Producto)</th>
+                                <th>Total por productos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var sp in Servicio.ServicioProductos)
+                            {
+                                <tr>
+                                    <td>@sp.Producto.Nombre</td>
+                                    <td>@sp.Cantidad</td>
+                                    <td>$@sp.Producto.Precio</td>
+                                    <td>$@(sp.Producto.Precio * sp.Cantidad)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
                 <button class="btn btn-secondary" @onclick="Volver">Volver</button>
                 <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>
             </div>

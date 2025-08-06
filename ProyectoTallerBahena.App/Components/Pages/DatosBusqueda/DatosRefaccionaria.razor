@@ -9,14 +9,15 @@
 else
 {
     <div class="card shadow p-4">
-        <div class="mb-3">
-            <strong>Nombre:</strong> @Refaccionaria.Nombre
-        </div>
-        <div class="mb-3">
-            <strong>Dirección:</strong> @Refaccionaria.Direccion
-        </div>
-        <div class="mb-3">
-            <strong>Teléfono:</strong> @Refaccionaria.Telefono
+        <div class="card shadow p-4">
+            <h4>Refaccionaria</h4>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr><th>Nombre</th><td>@Refaccionaria.Nombre</td></tr>
+                    <tr><th>Dirección</th><td>@Refaccionaria.Direccion</td></tr>
+                    <tr><th>Teléfono</th><td>@Refaccionaria.Telefono</td></tr>
+                </tbody>
+            </table>
         </div>
 
         <button class="btn btn-secondary" @onclick="Volver">Volver</button>

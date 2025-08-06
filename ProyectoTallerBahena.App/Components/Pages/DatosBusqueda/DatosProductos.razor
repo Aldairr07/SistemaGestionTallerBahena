@@ -9,22 +9,18 @@
 else
 {
             <div class="card shadow p-4">
-                <div class="mb-3">
-                    <strong>Nombre:</strong> @Producto.Nombre
+                <div class="card shadow p-4">
+                    <h4>Producto</h4>
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr><th>Nombre</th><td>@Producto.Nombre</td></tr>
+                            <tr><th>Categoría</th><td>@Producto.Categoria</td></tr>
+                            <tr><th>Precio</th><td>$@Producto.Precio</td></tr>
+                            <tr><th>Marca</th><td>@(Producto.Marca != null ? Producto.Marca.Nombre : "Sin marca")</td></tr>
+                            <tr><th>Refaccionaria</th><td>@(Producto.Refaccionaria != null ? Producto.Refaccionaria.Nombre : "Sin refaccionaria")</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-                <div class="mb-3">
-                    <strong>Categoria:</strong> @Producto.Categoria
-                </div>
-                <div class="mb-3">
-                    <strong>Precio:</strong> $@Producto.Precio
-                </div>
-                <div class="mb-3">
-                    <strong>Marca:</strong> @(Producto.Marca != null ? Producto.Marca.Nombre : "Sin marca")
-                </div>
-                <div class="mb-3">
-                    <strong>Refaccionaria:</strong> @(Producto.Refaccionaria != null ? Producto.Refaccionaria.Nombre : "Sin refaccionaria")
-                </div>
-
                 <button class="btn btn-secondary" @onclick="Volver">Volver</button>
                 <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>
             </div>

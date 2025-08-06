@@ -5,7 +5,16 @@
 
 @if(!this.IsSaved)
 {
-    <EditForm method="post" Model="Servicio" OnSubmit="OnSubmit" Enhance FormName="Agregarservicio">
+    <EditForm Model="@Servicio" OnValidSubmit="OnSubmit">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold">Escoge productos que se asociarán a este servicio:</span>
+            <button type="button" class="btn btn-primary" @onclick="IrASeleccionDeCategorias">
+                Agregar Productos
+            </button>
+        </div>
+
         <div class="row mb-3">
             <label for="name" class="col-form-label col-md-3"> Nombre de servicio </label>
             <div class="col-md-8">
@@ -39,7 +48,7 @@
                     <option value="">-- Seleccione un Carro --</option>
                     @foreach (var carro in Carros)
                     {
-                        <option value="@carro.Id">@carro.Modelo, @carro.Año</option>
+                        <option value="@carro.Id">@carro.Marca - @carro.Modelo/@carro.Año</option>
                     }
                 </InputSelect>
             </div>

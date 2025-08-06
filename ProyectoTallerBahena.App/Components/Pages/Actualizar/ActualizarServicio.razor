@@ -12,6 +12,12 @@ else
     <EditForm Model="Servicio" OnValidSubmit="GuardarCambios">
         <DataAnnotationsValidator />
         <ValidationSummary />
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold">Escoge productos que se asociarán a este servicio:</span>
+            <button type="button" class="btn btn-primary" @onclick="IrASeleccionDeCategorias">
+                Agregar Productos
+            </button>
+        </div>
 
         <div class="row mb-3">
             <label class="col-form-label col-md-3">Nombre</label>
@@ -44,27 +50,31 @@ else
                     <option value="">-- Seleccione un Carro --</option>
                     @foreach (var carro in Carros)
                     {
-                        <option value="@carro.Id">@carro.Modelo, @carro.Año</option>
+                        <option value="@carro.Id">@carro.Marca - @carro.Modelo/@carro.Año</option>
                     }
                 </InputSelect>
             </div>
         </div>
 
-        <div class="row col-md-12">
-            <label for="name" class="col-form-label col-md-3"> Categoria </label>
-            <InputSelect id="tipo" class="form-select col-md-1" @bind-Value="@this.Servicio.Tipo">
-                <option value="@ServicioEnum.Correctivo">Correctivo</option>
-                <option value="@ServicioEnum.Preventivo">Preventivo</option>
-                <option value="@ServicioEnum.Reparacion">Reparación</option>
-            </InputSelect>
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3"> Categoria del servicio </label>
+            <div class="col-md-8">
+                <InputSelect id="tipo" class="form-select col-md-1" @bind-Value="@this.Servicio.Tipo">
+                    <option value="@ServicioEnum.Correctivo">Correctivo</option>
+                    <option value="@ServicioEnum.Preventivo">Preventivo</option>
+                    <option value="@ServicioEnum.Reparacion">Reparación</option>
+                </InputSelect>
+            </div>
         </div>
-        <div class="row col-md-12">
-            <label for="name" class="col-form-label col-md-3"> Categoria </label>
-            <InputSelect id="status" class="form-select col-md-1" @bind-Value="@this.Servicio.Estatus">
-                <option value="@EstatusEnum.Espera">Espera</option>
-                <option value="@EstatusEnum.Terminado">Terminado</option>
-                <option value="@EstatusEnum.Servicio">Servicio</option>
-            </InputSelect>
+        <div class="row mb-3">
+            <label class="col-form-label col-md-3"> Estatus </label>
+            <div class="col-md-8">
+                <InputSelect id="status" class="form-select col-md-1" @bind-Value="@this.Servicio.Estatus">
+                    <option value="@EstatusEnum.Espera">Espera</option>
+                    <option value="@EstatusEnum.Terminado">Terminado</option>
+                    <option value="@EstatusEnum.Servicio">Servicio</option>
+                </InputSelect>
+            </div>
         </div>
         <div class="row mb-3">
             <label class="col-form-label col-md-3"> Fecha de agendada </label>
@@ -114,7 +124,35 @@ else
                 <InputNumber class="form-control" @bind-Value="Servicio.Adeudo" />
             </div>
         </div>
-
+        @if (Servicio.ServicioProductos?.Any() == true)
+        {
+            <h4>Productos agregados</h4>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>Total</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sp in Servicio.ServicioProductos)
+                    {
+                        <tr>
+                            <td>@sp.Producto?.Nombre</td>
+                            <td>@sp.Cantidad</td>
+                            <td>$@sp.Producto?.Precio</td>
+                            <td>$@(sp.Cantidad * sp.Producto?.Precio)</td>
+                            <td>
+                                <button type="button" class="btn btn-danger btn-sm" @onclick="() => EliminarProducto(sp.ProductoId.Value)">Eliminar</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
         <button type="submit" class="btn btn-primary">Guardar</button>
         <button class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>
     </EditForm>
