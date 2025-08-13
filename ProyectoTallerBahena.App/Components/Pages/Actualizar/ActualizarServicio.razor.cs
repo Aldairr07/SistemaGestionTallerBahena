@@ -44,29 +44,33 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         }
 
         protected async Task GuardarCambios()
+{
+    // Primero, asignamos los productos seleccionados al objeto de servicio en memoria.
+    // Esto asegura que si el usuario confirma, el objeto 'Servicio' está completo y listo para ser guardado.
+    Servicio.ServicioProductos = SeleccionProductoService.ProductosSeleccionados
+        .Select(p => new ServicioProducto
         {
-            var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionActualizacion");
-            if (resultado.TryGetProperty("isConfirmed", out JsonElement isConfirmedProp))
-            {
-                bool isConfirmed = isConfirmedProp.GetBoolean();
+            ServicioId = this.Id, // Aseguramos que la FK esté presente
+            ProductoId = p.ProductoId,
+            Cantidad = p.Cantidad
+        }).ToList();
 
-                if (isConfirmed)
-                {
+    var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionActualizacion");
+    if (resultado.TryGetProperty("isConfirmed", out JsonElement isConfirmedProp))
+    {
+        bool isConfirmed = isConfirmedProp.GetBoolean();
 
-                    await ServicioService.ActualizarServicioAsync(Servicio);
-                    Navigation.NavigateTo("/servicios");
-                    await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
-                }
-            }
-                            Servicio.ServicioProductos = SeleccionProductoService.ProductosSeleccionados
-                .Select(p => new ServicioProducto
-                {
-                   ProductoId = p.ProductoId,
-                   Cantidad = p.Cantidad
-                }).ToList();
-
-
+        if (isConfirmed)
+        {
+            // Solo si se confirma, se manda a actualizar el servicio completo a la base de datos.
+            await ServicioService.ActualizarServicioAsync(Servicio);
+            Navigation.NavigateTo("/servicios");
+            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
         }
+        // Si no se confirma (isConfirmed es false), no se hace nada, y los cambios a Servicio.ServicioProductos
+        // no se persisten porque nunca se llamó a ActualizarServicioAsync.
+    }
+}
 
         protected void Cancelar()
         {
