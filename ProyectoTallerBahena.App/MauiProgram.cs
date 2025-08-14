@@ -1,12 +1,14 @@
-﻿using Microsoft.AspNetCore.Components.WebView.Maui;
+﻿using CurrieTechnologies.Razor.SweetAlert2;
+using Microsoft.AspNetCore.Components.WebView.Maui;
 using Microsoft.EntityFrameworkCore;
 using ProyectoTallerBahena.App.Contracts.Repositories;
 using ProyectoTallerBahena.App.Contracts.Services;
-using TallerMecanicoBahena.App.Data;
+using ProyectoTallerBahena.App.Dto;
 using ProyectoTallerBahena.App.Repositories;
 using ProyectoTallerBahena.App.Services;
-using CurrieTechnologies.Razor.SweetAlert2;
-using ProyectoTallerBahena.App.Dto;
+using TallerMecanicoBahena.App.Data;
+using QuestPDF.Infrastructure; 
+
 namespace ProyectoTallerBahena.App
 {
     public static class MauiProgram
@@ -14,6 +16,10 @@ namespace ProyectoTallerBahena.App
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
+
+            // --- LÍNEA AGREGADA AQUÍ ---
+            
+            QuestPDF.Settings.License = LicenseType.Community;
 
             builder
                 .UseMauiApp<App>()
@@ -53,6 +59,7 @@ namespace ProyectoTallerBahena.App
             builder.Services.AddScoped<IRefaccionariaService, RefaccionariaService>();
             builder.Services.AddScoped<IPagoService, PagoService>();
             builder.Services.AddScoped<IServicioProductoService, ServicioProductoService>();
+            builder.Services.AddScoped<PdfService>();
 
 
             builder.Services.AddSingleton<SeleccionProductoService>();
@@ -66,7 +73,6 @@ namespace ProyectoTallerBahena.App
             context.Database.EnsureCreated();
 
             return app;
-
         }
     }
 }
