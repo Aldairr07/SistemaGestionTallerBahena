@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using ProyectoTallerBahena.App.Contracts.Services;
+using ProyectoTallerBahena.App.Services;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
 using System.Collections.Generic;
@@ -21,6 +22,10 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
 
         [Inject]
         public NavigationManager Navigation { get; set; }
+
+        [Inject] 
+        public PdfService PdfService { get; set; }
+
         [Inject]
         public IJSRuntime JS {  get; set; }
         protected Empleado Empleado { get; set; }
@@ -48,6 +53,14 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
                     await JS.InvokeVoidAsync("mostrarAlertaSimple", "Eliminado", "El registro fue eliminado correctamente", "success");
                 }
             }
+        }
+
+        protected async Task GenerarPdf()
+        {
+            if (Empleado is null) return;
+            var pdfBytes = PdfService.GenerarPdfEmpleado(Empleado);
+            using var streamRef = new DotNetStreamReference(new MemoryStream(pdfBytes));
+            await JS.InvokeVoidAsync("downloadFileFromStream", $"Empleado_{Empleado.Nombre}.pdf", streamRef);
         }
 
 

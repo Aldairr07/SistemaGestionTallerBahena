@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using ProyectoTallerBahena.App.Services;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
 using System.Collections.Generic;
@@ -20,6 +21,9 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
 
         [Inject]
         public NavigationManager Navigation { get; set; }
+
+        [Inject] 
+        public PdfService PdfService { get; set; }
         [Inject]
         public IJSRuntime JS {  get; set; }
         protected Carro Carro { get; set; }
@@ -48,6 +52,14 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
                     await JS.InvokeVoidAsync("mostrarAlertaSimple", "Eliminado", "El registro fue eliminado correctamente", "success");
                 }
             }
+        }
+
+        protected async Task GenerarPdf()
+        {
+            if (Carro is null) return;
+            var pdfBytes = PdfService.GenerarPdfCarro(Carro);
+            using var streamRef = new DotNetStreamReference(new MemoryStream(pdfBytes));
+            await JS.InvokeVoidAsync("downloadFileFromStream", $"Carro_{Carro.Modelo}.pdf", streamRef);
         }
 
 

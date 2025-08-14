@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using ProyectoTallerBahena.App.Contracts.Services;
+using ProyectoTallerBahena.App.Services;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
 using System.Collections.Generic;
@@ -21,6 +22,10 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
 
         [Inject]
         public NavigationManager Navigation { get; set; }
+
+        [Inject] 
+        public PdfService PdfService { get; set; }
+
         [Inject]
         IJSRuntime JS {  get; set; }
         protected Refaccionaria Refaccionaria { get; set; }
@@ -49,6 +54,14 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
                 }
             }
 
+        }
+
+        protected async Task GenerarPdf()
+        {
+            if (Refaccionaria is null) return;
+            var pdfBytes = PdfService.GenerarPdfRefaccionaria(Refaccionaria);
+            using var streamRef = new DotNetStreamReference(new MemoryStream(pdfBytes));
+            await JS.InvokeVoidAsync("downloadFileFromStream", $"Refaccionaria_{Refaccionaria.Nombre}.pdf", streamRef);
         }
 
     }
