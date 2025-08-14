@@ -84,6 +84,140 @@ namespace ProyectoTallerBahena.App.Services
                 col.Item().Text(text => { text.Span("Email: ").SemiBold(); text.Span(cliente.Email); });
                 col.Item().Text(text => { text.Span("RFC: ").SemiBold(); text.Span(cliente.RFC); });
                 col.Item().Text(text => { text.Span("Fecha de Nacimiento: ").SemiBold(); text.Span($"{cliente.FechaNacimiento:dd/MM/yyyy}"); });
+
+                if (cliente.Carros != null && cliente.Carros.Any())
+                {
+                    col.Item().Text("Carros del cliente").SemiBold().FontSize(16);
+
+                    col.Item().Table(table =>
+                    {
+                        table.ColumnsDefinition(columns =>
+                        {
+                            columns.RelativeColumn(); 
+                            columns.RelativeColumn(); 
+                            columns.RelativeColumn(); 
+                        });
+
+                        table.Header(header =>
+                        {
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Modelo").SemiBold();
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Marca").SemiBold();
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Año").SemiBold();
+                        });
+
+                        foreach (var auto in cliente.Carros)
+                        {
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text(auto.Modelo);
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text(auto.Marca);
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text(auto.Año.ToString());
+                        }
+                    });
+                }
+                else
+                {
+                    col.Item().Text("No tiene carros registrados.");
+                }
+
+                if (cliente.Servicios != null && cliente.Servicios.Any())
+                {
+                    col.Item().Text("Servicios del cliente:").SemiBold().FontSize(16);
+
+                    foreach (var servicio in cliente.Servicios)
+                    {
+                        col.Item().Table(table =>
+                        {
+                            table.ColumnsDefinition(columns =>
+                            {
+                                columns.RelativeColumn(1); 
+                                columns.RelativeColumn(3); 
+                            });
+
+                            table.Cell().ColumnSpan(2)
+                           .Background("#51D1F6")
+                           .Border(1)
+                           .Padding(5)
+                           .AlignCenter()
+                           .Text($"{servicio.Nombre}")
+                           .SemiBold()
+                           .FontSize(12)
+                           .FontColor("#000000");
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Nombre").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.Nombre);
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Descripción").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.Descripcion);
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Tipo de servicio").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.Tipo.ToString());
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Fecha (Inicio)").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.FechaInicio.ToString("dd/MM/yyyy"));
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Fecha (Conclusión)").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.FechaConclusion.ToString("dd/MM/yyyy"));
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Próximo servicio").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.ProximoServicio?.ToString("dd/MM/yyyy") ?? "");
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Fecha (Entrega)").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.FechaEntrega.ToString("dd/MM/yyyy"));
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Precio del servicio").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.PrecioServicio.ToString());
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Precio Total").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.PrecioTotal.ToString());
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Adeudo").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.Adeudo.ToString());
+                        });
+
+                        // Espacio entre servicios
+                        col.Item().Text("");
+                    }
+                }
+                else
+                {
+                    col.Item().Text("No tiene servicios registrados.");
+                }
+
+                if (cliente.Pagos != null && cliente.Pagos.Any())
+                {
+                    col.Item().Text("Pagos del cliente").SemiBold().FontSize(16);
+
+                    col.Item().Table(table =>
+                    {
+                        table.ColumnsDefinition(columns =>
+                        {
+                            columns.RelativeColumn();
+                            columns.RelativeColumn();
+                            columns.RelativeColumn();
+                            columns.RelativeColumn();
+                        });
+
+                        table.Header(header =>
+                        {
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Monto").SemiBold();
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Anticipo").SemiBold();
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Fecha de pago").SemiBold();
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Servicio").SemiBold();
+                        });
+
+                        foreach (var pago in cliente.Pagos)
+                        {
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.Monto.ToString());
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.Anticipo.ToString());
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.FechaPago.ToString("dd/MM/yyyy"));
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.Servicio?.Nombre ?? "SN/S");
+
+                        }
+                    });
+                }
+                else
+                {
+                    col.Item().Text("No tiene pagos registrados.");
+                }
+
             });
         }
 
@@ -96,6 +230,70 @@ namespace ProyectoTallerBahena.App.Services
                 col.Item().Text(text => { text.Span("Marca: ").SemiBold(); text.Span(carro.Marca); });
                 col.Item().Text(text => { text.Span("Año: ").SemiBold(); text.Span(carro.Año.ToString()); });
                 col.Item().Text(text => { text.Span("Propietario: ").SemiBold(); text.Span(carro.Cliente?.Nombre ?? "No asignado"); });
+
+                if (carro.Servicios != null && carro.Servicios.Any())
+                {
+                    col.Item().Text("Servicios del carro:").SemiBold().FontSize(16);
+
+                    foreach (var servicio in carro.Servicios)
+                    {
+                        col.Item().Table(table =>
+                        {
+                            table.ColumnsDefinition(columns =>
+                            {
+                                columns.RelativeColumn(1); // Campo
+                                columns.RelativeColumn(3); // Valor
+                            });
+
+                            table.Cell().ColumnSpan(2)
+                           .Background("#51D1F6")
+                           .Border(1)
+                           .Padding(5)
+                           .AlignCenter()
+                           .Text($"{servicio.Nombre}")
+                           .SemiBold()
+                           .FontSize(12)
+                           .FontColor("#000000");
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Nombre").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.Nombre);
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Descripción").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.Descripcion);
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Tipo de servicio").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.Tipo.ToString());
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Fecha (Inicio)").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.FechaInicio.ToString("dd/MM/yyyy"));
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Fecha (Conclusión)").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.FechaConclusion.ToString("dd/MM/yyyy"));
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Próximo servicio").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.ProximoServicio?.ToString("dd/MM/yyyy") ?? "");
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Fecha (Entrega)").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.FechaEntrega.ToString("dd/MM/yyyy"));
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Precio del servicio").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.PrecioServicio.ToString());
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Precio Total").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.PrecioTotal.ToString());
+
+                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Adeudo").SemiBold();
+                            table.Cell().Border(1).Padding(5).Text(servicio.Adeudo.ToString());
+                        });
+
+                        // Espacio entre servicios
+                        col.Item().Text("");
+                    }
+                }
+                else
+                {
+                    col.Item().Text("No tiene servicios registrados.");
+                }
+
             });
         }
 
@@ -161,17 +359,60 @@ namespace ProyectoTallerBahena.App.Services
             {
                 col.Spacing(20);
                 col.Item().Text("Información General").Bold().FontSize(16);
-                col.Item().Grid(grid => { grid.Columns(2); grid.Item().Text($"Cliente: {servicio.Cliente?.Nombre ?? "N/A"}"); grid.Item().Text($"Carro: {servicio.Carro?.Modelo ?? "N/A"} ({servicio.Carro?.Año})"); grid.Item().Text($"Tipo: {servicio.Tipo}"); grid.Item().Text($"Estatus: {servicio.Estatus}"); });
+                col.Item().Text($"Cliente: {servicio.Cliente?.Nombre ?? "N/A"}");
+                col.Item().Text(text => { text.Span("Nombre (Servicio): ").SemiBold(); text.Span(servicio.Nombre); });
+                col.Item().Text($"Carro: {servicio.Carro?.Modelo ?? "N/A"} - Año ({servicio.Carro?.Año})");
+                col.Item().Text(text => { text.Span("Descripción: ").SemiBold(); text.Span(servicio.Descripcion); });
+                col.Item().Text(text => { text.Span("Tipo: ").SemiBold(); text.Span(servicio.Tipo.ToString()); });
+                col.Item().Text(text => { text.Span("Estatus: ").SemiBold(); text.Span(servicio.Estatus.ToString()); });
+                col.Item().Text(text => { text.Span("Fecha agendada: ").SemiBold(); text.Span(servicio.FechaAgendada.ToString("dd/MM/yyyy")); });
+                col.Item().Text(text => { text.Span("Teléfono: ").SemiBold(); text.Span(servicio.FechaInicio.ToString("dd/MM/yyyy")); });
+                col.Item().Text(text => { text.Span("Nombre: ").SemiBold(); text.Span(servicio.FechaConclusion.ToString("dd/MM/yyyy")); });
+                col.Item().Text(text => { text.Span("Dirección: ").SemiBold(); text.Span(servicio.FechaEntrega.ToString("dd/MM/yyyy")); });
+                col.Item().Text(text => { text.Span("Teléfono: ").SemiBold(); text.Span(servicio.ProximoServicio?.ToString("dd/MM/yyyy")); });
+                col.Item().Text(text => { text.Span("Nombre: ").SemiBold(); text.Span(servicio.PrecioServicio.ToString()); });
+                col.Item().Text(text => { text.Span("Descripción: ").SemiBold(); text.Span(servicio.PrecioTotal.ToString()); });
+                col.Item().Text(text => { text.Span("Tipo: ").SemiBold(); text.Span(servicio.Adeudo.ToString()); });
+
+
                 if (servicio.ServicioProductos?.Any() == true)
                 {
                     col.Item().Text("Productos Utilizados").Bold().FontSize(16);
+
                     col.Item().Table(table =>
                     {
-                        table.ColumnsDefinition(columns => { columns.RelativeColumn(3); columns.RelativeColumn(); columns.RelativeColumn(); columns.RelativeColumn(); });
-                        table.Header(header => { header.Cell().Text("Producto"); header.Cell().Text("Cantidad"); header.Cell().Text("Precio Unit."); header.Cell().Text("Subtotal"); });
-                        foreach (var sp in servicio.ServicioProductos) { table.Cell().Text(sp.Producto?.Nombre ?? "N/A"); table.Cell().Text(sp.Cantidad); table.Cell().Text($"${sp.Producto?.Precio:N2}"); table.Cell().Text($"${(sp.Cantidad * sp.Producto?.Precio):N2}"); }
+                        table.ColumnsDefinition(columns =>
+                        {
+                            columns.RelativeColumn(3); 
+                            columns.RelativeColumn(); 
+                            columns.RelativeColumn();  
+                            columns.RelativeColumn(); 
+                        });
+
+                        // Encabezado
+                        table.Header(header =>
+                        {
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Producto").SemiBold();
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Cantidad").SemiBold();
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Precio Unit.").SemiBold();
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Subtotal").SemiBold();
+                        });
+
+                        // Filas de productos
+                        foreach (var sp in servicio.ServicioProductos)
+                        {
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text(sp.Producto?.Nombre ?? "N/A");
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text(sp.Cantidad.ToString());
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text($"${sp.Producto?.Precio:N2}");
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text($"${(sp.Cantidad * (sp.Producto?.Precio ?? 0)):N2}");
+                        }
                     });
                 }
+                else
+                {
+                    col.Item().Text("No tiene productos registrados.");
+                }
+
                 col.Item().AlignRight().Text(text =>
                 {
                     text.Span($"Precio Total: ${servicio.PrecioTotal:N2}").Bold();
