@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using ProyectoTallerBahena.App.Contracts.Services;
+using ProyectoTallerBahena.App.Services;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,9 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
     {
         [Parameter]
         public int Id { get; set; }
+
+        [Inject]
+        public PdfService PdfService { get; set; } // Inyecta nuestro nuevo servicio
 
         [Inject]
         public IClienteService ClienteService { get; set; }
@@ -49,6 +53,19 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
                 }
             }
 
+        }
+
+        protected async Task GenerarPdf()
+        {
+            // 1. Llama al servicio para generar el PDF en memoria
+            var pdfBytes = PdfService.GenerarPdfCliente(Cliente);
+
+            // 2. Crea un stream a partir de los bytes
+            var stream = new MemoryStream(pdfBytes);
+            using var streamRef = new DotNetStreamReference(stream: stream);
+
+            // 3. Llama al helper de JS para iniciar la descarga
+            await JS.InvokeVoidAsync("downloadFileFromStream", $"Cliente_{Cliente.Nombre}.pdf", streamRef);
         }
 
 
