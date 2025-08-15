@@ -1,61 +1,72 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">ProyectoTallerBahena.App</a>
+﻿<div class="nav-container">
+    <div class="logo-container">
+        <!-- Cambia "images/Logo Taller.png" por la ruta a tu logo en wwwroot/images/ -->
+        <img src="images/Logo.png" alt="Logo del Taller" />
+        <a class="navbar-brand" href="">Taller Bahena</a>
     </div>
-</div>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+    <!-- Este input controla el menú en móviles -->
+    <input type="checkbox" title="Navigation menu" class="navbar-toggler" />
 
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/agregarcliente">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Cliente
-            </NavLink>
-        </div>
-                <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/agregarempleado">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Empleado
-            </NavLink>
-        </div>
-          <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/agregarproducto">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Producto 
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/agregarmarca">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Marca
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/agregarrefaccionaria">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Refaccionaria
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/agregarpago">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Pago
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/agregarservicios">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Servicio
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/agregarcarro">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Carro
-            </NavLink>
-        </div>
+    <!-- Este div contiene los enlaces y se muestra/oculta en móviles -->
+    <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+        <nav class="flex-column">
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
+                    <i class="bi bi-house-door-fill me-3"></i><span>Inicio</span>
+                </NavLink>
+            </div>
 
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="/control">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Control de registros
-            </NavLink>
-        </div>
+            <div class="nav-section-header">Agregar Registros</div>
 
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/agregarservicios">
+                    <i class="bi bi-tools me-3"></i><span>Servicio</span>
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/agregarcliente">
+                    <i class="bi bi-person-plus-fill me-3"></i><span>Cliente</span>
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/agregarcarro">
+                    <i class="bi bi-car-front-fill me-3"></i><span>Carro</span>
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/agregarempleado">
+                    <i class="bi bi-person-badge me-3"></i><span>Empleado</span>
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/agregarpago">
+                    <i class="bi bi-cash-coin me-3"></i><span>Pago</span>
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/agregarproducto">
+                    <i class="bi bi-box-seam me-3"></i><span>Producto</span>
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/agregarmarca">
+                    <i class="bi bi-bookmark-plus me-3"></i><span>Marca</span>
+                </NavLink>
+            </div>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/agregarrefaccionaria">
+                    <i class="bi bi-shop me-3"></i><span>Refaccionaria</span>
+                </NavLink>
+            </div>
 
-      
-    </nav>
+            <div class="nav-section-header">Consultas</div>
+
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="/control">
+                    <i class="bi bi-grid-1x2-fill me-3"></i><span>Panel de Control</span>
+                </NavLink>
+            </div>
+        </nav>
+    </div>
 </div>
