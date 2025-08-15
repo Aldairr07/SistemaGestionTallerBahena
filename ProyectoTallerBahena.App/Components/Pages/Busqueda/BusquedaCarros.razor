@@ -27,8 +27,8 @@ else
                             <div class="card-body">
                                 <h5 class="card-title">@carros.Modelo</h5>
                                 <p class="card-text">
-                                    <strong>Cliente:</strong> @carros.Cliente?.Nombre
-                                    <br />
+                                <strong>Cliente:</strong> @(carros.Cliente?.Nombre ?? "Sin registro")
+                            <br />
                                 </p>
 
                                 <div class="d-flex justify-content-between mt-3">

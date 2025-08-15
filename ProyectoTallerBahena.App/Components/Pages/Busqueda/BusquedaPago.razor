@@ -19,9 +19,9 @@ else
                     <div class="card-body">
                         <h5 class="card-title">$@pagos.Monto</h5>
                         <p class="card-text">
-                            <strong>Cliente:</strong> @pagos.Cliente?.Nombre
+                            <strong>Cliente:</strong> @(pagos.Cliente?.Nombre ?? "Sin registro")
                             <br />
-                            <strong>Servicio:</strong> @pagos.Servicio?.Nombre
+                            <strong>Servicio:</strong> @(pagos.Servicio?.Nombre ?? "Sin registro")
                         </p>
 
                         <div class="d-flex justify-content-between mt-3">
