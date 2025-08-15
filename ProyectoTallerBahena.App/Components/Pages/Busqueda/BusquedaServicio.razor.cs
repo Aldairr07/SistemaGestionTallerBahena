@@ -39,6 +39,10 @@ namespace ProyectoTallerBahena.App.Components.Pages.Busqueda
         {
             Navigation.NavigateTo($"/servicios/editar/{id}");
         }
+        protected void Volver()
+        {
+            Navigation.NavigateTo("/control");
+        }
 
 
     }

@@ -21,6 +21,23 @@ namespace ProyectoTallerBahena.App.Components.Pages.SeleccionProducto
         {
             NavigationManager.NavigateTo("/agregarservicios");
         }
-
+        private string GetCategoriaImagen(CategoriaEnum categoria)
+        {
+            return categoria switch
+            {
+                CategoriaEnum.Frenos => "images/frenos.jpg",
+                CategoriaEnum.Suspension => "images/suspension.jpg",
+                CategoriaEnum.Motor => "images/motor.jpg",
+                CategoriaEnum.Enfriamiento => "images/enfriamiento.jpg",
+                CategoriaEnum.Carburacion => "images/carburacion.jpg",
+                CategoriaEnum.Direccion => "images/direccion.jpg",
+                CategoriaEnum.Diferencial => "images/diferencial.jpg",
+                CategoriaEnum.Encendido => "images/Encendido.png",
+                CategoriaEnum.FuelInjection => "images/fuel.png",
+                CategoriaEnum.Transmision => "images/transmision.jpg",
+                CategoriaEnum.Miscelaneos => "images/miscelaneos.png",
+                _ => "images/default.jpg"
+            };
+        }
     }
 }

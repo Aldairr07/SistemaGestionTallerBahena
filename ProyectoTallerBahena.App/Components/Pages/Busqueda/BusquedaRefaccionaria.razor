@@ -12,6 +12,8 @@
 else if (Refaccionarias.Count == 0)
 {
     <p>No hay refaccionarias registradas.</p>
+    <button class="btn btn-outline-danger mt-4" @onclick="Volver">Volver al Menú</button>
+
 }
 else
 {
@@ -37,5 +39,7 @@ else
                 </div>
             </div>
         }
+        <button class="btn btn-outline-danger mt-4" @onclick="Volver">Volver al Menú</button>
+
     </div>
 }

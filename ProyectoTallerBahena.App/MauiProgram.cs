@@ -67,7 +67,7 @@ namespace ProyectoTallerBahena.App
             builder.Services.AddSweetAlert2();
             var app = builder.Build();
 
-            // ✅ Crear la base de datos SQLite si no existe
+            // Crear la base de datos SQLite si no existe
             using var scope = app.Services.CreateScope();
             var context = scope.ServiceProvider.GetRequiredService<TallerDbContext>();
             context.Database.EnsureCreated();

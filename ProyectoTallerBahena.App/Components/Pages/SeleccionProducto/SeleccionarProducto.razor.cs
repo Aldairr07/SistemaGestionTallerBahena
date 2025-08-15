@@ -51,6 +51,10 @@ namespace ProyectoTallerBahena.App.Components.Pages.SeleccionProducto
 
             NavigationManager.NavigateTo("/servicios/seleccionar-categoria");
         }
+        protected void Volver()
+        {
+            NavigationManager.NavigateTo("/servicios/seleccionar-categoria");
+        }
 
     }
 }

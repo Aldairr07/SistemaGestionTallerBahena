@@ -45,12 +45,10 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected async Task GuardarCambios()
 {
-    // Primero, asignamos los productos seleccionados al objeto de servicio en memoria.
-    // Esto asegura que si el usuario confirma, el objeto 'Servicio' está completo y listo para ser guardado.
     Servicio.ServicioProductos = SeleccionProductoService.ProductosSeleccionados
         .Select(p => new ServicioProducto
         {
-            ServicioId = this.Id, // Aseguramos que la FK esté presente
+            ServicioId = this.Id, 
             ProductoId = p.ProductoId,
             Cantidad = p.Cantidad
         }).ToList();
@@ -62,13 +60,10 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         if (isConfirmed)
         {
-            // Solo si se confirma, se manda a actualizar el servicio completo a la base de datos.
             await ServicioService.ActualizarServicioAsync(Servicio);
             Navigation.NavigateTo("/servicios");
             await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
         }
-        // Si no se confirma (isConfirmed es false), no se hace nada, y los cambios a Servicio.ServicioProductos
-        // no se persisten porque nunca se llamó a ActualizarServicioAsync.
     }
 }
 

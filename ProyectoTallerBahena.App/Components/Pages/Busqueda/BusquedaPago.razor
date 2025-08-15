@@ -6,6 +6,8 @@
 @if (Pagos is null)
 {
     <p>Cargando Pagos...</p>
+    <button class="btn btn-outline-danger mt-4" @onclick="Volver">Volver al Menú</button>
+
 }
 else
 {
@@ -16,6 +18,11 @@ else
                 <div class="card shadow-sm rounded">
                     <div class="card-body">
                         <h5 class="card-title">$@pagos.Monto</h5>
+                        <p class="card-text">
+                            <strong>Cliente:</strong> @pagos.Cliente?.Nombre
+                            <br />
+                            <strong>Servicio:</strong> @pagos.Servicio?.Nombre
+                        </p>
 
                         <div class="d-flex justify-content-between mt-3">
                             <button class="btn btn-primary"
@@ -31,5 +38,7 @@ else
                 </div>
             </div>
         }
+        <button class="btn btn-outline-danger mt-4" @onclick="Volver">Volver al Menú</button>
+
     </div>
 }

@@ -32,6 +32,19 @@ namespace ProyectoTallerBahena.App.Services
                 container.Page(page =>
                 {
                     page.Margin(50);
+                    page.Background().Element(c =>
+                    {
+                        c.Row(row =>
+                        {
+                            row.RelativeItem(); // espacio vacío a la izquierda
+                            row.ConstantItem(110).Element(container =>
+                            {
+                                container.PaddingTop(40)   // Para poder bajar el logo
+                                         .PaddingRight(50) // corre un poco hacia la izquierda
+                                         .Image(Path.Combine(AppContext.BaseDirectory, "wwwroot/images/Logo.png"));
+                            });
+                        });
+                    });
                     page.Header().Element(c => Cabecera(c, titulo));
                     page.Content().Element(contenido);
                     page.Footer().Element(PieDePagina);

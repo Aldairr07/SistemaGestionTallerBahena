@@ -2,12 +2,21 @@
 @using ProyectoTallerBahena.Shared.Enums
 <h3>Selecciona una categoría de productos</h3>
 
-@foreach (var categoria in Enum.GetValues(typeof(CategoriaEnum)).Cast<CategoriaEnum>())
-{
-        <button class="btn btn-primary m-2" @onclick="() => Seleccionarcategoria(categoria)">
-        @categoria
-        </button>
-}
+<div class="d-flex flex-wrap">
+    @foreach (var categoria in Enum.GetValues(typeof(CategoriaEnum)).Cast<CategoriaEnum>())
+    {
+        <div class="card m-2" style="width: 12rem;">
+            <img src="@GetCategoriaImagen(categoria)" class="card-img-top" alt="@categoria" style="height:150px; object-fit:cover;">
+            <div class="card-body text-center">
+                <h5 class="card-title">@categoria</h5>
+                <button class="btn btn-primary mt-2" @onclick="() => Seleccionarcategoria(categoria)">
+                    Seleccionar
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
 
 <br />
 <button class="btn btn-outline-danger mt-4" @onclick="Volver">Volver a agregar servicio</button>
