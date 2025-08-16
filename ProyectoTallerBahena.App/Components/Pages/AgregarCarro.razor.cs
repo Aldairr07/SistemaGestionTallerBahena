@@ -22,8 +22,9 @@ namespace ProyectoTallerBahena.App.Components.Pages
         public List<Cliente> Cliente { get; set; } = [];
         protected bool IsSaved = false;
         [Inject]
-        public IJSRuntime JS {  get; set; }   
-
+        public IJSRuntime JS {  get; set; }
+        [Inject]
+        public NavigationManager Navigation { get; set; }
         protected override void OnInitialized()
         {
             this.Carro ??= new();
@@ -39,5 +40,10 @@ namespace ProyectoTallerBahena.App.Components.Pages
         {
             this.Cliente = (await ClienteService.ObtenerClientesAsync()).ToList();
         }
+        protected void Guardar()
+        {
+            Navigation.NavigateTo("/");
+        }
+
     }
 }

@@ -38,35 +38,33 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         public ServicioState ServicioState { get; set; }
         protected override async Task OnInitializedAsync()
         {
-            Servicio = await ServicioService.ObtenerServicioPorIdAsync(Id);
+            if (ServicioState.ServicioActual != null && ServicioState.ServicioActual.Id == Id)
+            {
+                Servicio = ServicioState.ServicioActual;
+            }
+            else
+            {
+                Servicio = await ServicioService.ObtenerServicioPorIdAsync(Id);
+
+                ServicioState.ServicioActual = Servicio;
+            }
+
             this.Clientes = (await ClienteService.ObtenerClientesAsync()).ToList();
             this.Carros = (await CarroService.ObtenerCarrosAsync()).ToList();
         }
 
         protected async Task GuardarCambios()
-{
-    Servicio.ServicioProductos = SeleccionProductoService.ProductosSeleccionados
-        .Select(p => new ServicioProducto
         {
-            ServicioId = this.Id, 
-            ProductoId = p.ProductoId,
-            Cantidad = p.Cantidad
-        }).ToList();
+            var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionActualizacion");
 
-    var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionActualizacion");
-    if (resultado.TryGetProperty("isConfirmed", out JsonElement isConfirmedProp))
-    {
-        bool isConfirmed = isConfirmedProp.GetBoolean();
-
-        if (isConfirmed)
-        {
-            await ServicioService.ActualizarServicioAsync(Servicio);
-            Navigation.NavigateTo("/servicios");
-            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
+            if (resultado.TryGetProperty("isConfirmed", out var isConfirmedProp) &&
+                isConfirmedProp.GetBoolean())
+            {
+                await ServicioService.ActualizarServicioAsync(Servicio);
+                Navigation.NavigateTo("/servicios");
+                await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
+            }
         }
-    }
-}
-
         protected void Cancelar()
         {
             Navigation.NavigateTo("/servicios");

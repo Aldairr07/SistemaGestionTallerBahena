@@ -25,6 +25,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         [Inject]
         public IJSRuntime JS { get; set; }
         protected bool IsSaved = false;
+        [Inject]
+        public NavigationManager Navigation { get; set; }
 
         protected override void OnInitialized()
         {
@@ -41,6 +43,10 @@ namespace ProyectoTallerBahena.App.Components.Pages
         {
             this.Marcas = (await MarcaService.ObtenerMarcasAsync()).ToList();
             this.Refaccionarias = (await refaccionariaService.ObtenerRefaccionariasAsync()).ToList();
+        }
+        protected void Guardar()
+        {
+            Navigation.NavigateTo("/");
         }
 
     }

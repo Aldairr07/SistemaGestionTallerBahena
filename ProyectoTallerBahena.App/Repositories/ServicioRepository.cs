@@ -18,7 +18,57 @@ namespace ProyectoTallerBahena.App.Repositories
         public async Task<List<Servicio>> GetAllAsync() => await _context.Servicios.Include(s => s.Productos).ToListAsync();
         public async Task<Servicio?> GetByIdAsync(int id) => await _context.Servicios.Include(s => s.ServicioProductos).ThenInclude(sp => sp.Producto).Include(s => s.Cliente).Include(s => s.Pagos).Include(s => s.Carro).FirstOrDefaultAsync(s => s.Id == id);
         public async Task AddAsync(Servicio servicio) { _context.Servicios.Add(servicio); await _context.SaveChangesAsync(); }
-        public async Task UpdateAsync(Servicio servicio) { _context.Servicios.Update(servicio); await _context.SaveChangesAsync(); }
+        public async Task UpdateAsync(Servicio servicio)
+        {
+            var servicioExistente = await _context.Servicios
+                  .Include(s => s.ServicioProductos)
+                  .FirstOrDefaultAsync(s => s.Id == servicio.Id);
+
+            if (servicioExistente == null)
+                throw new Exception("Servicio no encontrado");
+
+            // Actualizar propiedades simples
+            servicioExistente.Nombre = servicio.Nombre;
+            servicioExistente.Descripcion = servicio.Descripcion;
+            servicioExistente.Tipo = servicio.Tipo;
+            servicioExistente.FechaInicio = servicio.FechaInicio;
+            servicioExistente.FechaConclusion = servicio.FechaConclusion;
+            servicioExistente.ProximoServicio = servicio.ProximoServicio;
+            servicioExistente.FechaEntrega = servicio.FechaEntrega;
+            servicioExistente.PrecioServicio = servicio.PrecioServicio;
+            servicioExistente.PrecioTotal = servicio.PrecioTotal;
+            servicioExistente.Adeudo = servicio.Adeudo;
+            servicioExistente.IdCliente = servicio.IdCliente;
+            servicioExistente.IdCarro = servicio.IdCarro;
+
+            // Sincronizar productos
+            // Eliminar los que ya no están
+            servicioExistente.ServicioProductos
+                .RemoveAll(sp => !servicio.ServicioProductos.Any(x => x.ProductoId == sp.ProductoId));
+
+            // Agregar o actualizar
+            foreach (var sp in servicio.ServicioProductos)
+            {
+                var existente = servicioExistente.ServicioProductos
+                    .FirstOrDefault(x => x.ProductoId == sp.ProductoId);
+
+                if (existente == null)
+                {
+                    servicioExistente.ServicioProductos.Add(new ServicioProducto
+                    {
+                        ServicioId = servicio.Id,
+                        ProductoId = sp.ProductoId,
+                        Cantidad = sp.Cantidad
+                    });
+                }
+                else
+                {
+                    existente.Cantidad = sp.Cantidad;
+                }
+            }
+
+            await _context.SaveChangesAsync();
+        }
         public async Task DeleteAsync(int id)
         {
             var entity = await _context.Servicios.FindAsync(id);

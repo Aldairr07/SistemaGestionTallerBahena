@@ -74,43 +74,58 @@ else
                 </tr>
             </tbody>
         </table>
-
+    </div>
                 @if (Servicio.Pagos?.Any() == true)
                 {
-                    <h4 class="mt-4">Pagos del servicio realizados</h4>
-                    <ul>
-                        @foreach (var pago in Servicio.Pagos)
-                        {
-                            <li>
-                                <strong>Monto del pago:</strong> @pago.Monto,
-                                <br/><strong>Fecha del pago:</strong> @pago.FechaPago
-                            </li>
-                        }
-                    </ul>
+                    <div class="card shadow p-4 mt-4">
+
+                        <h4 class="mt-4">Pagos del servicio realizados</h4>
+                           <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Monto del pago</th>
+                                        <th>Fecha del pago</th>
+                                    </tr>
+                                </thead>
+
+                                    <tbody>
+                                        @foreach (var pago in Servicio.Pagos)
+                                        {
+                                            <tr>
+                                                <td>@pago.Monto </td>
+                                                <td>@pago.FechaPago</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                          </table>
+                    </div>
                 }
-                    <h4>Datos de los productos utilizados</h4>
-                    <table class="table table-striped">
-                        <thead>
-                            <tr>
-                                <th>Nombre (Producto)</th>
-                                <th>Cantidad de producto</th>
-                                <th>Precio (Producto)</th>
-                                <th>Total por productos</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var sp in Servicio.ServicioProductos)
-                            {
+                    <div class="card shadow p-4 mt-4">
+
+                        <h4>Datos de los productos utilizados</h4>
+                        <table class="table table-striped">
+                            <thead>
                                 <tr>
-                                    <td>@sp.Producto.Nombre</td>
-                                    <td>@sp.Cantidad</td>
-                                    <td>$@sp.Producto.Precio</td>
-                                    <td>$@(sp.Producto.Precio * sp.Cantidad)</td>
+                                    <th>Nombre (Producto)</th>
+                                    <th>Cantidad de producto</th>
+                                    <th>Precio (Producto)</th>
+                                    <th>Total por productos</th>
                                 </tr>
-                            }
-                        </tbody>
-                    </table>
-            </div>
+                            </thead>
+                            <tbody>
+                                @foreach (var sp in Servicio.ServicioProductos)
+                                {
+                                    <tr>
+                                        <td>@sp.Producto.Nombre</td>
+                                        <td>@sp.Cantidad</td>
+                                        <td>$@sp.Producto.Precio</td>
+                                        <td>$@(sp.Producto.Precio * sp.Cantidad)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+       
     <button class="btn btn-secondary" @onclick="Volver">Volver</button>
     <button class="btn btn-danger" @onclick="Eliminar">Eliminar</button>
     <button class="btn btn-success" @onclick="GenerarPdf">Generar PDF</button>

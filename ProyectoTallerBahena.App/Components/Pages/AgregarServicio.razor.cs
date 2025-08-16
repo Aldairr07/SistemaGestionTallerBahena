@@ -31,6 +31,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         [Inject]
         public SeleccionProductoService SeleccionProductoService { get; set; }
         protected bool IsSaved = false;
+        [Inject]
+        public NavigationManager Navigation { get; set; }
 
         protected override void OnInitialized()
         {
@@ -61,5 +63,10 @@ namespace ProyectoTallerBahena.App.Components.Pages
         {
             NavigationManager.NavigateTo("/servicios/seleccionar-categoria");
         }
+        protected void Guardar()
+        {
+            Navigation.NavigateTo("/");
+        }
+
     }
 }

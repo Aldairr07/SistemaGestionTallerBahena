@@ -19,6 +19,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         [Inject]
         public IJSRuntime JS {  get; set; }
         protected bool IsSaved = false;
+        [Inject]
+        public NavigationManager Navigation { get; set; }
 
         protected override void OnInitialized()
         {
@@ -31,5 +33,10 @@ namespace ProyectoTallerBahena.App.Components.Pages
             this.IsSaved = true;
             await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
         }
+        protected void Guardar()
+        {
+            Navigation.NavigateTo("/");
+        }
+
     }
 }
