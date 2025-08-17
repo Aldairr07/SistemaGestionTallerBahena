@@ -134,21 +134,6 @@
                 <ValidationMessage For="@(() => Servicio.PrecioServicio)" />
             </div>
         </div>
-        <div class="row mb-3">
-            <label for="total" class="col-form-label col-md-3"> Precio total </label>
-            <div class="col-md-8">
-                <InputNumber id="total" class="form-control col-md-8"
-                             @bind-Value="@Servicio.PrecioTotal" placeholder="Introduce el total "></InputNumber>
-                <ValidationMessage For="@(() => Servicio.PrecioTotal)" />
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="adeudo" class="col-form-label col-md-3"> Adeudo </label>
-            <div class="col-md-8">
-                <InputNumber id="adeudo" class="form-control col-md-8"
-                             @bind-Value="@Servicio.Adeudo" placeholder="Introduce el adeudo "></InputNumber>
-            </div>
-        </div>
           <div>
             <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
           </div>

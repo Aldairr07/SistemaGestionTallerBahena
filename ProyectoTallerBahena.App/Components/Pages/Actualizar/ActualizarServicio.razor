@@ -112,18 +112,6 @@ else
                 <InputNumber class="form-control" @bind-Value="Servicio.PrecioServicio" />
             </div>
         </div>
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3">Precio total</label>
-            <div class="col-md-8">
-                <InputNumber class="form-control" @bind-Value="Servicio.PrecioTotal" />
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3">Adeudo</label>
-            <div class="col-md-8">
-                <InputNumber class="form-control" @bind-Value="Servicio.Adeudo" />
-            </div>
-        </div>
         @if (Servicio.ServicioProductos?.Any() == true)
         {
             <h4>Productos agregados</h4>

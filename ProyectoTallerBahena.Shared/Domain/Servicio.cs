@@ -29,7 +29,6 @@ namespace ProyectoTallerBahena.Shared.Domain
         public DateOnly FechaEntrega { get; set; }
         [Required(ErrorMessage = "El Precio del servicio es obligatorio")]
         public decimal PrecioServicio { get; set; }
-        [Required(ErrorMessage = "El Precio total del servicio es obligatorio")]
         public decimal PrecioTotal { get; set; }
         public decimal? Adeudo { get; set; }
 

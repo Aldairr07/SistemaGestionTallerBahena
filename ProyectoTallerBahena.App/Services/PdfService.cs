@@ -92,11 +92,28 @@ namespace ProyectoTallerBahena.App.Services
             container.PaddingVertical(20).Column(col =>
             {
                 col.Spacing(10);
-                col.Item().Text(text => { text.Span("Nombre: ").SemiBold(); text.Span(cliente.Nombre); });
-                col.Item().Text(text => { text.Span("Teléfono: ").SemiBold(); text.Span(cliente.Telefono); });
-                col.Item().Text(text => { text.Span("Email: ").SemiBold(); text.Span(cliente.Email); });
-                col.Item().Text(text => { text.Span("RFC: ").SemiBold(); text.Span(cliente.RFC); });
-                col.Item().Text(text => { text.Span("Fecha de Nacimiento: ").SemiBold(); text.Span($"{cliente.FechaNacimiento:dd/MM/yyyy}"); });
+                col.Item().Text("Información del Cliente").Bold().FontSize(16);
+
+                col.Item().Table(table =>
+                {
+                    table.ColumnsDefinition(columns =>
+                    {
+                        columns.RelativeColumn(1); 
+                        columns.RelativeColumn(2); 
+                    });
+
+                    void AddRow(string label, string value)
+                    {
+                        table.Cell().Text(label).SemiBold();
+                        table.Cell().Text(value ?? "N/A");
+                    }
+
+                    AddRow("Nombre", cliente.Nombre);
+                    AddRow("Teléfono", cliente.Telefono);
+                    AddRow("Email", cliente.Email);
+                    AddRow("RFC", cliente.RFC);
+                    AddRow("Fecha de Nacimiento", cliente.FechaNacimiento.ToString());
+                });
 
                 if (cliente.Carros != null && cliente.Carros.Any())
                 {
@@ -239,10 +256,27 @@ namespace ProyectoTallerBahena.App.Services
             container.PaddingVertical(20).Column(col =>
             {
                 col.Spacing(10);
-                col.Item().Text(text => { text.Span("Modelo: ").SemiBold(); text.Span(carro.Modelo); });
-                col.Item().Text(text => { text.Span("Marca: ").SemiBold(); text.Span(carro.Marca); });
-                col.Item().Text(text => { text.Span("Año: ").SemiBold(); text.Span(carro.Año.ToString()); });
-                col.Item().Text(text => { text.Span("Propietario: ").SemiBold(); text.Span(carro.Cliente?.Nombre ?? "No asignado"); });
+                col.Item().Text("Información del Carro").Bold().FontSize(16);
+
+                col.Item().Table(table =>
+                {
+                    table.ColumnsDefinition(columns =>
+                    {
+                        columns.RelativeColumn(1);
+                        columns.RelativeColumn(2);
+                    });
+
+                    void AddRow(string label, string value)
+                    {
+                        table.Cell().Text(label).SemiBold();
+                        table.Cell().Text(value ?? "N/A");
+                    }
+
+                    AddRow("Modelo", carro.Modelo);
+                    AddRow("Marca", carro.Marca);
+                    AddRow("Año", carro.Año.ToString());
+                    AddRow("Propietario", carro.Cliente?.Nombre ?? "N/A");
+                });
 
                 if (carro.Servicios != null && carro.Servicios.Any())
                 {
@@ -370,23 +404,36 @@ namespace ProyectoTallerBahena.App.Services
         {
             container.PaddingVertical(20).Column(col =>
             {
-                col.Spacing(20);
+                col.Spacing(10);
                 col.Item().Text("Información General").Bold().FontSize(16);
-                col.Item().Text($"Cliente: {servicio.Cliente?.Nombre ?? "N/A"}");
-                col.Item().Text(text => { text.Span("Nombre (Servicio): ").SemiBold(); text.Span(servicio.Nombre); });
-                col.Item().Text($"Carro: {servicio.Carro?.Modelo ?? "N/A"} - Año ({servicio.Carro?.Año})");
-                col.Item().Text(text => { text.Span("Descripción: ").SemiBold(); text.Span(servicio.Descripcion); });
-                col.Item().Text(text => { text.Span("Tipo: ").SemiBold(); text.Span(servicio.Tipo.ToString()); });
-                col.Item().Text(text => { text.Span("Estatus: ").SemiBold(); text.Span(servicio.Estatus.ToString()); });
-                col.Item().Text(text => { text.Span("Fecha agendada: ").SemiBold(); text.Span(servicio.FechaAgendada.ToString("dd/MM/yyyy")); });
-                col.Item().Text(text => { text.Span("Teléfono: ").SemiBold(); text.Span(servicio.FechaInicio.ToString("dd/MM/yyyy")); });
-                col.Item().Text(text => { text.Span("Nombre: ").SemiBold(); text.Span(servicio.FechaConclusion.ToString("dd/MM/yyyy")); });
-                col.Item().Text(text => { text.Span("Dirección: ").SemiBold(); text.Span(servicio.FechaEntrega.ToString("dd/MM/yyyy")); });
-                col.Item().Text(text => { text.Span("Teléfono: ").SemiBold(); text.Span(servicio.ProximoServicio?.ToString("dd/MM/yyyy")); });
-                col.Item().Text(text => { text.Span("Nombre: ").SemiBold(); text.Span(servicio.PrecioServicio.ToString()); });
-                col.Item().Text(text => { text.Span("Descripción: ").SemiBold(); text.Span(servicio.PrecioTotal.ToString()); });
-                col.Item().Text(text => { text.Span("Tipo: ").SemiBold(); text.Span(servicio.Adeudo.ToString()); });
+                col.Item().Table(table =>
+                {
+                    table.ColumnsDefinition(columns =>
+                    {
+                        columns.RelativeColumn(1); // Columna de etiqueta
+                        columns.RelativeColumn(2); // Columna de valor
+                    });
 
+                    void AddRow(string label, string value)
+                    {
+                        table.Cell().Text(label).SemiBold();
+                        table.Cell().Text(value ?? "N/A");
+                    }
+
+                    AddRow("Cliente", servicio.Cliente?.Nombre);
+                    AddRow("Nombre (Servicio)", servicio.Nombre);
+                    AddRow("Carro", $"{servicio.Carro?.Modelo ?? "N/A"} - Año ({servicio.Carro?.Año})");
+                    AddRow("Descripción", servicio.Descripcion);
+                    AddRow("Tipo", servicio.Tipo.ToString());
+                    AddRow("Estatus", servicio.Estatus.ToString());
+                    AddRow("Fecha agendada", servicio.FechaAgendada.ToString("dd/MM/yyyy"));
+                    AddRow("Fecha inicio", servicio.FechaInicio.ToString("dd/MM/yyyy"));
+                    AddRow("Fecha conclusión", servicio.FechaConclusion.ToString("dd/MM/yyyy"));
+                    AddRow("Fecha entrega", servicio.FechaEntrega.ToString("dd/MM/yyyy"));
+                    AddRow("Próximo servicio", servicio.ProximoServicio?.ToString("dd/MM/yyyy"));
+                    AddRow("Precio (Mano de obra)", servicio.PrecioServicio.ToString("C"));
+                    AddRow("Adeudo", servicio.Adeudo.ToString());
+                });
 
                 if (servicio.ServicioProductos?.Any() == true)
                 {
@@ -425,6 +472,11 @@ namespace ProyectoTallerBahena.App.Services
                 {
                     col.Item().Text("No tiene productos registrados.");
                 }
+                                col.Item().AlignRight().Text(text =>
+                {
+                    text.Span($"Precio Total: ${servicio.PrecioTotal:N2}").Bold();
+                });
+
                 if (servicio.Pagos != null && servicio.Pagos.Any())
                 {
                     col.Item().Text("Pagos del servicio").SemiBold().FontSize(16);
@@ -458,11 +510,6 @@ namespace ProyectoTallerBahena.App.Services
                 {
                     col.Item().Text("No tiene pagos registrados.");
                 }
-
-                col.Item().AlignRight().Text(text =>
-                {
-                    text.Span($"Precio Total: ${servicio.PrecioTotal:N2}").Bold();
-                });
 
             });
         }
