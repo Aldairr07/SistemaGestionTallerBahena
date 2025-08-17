@@ -32,9 +32,6 @@ namespace ProyectoTallerBahena.App.Components.Pages
             await EmpleadoService.CrearEmpleadoAsync(this.Empleado);
             this.IsSaved = true;    
             await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
-        }
-        protected void Guardar()
-        {
             Navigation.NavigateTo("/");
         }
 

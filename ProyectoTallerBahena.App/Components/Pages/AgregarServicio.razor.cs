@@ -52,6 +52,7 @@ namespace ProyectoTallerBahena.App.Components.Pages
             SeleccionProductoService.Limpiar();
             this.IsSaved = true;
             await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
+            Navigation.NavigateTo("/");
         }
         protected override async Task OnInitializedAsync()
         {
@@ -63,10 +64,5 @@ namespace ProyectoTallerBahena.App.Components.Pages
         {
             NavigationManager.NavigateTo("/servicios/seleccionar-categoria");
         }
-        protected void Guardar()
-        {
-            Navigation.NavigateTo("/");
-        }
-
     }
 }

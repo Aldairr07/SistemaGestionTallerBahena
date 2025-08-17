@@ -425,11 +425,45 @@ namespace ProyectoTallerBahena.App.Services
                 {
                     col.Item().Text("No tiene productos registrados.");
                 }
+                if (servicio.Pagos != null && servicio.Pagos.Any())
+                {
+                    col.Item().Text("Pagos del servicio").SemiBold().FontSize(16);
+
+                    col.Item().Table(table =>
+                    {
+                        table.ColumnsDefinition(columns =>
+                        {
+                            columns.RelativeColumn();
+                            columns.RelativeColumn();
+                            columns.RelativeColumn();
+                        });
+
+                        table.Header(header =>
+                        {
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Monto").SemiBold();
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Anticipo").SemiBold();
+                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Fecha de pago").SemiBold();
+                        });
+
+                        foreach (var pago in servicio.Pagos)
+                        {
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.Monto.ToString());
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.Anticipo.ToString());
+                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.FechaPago.ToString("dd/MM/yyyy"));
+
+                        }
+                    });
+                }
+                else
+                {
+                    col.Item().Text("No tiene pagos registrados.");
+                }
 
                 col.Item().AlignRight().Text(text =>
                 {
                     text.Span($"Precio Total: ${servicio.PrecioTotal:N2}").Bold();
                 });
+
             });
         }
     }

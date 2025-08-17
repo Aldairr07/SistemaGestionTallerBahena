@@ -32,11 +32,7 @@ namespace ProyectoTallerBahena.App.Components.Pages
             await RefaccionariaService.CrearRefaccionariaAsync(this.Refaccionaria);
             this.IsSaved = true;
             await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
-        }
-        protected void Guardar()
-        {
             Navigation.NavigateTo("/");
         }
-
     }
 }

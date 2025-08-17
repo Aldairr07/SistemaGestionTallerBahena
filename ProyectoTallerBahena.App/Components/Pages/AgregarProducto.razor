@@ -4,12 +4,15 @@
 
 @if (!this.IsSaved)
 {
-             <EditForm method="post" Model="Producto" OnSubmit="OnSubmit" Enhance FormName="AgregarProducto">
+             <EditForm method="post" Model="Producto" OnValidSubmit="OnSubmit">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
                 <div class="row mb-3">
                     <label for="name" class="col-form-label col-md-3"> Nombre </label>
                     <div class="col-md-8">
                         <InputText id="Nombre" class="form-control col-md-8"
                                    @bind-Value="@Producto.Nombre" placeholder="Introduce el nombre del producto"></InputText>
+                                <ValidationMessage For="@(() => Producto.Nombre)" />
                     </div>
                 </div>
                     <div class="row mb-3">
@@ -29,6 +32,8 @@
                                 <option value="@CategoriaEnum.Transmision">Transmisión</option>
                                 <option value="@CategoriaEnum.Miscelaneos">Misceláneos</option>
                             </InputSelect>
+                            <ValidationMessage For="@(() => Producto.Categoria)" />
+
                         </div>
                     </div>
 
@@ -38,6 +43,7 @@
                      <div class="col-md-8">
                         <InputNumber id="precio" class="form-control col-md-8"
                              @bind-Value="@Producto.Precio" placeholder="Introduce el precio del producto"></InputNumber>
+                            <ValidationMessage For="@(() => Producto.Precio)" />
                      </div>
                   </div>
                     <div class="row mb-3">
@@ -68,7 +74,7 @@
 
 
                 <div>
-            <button type="submit" class="btn btn-outline-primary" @onclick="Guardar"> Guardar Información </button>
+            <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
                 </div>
 
 

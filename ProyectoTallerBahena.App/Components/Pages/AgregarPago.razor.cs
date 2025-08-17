@@ -37,6 +37,7 @@ namespace ProyectoTallerBahena.App.Components.Pages
             await PagoService.CrearPagoAsync(this.Pago);
             this.IsSaved = true;
             await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
+            Navigation.NavigateTo("/");
         }
 
         protected override async Task OnInitializedAsync()
@@ -45,10 +46,5 @@ namespace ProyectoTallerBahena.App.Components.Pages
             this.Clientes = (await clienteService.ObtenerClientesAsync()).ToList();
 
         }
-        protected void Guardar()
-        {
-            Navigation.NavigateTo("/");
-        }
-
     }
 }

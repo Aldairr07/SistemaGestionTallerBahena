@@ -35,15 +35,11 @@ namespace ProyectoTallerBahena.App.Components.Pages
             await CarroService.CrearCarroAsync(this.Carro);
             this.IsSaved = true;
             await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
+            Navigation.NavigateTo("/");
         }
         protected override async Task OnInitializedAsync()
         {
             this.Cliente = (await ClienteService.ObtenerClientesAsync()).ToList();
         }
-        protected void Guardar()
-        {
-            Navigation.NavigateTo("/");
-        }
-
     }
 }

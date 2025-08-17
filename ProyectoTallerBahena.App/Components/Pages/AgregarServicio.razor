@@ -20,6 +20,8 @@
             <div class="col-md-8">
                 <InputText id="Nombre" class="form-control col-md-8"
                            @bind-Value="@Servicio.Nombre" placeholder="Introduce el Nombre"></InputText>
+                <ValidationMessage For="@(() => Servicio.Nombre)" />
+
             </div>
         </div>
         <div class="row mb-3">
@@ -27,6 +29,8 @@
             <div class="col-md-8">
                 <InputText id="descripcion" class="form-control col-md-8"
                            @bind-Value="@Servicio.Descripcion" placeholder="Servicio realizado"></InputText>
+                <ValidationMessage For="@(() => Servicio.Descripcion)" />
+
             </div>
         </div>
         <div class="row mb-3">
@@ -72,6 +76,7 @@
             <div class="col-md-8">
                 <InputDate id="fechaagenda" class="form-control col-md-8" @bind-Value="@Servicio.FechaAgendada" placeholder="Introduce la fecha agendada">
                 </InputDate>
+                <ValidationMessage For="@(() => Servicio.FechaAgendada)" />
             </div>
         </div>
         <div class="row mb-3">
@@ -79,6 +84,7 @@
             <div class="col-md-8">
                 <InputDate id="fechainicio" class="form-control col-md-8" @bind-Value="@Servicio.FechaInicio" placeholder="Introduce la fecha de inicio del servicio">
                 </InputDate>
+                <ValidationMessage For="@(() => Servicio.FechaInicio)" />
             </div>
         </div>
         <div class="row mb-3">
@@ -86,6 +92,7 @@
             <div class="col-md-8">
                 <InputDate id="fechaconclusion" class="form-control col-md-8" @bind-Value="@Servicio.FechaConclusion" placeholder="Introduce la fecha de conslusión del servicio">
                 </InputDate>
+                <ValidationMessage For="@(() => Servicio.FechaConclusion)" />
             </div>
         </div>
         <div class="row mb-3">
@@ -100,6 +107,7 @@
             <div class="col-md-8">
                 <InputDate id="fechaconclusion" class="form-control col-md-8" @bind-Value="@Servicio.FechaEntrega" placeholder="Introduce la fecha de entrega">
                 </InputDate>
+                <ValidationMessage For="@(() => Servicio.FechaEntrega)" />
             </div>
         </div>
 
@@ -115,6 +123,7 @@
                     }
                 </div>
             </InputRadioGroup>
+            <ValidationMessage For="@(() => Servicio.Estatus)" />
         </div>
 
         <div class="row mb-3">
@@ -122,6 +131,7 @@
             <div class="col-md-8">
                 <InputNumber id="precioservicio" class="form-control col-md-8"
                              @bind-Value="@Servicio.PrecioServicio" placeholder="Introduce el precio del servicio realizado"></InputNumber>
+                <ValidationMessage For="@(() => Servicio.PrecioServicio)" />
             </div>
         </div>
         <div class="row mb-3">
@@ -129,6 +139,7 @@
             <div class="col-md-8">
                 <InputNumber id="total" class="form-control col-md-8"
                              @bind-Value="@Servicio.PrecioTotal" placeholder="Introduce el total "></InputNumber>
+                <ValidationMessage For="@(() => Servicio.PrecioTotal)" />
             </div>
         </div>
         <div class="row mb-3">
@@ -139,7 +150,7 @@
             </div>
         </div>
           <div>
-            <button type="submit" class="btn btn-outline-primary" @onclick="Guardar"> Guardar Información </button>
+            <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
           </div>
 
 

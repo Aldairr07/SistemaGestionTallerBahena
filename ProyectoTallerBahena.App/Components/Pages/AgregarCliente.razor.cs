@@ -32,11 +32,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
             await ClientesService.CrearClienteAsync(this.Cliente);
             this.IsSaved = true;
             await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
-
-        }
-        protected void Guardar()
-        {
             Navigation.NavigateTo("/");
+
         }
 
     }

@@ -5,13 +5,17 @@
 
 @if(!this.IsSaved)
 {
-        <EditForm method="post" Model="Pago" OnSubmit="OnSubmit" Enhance FormName="AgregarMarca">
+        <EditForm method="post" Model="Pago" OnValidSubmit="OnSubmit">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
 
                  <div class="row mb-3">
                      <label for="monto" class="col-form-label col-md-3"> Monto a pagar </label>
                        <div class="col-md-8">
                             <InputNumber id="monto" class="form-control col-md-8"
                                  @bind-Value="@Pago.Monto" placeholder="Introduce el precio del monto"></InputNumber>
+                                <ValidationMessage For="@(() => Pago.Monto)" />
+
                        </div>
                  </div>
 
@@ -27,6 +31,8 @@
                             <div class="col-md-8">
                                 <InputDate id="fechapago" class="form-control col-md-8" @bind-Value="@Pago.FechaPago" placeholder="Introduce la fecha del pago">
                                </InputDate>
+                                <ValidationMessage For="@(() => Pago.FechaPago)" />
+
                             </div>
                  </div>
                   <div class="row mb-3">
@@ -55,7 +61,7 @@
                     </div>
 
              <div>
-            <button type="submit" class="btn btn-outline-primary" @onclick="Guardar"> Guardar Información </button>
+            <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
             </div>
 
 

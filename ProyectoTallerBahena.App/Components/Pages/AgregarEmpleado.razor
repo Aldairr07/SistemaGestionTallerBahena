@@ -5,12 +5,16 @@
 
 @if(!this.IsSaved)
 {
-    <EditForm method="post" Model="Empleado" OnSubmit="OnSubmit" Enhance FormName="AgregarEmpleado">
+    <EditForm method="post" Model="Empleado" OnValidSubmit="OnSubmit">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
         <div class="row mb-3">
             <label for="name" class="col-form-label col-md-3"> Nombre </label>
             <div class="col-md-8">
                 <InputText id="Nombre" class="form-control col-md-8"
                            @bind-Value="@Empleado.Nombre" placeholder="Introduce El Nombre"></InputText>
+                <ValidationMessage For="@(() => Empleado.Nombre)" />
+
             </div>
         </div>
         <div class="row mb-3">
@@ -32,10 +36,12 @@
                     }
                 </div>
             </InputRadioGroup>
+            <ValidationMessage For="@(() => Empleado.Sexo)" />
+
         </div>
 
         <div>
-            <button type="submit" class="btn btn-outline-primary" @onclick="Guardar"> Guardar Información </button>
+            <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
         </div>
 
 
