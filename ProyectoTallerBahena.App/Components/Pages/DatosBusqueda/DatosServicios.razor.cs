@@ -32,8 +32,27 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
         protected override async Task OnInitializedAsync()
         {
             Servicio = await ServicioService.ObtenerServicioPorIdAsync(Id);
-        }
 
+            if (Servicio != null)
+            {
+                CalcularTotales();
+            }
+        }
+        private void CalcularTotales()
+        {
+            // 1. Sumar el precio del servicio con todos los productos
+            decimal totalProductos = Servicio.ServicioProductos?.Sum(sp => sp.Producto.Precio * sp.Cantidad) ?? 0;
+            Servicio.PrecioTotal = Servicio.PrecioServicio + totalProductos;
+
+            // 2. Calcular anticipos (pagos realizados)
+            decimal anticipos = Servicio.Pagos?.Sum(p => p.Anticipo) ?? 0;
+
+            // 3. Restar anticipos al total → Adeudo
+            Servicio.Adeudo = Servicio.PrecioTotal - anticipos;
+
+            // ✅ Opcional: guardar el anticipo acumulado
+            //Servicio.Anticipo = anticipos;
+        }
         protected void Volver()
         {
             Navigation.NavigateTo("/servicios");

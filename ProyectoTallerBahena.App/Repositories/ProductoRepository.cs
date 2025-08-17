@@ -15,7 +15,7 @@ namespace ProyectoTallerBahena.App.Repositories
         private readonly TallerDbContext _context;
         public ProductoRepository(TallerDbContext context) => _context = context;
 
-        public async Task<List<Producto>> GetAllAsync() => await _context.Productos.ToListAsync();
+        public async Task<List<Producto>> GetAllAsync() => await _context.Productos.Include(p => p.Marca).ToListAsync();
         public async Task<Producto?> GetByIdAsync(int id) => await _context.Productos.Include(p => p.Marca).Include(p => p.Refaccionaria).FirstOrDefaultAsync(p => p.Id == id);
         public async Task AddAsync(Producto producto) { _context.Productos.Add(producto); await _context.SaveChangesAsync(); }
         public async Task UpdateAsync(Producto producto) { _context.Productos.Update(producto); await _context.SaveChangesAsync(); }

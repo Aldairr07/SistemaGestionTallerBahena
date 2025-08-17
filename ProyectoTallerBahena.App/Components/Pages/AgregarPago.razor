@@ -42,7 +42,8 @@
                                 <option value="">-- Seleccione un Servicio --</option>
                                 @foreach (var servicio in Servicio)
                                 {
-                                    <option value="@servicio.Id">@servicio.Nombre</option>
+                                    <option value="@servicio.Id">@servicio.Nombre - Total $@servicio.PrecioTotal/Restan $@servicio.Adeudo</option>
+
                                 }
                             </InputSelect>
                           </div>

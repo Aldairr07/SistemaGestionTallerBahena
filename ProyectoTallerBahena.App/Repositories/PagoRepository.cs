@@ -15,7 +15,7 @@ namespace ProyectoTallerBahena.App.Repositories
         private readonly TallerDbContext _context;
         public PagoRepository(TallerDbContext context) => _context = context;
 
-        public async Task<List<Pago>> GetAllAsync() => await _context.Pagos
+        public async Task<List<Pago>> GetAllAsync() => await _context.Pagos.Include(p => p.Cliente)
         .ToListAsync();
         public async Task<Pago?> GetByIdAsync(int id) => await _context.Pagos.Include(p => p.Cliente).Include(p => p.Servicio).FirstOrDefaultAsync(p => p.Id == id);
         public async Task AddAsync(Pago pago) { _context.Pagos.Add(pago); await _context.SaveChangesAsync(); }

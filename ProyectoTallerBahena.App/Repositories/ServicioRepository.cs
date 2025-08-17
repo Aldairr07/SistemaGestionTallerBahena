@@ -15,8 +15,46 @@ namespace ProyectoTallerBahena.App.Repositories
         private readonly TallerDbContext _context;
         public ServicioRepository(TallerDbContext context) => _context = context;
 
-        public async Task<List<Servicio>> GetAllAsync() => await _context.Servicios.Include(s => s.Productos).ToListAsync();
-        public async Task<Servicio?> GetByIdAsync(int id) => await _context.Servicios.Include(s => s.ServicioProductos).ThenInclude(sp => sp.Producto).Include(s => s.Cliente).Include(s => s.Pagos).Include(s => s.Carro).FirstOrDefaultAsync(s => s.Id == id);
+        public async Task<List<Servicio>> GetAllAsync()
+        {
+            var servicios = await _context.Servicios
+                .Include(s => s.ServicioProductos).ThenInclude(sp => sp.Producto)
+                .Include(s => s.Pagos).
+                Include(s => s.Cliente)
+                .Include(s => s.Carro)
+                .ToListAsync();
+
+            foreach (var servicio in servicios)
+            {
+                // Total = PrecioServicio + suma de productos
+                decimal totalProductos = servicio.ServicioProductos?.Sum(sp => sp.Producto.Precio * sp.Cantidad) ?? 0;
+                servicio.PrecioTotal = servicio.PrecioServicio + totalProductos;
+
+                // Adeudo = Total - anticipos
+                decimal anticipos = servicio.Pagos?.Sum(p => p.Anticipo) ?? 0;
+                servicio.Adeudo = servicio.PrecioTotal - anticipos;
+            }
+
+            return servicios;
+        }
+        public async Task<Servicio?> GetByIdAsync(int id)
+        {
+            var servicio = await _context.Servicios
+                .Include(s => s.ServicioProductos).ThenInclude(sp => sp.Producto)
+                .Include(s => s.Pagos)
+                .FirstOrDefaultAsync(s => s.Id == id);
+
+            if (servicio != null)
+            {
+                decimal totalProductos = servicio.ServicioProductos?.Sum(sp => sp.Producto.Precio * sp.Cantidad) ?? 0;
+                servicio.PrecioTotal = servicio.PrecioServicio + totalProductos;
+
+                decimal anticipos = servicio.Pagos?.Sum(p => p.Anticipo) ?? 0;
+                servicio.Adeudo = servicio.PrecioTotal - anticipos;
+            }
+
+            return servicio;
+        }
         public async Task AddAsync(Servicio servicio) { _context.Servicios.Add(servicio); await _context.SaveChangesAsync(); }
         public async Task UpdateAsync(Servicio servicio)
         {

@@ -17,11 +17,12 @@ else
             <div class="col-md-4 mb-3">
                 <div class="card shadow-sm rounded">
                     <div class="card-body">
-                        <h5 class="card-title">$@pagos.Monto</h5>
+                        <h5 class="card-title">$@pagos.Monto - @pagos.Cliente?.Nombre</h5>
                         <p class="card-text">
-                            <strong>Cliente:</strong> @(pagos.Cliente?.Nombre ?? "Sin registro")
-                            <br />
                             <strong>Servicio:</strong> @(pagos.Servicio?.Nombre ?? "Sin registro")
+                            <br />
+                            <strong>Numero# Servicio:</strong> @(pagos.Servicio?.Id)
+
                         </p>
 
                         <div class="d-flex justify-content-between mt-3">

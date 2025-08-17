@@ -52,7 +52,7 @@ else
                 <tbody>
                     @foreach (var servicio in Cliente.Servicios)
                     {
-                        <tr><td>@servicio.Nombre</td><td>@servicio.Descripcion</td><td>@servicio.FechaEntrega</td><td>@servicio.Carro.Modelo</td></tr>
+                        <tr><td>@servicio.Nombre</td><td>@servicio.Descripcion</td><td>@servicio.FechaEntrega</td><td>@servicio.Carro?.Modelo</td></tr>
                     }
                 </tbody>
             </table>
@@ -64,12 +64,12 @@ else
             <h4>Pagos del Cliente</h4>
             <table class="table">
                 <thead>
-                    <tr><th>Monto</th><th>Fecha</th><th>Servicio</th></tr>
+                    <tr><th>Monto Total</th><th>Cantidad por pago</th><th>Fecha</th><th>Numero# Servicio</th><th>Servicio</th></tr>
                 </thead>
                 <tbody>
                     @foreach (var pago in Cliente.Pagos)
                     {
-                        <tr><td>$@pago.Monto</td><td>@pago.FechaPago</td><td>@pago.Servicio?.Nombre</td></tr>
+                        <tr><td>$@pago.Monto</td><td>$@pago.Anticipo</td><td>@pago.FechaPago</td><td>@pago.Servicio?.Id</td><td>@pago.Servicio?.Nombre</td></tr>
                     }
                 </tbody>
             </table>
