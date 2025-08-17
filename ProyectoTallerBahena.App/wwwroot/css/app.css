@@ -1,8 +1,4 @@
-﻿/*
-    Hoja de Estilos "Taller Bahena"
-    Inspirado en los colores del logo: rojo y crema.
-*/
-
+﻿
 :root {
     --color-primario: #c02828; /* Rojo del logo */
     --color-primario-hover: #e04848;
@@ -338,3 +334,4 @@ h3, h4 {
     font-weight: 700;
     color: #b91c1c;
 }
+
