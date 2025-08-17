@@ -36,6 +36,8 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         public SeleccionProductoService SeleccionProductoService { get; set; }
         [Inject]
         public ServicioState ServicioState { get; set; }
+        private ServicioProducto ProductoParaEditar;
+        private int CantidadEditar;
         protected override async Task OnInitializedAsync()
         {
             if (ServicioState.ServicioActual != null && ServicioState.ServicioActual.Id == Id)
@@ -80,6 +82,22 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
             var item = Servicio.ServicioProductos.FirstOrDefault(p => p.ProductoId == productoId);
             if (item != null)
                 Servicio.ServicioProductos.Remove(item);
+        }
+        private void EditarCantidad(ServicioProducto sp)
+        {
+            ProductoParaEditar = sp;
+            CantidadEditar = sp.Cantidad;
+        }
+
+        private void ConfirmarActualizarCantidad(ServicioProducto sp)
+        {
+            sp.Cantidad = CantidadEditar;
+            ProductoParaEditar = null;
+        }
+
+        private void CancelarEditarCantidad()
+        {
+            ProductoParaEditar = null;
         }
     }
 }

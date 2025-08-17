@@ -142,11 +142,30 @@ else
                     {
                         <tr>
                             <td>@sp.Producto?.Nombre</td>
-                            <td>@sp.Cantidad</td>
+                            <td>
+                                @if (sp == ProductoParaEditar)
+                                {
+                                    <InputNumber class="form-control" @bind-Value="CantidadEditar" style="width:80px;" />
+                                }
+                                else
+                                {
+                                    @sp.Cantidad
+                                }
+                            </td>
                             <td>$@sp.Producto?.Precio</td>
                             <td>$@(sp.Cantidad * sp.Producto?.Precio)</td>
                             <td>
-                                <button type="button" class="btn btn-danger btn-sm" @onclick="() => EliminarProducto(sp.ProductoId.Value)">Eliminar</button>
+                                <button type="button" class="btn btn-danger btn-sm me-1" @onclick="() => EliminarProducto(sp.ProductoId.Value)">Eliminar</button>
+
+                                @if (sp == ProductoParaEditar)
+                                {
+                                    <button type="button" class="btn btn-success btn-sm" @onclick="() => ConfirmarActualizarCantidad(sp)">Guardar</button>
+                                    <button type="button" class="btn btn-secondary btn-sm ms-1" @onclick="CancelarEditarCantidad">Cancelar</button>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-outline-info btn-sm" @onclick="() => EditarCantidad(sp)">Actualizar</button>
+                                }
                             </td>
                         </tr>
                     }
