@@ -32,6 +32,7 @@ namespace ProyectoTallerBahena.App.Services
                 container.Page(page =>
                 {
                     page.Margin(50);
+
                     page.Background().Element(c =>
                     {
                         c.Row(row =>
@@ -63,7 +64,7 @@ namespace ProyectoTallerBahena.App.Services
                     // Se agrega espaciado a la columna para separar los elementos
                     col.Spacing(5);
 
-                    col.Item().Text(titulo).SemiBold().FontSize(24).FontColor(QuestPDF.Helpers.Colors.Blue.Medium);
+                    col.Item().Text(titulo).SemiBold().FontSize(24).FontColor(QuestPDF.Helpers.Colors.Red.Medium);
                     col.Item().Text($"Fecha de Emisión: {DateTime.Now:dd/MM/yyyy HH:mm}");
 
                     // El espaciado de la columna maneja el margen, ya no se necesita .MarginTop()
@@ -123,23 +124,24 @@ namespace ProyectoTallerBahena.App.Services
                     {
                         table.ColumnsDefinition(columns =>
                         {
-                            columns.RelativeColumn(); 
-                            columns.RelativeColumn(); 
-                            columns.RelativeColumn(); 
+                            columns.RelativeColumn();
+                            columns.RelativeColumn();
+                            columns.RelativeColumn();
                         });
 
+                       
                         table.Header(header =>
                         {
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Modelo").SemiBold();
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Marca").SemiBold();
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Año").SemiBold();
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Modelo").SemiBold().FontColor("#FFFFFF");
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Marca").SemiBold().FontColor("#FFFFFF");
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Año").SemiBold().FontColor("#FFFFFF");
                         });
 
                         foreach (var auto in cliente.Carros)
                         {
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text(auto.Modelo);
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text(auto.Marca);
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text(auto.Año.ToString());
+                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(auto.Modelo);
+                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(auto.Marca);
+                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(auto.Año.ToString());
                         }
                     });
                 }
@@ -148,58 +150,58 @@ namespace ProyectoTallerBahena.App.Services
                     col.Item().Text("No tiene carros registrados.");
                 }
 
+                col.Item().Text("Servicios realizados").Bold().FontSize(16);
+
                 if (cliente.Servicios != null && cliente.Servicios.Any())
                 {
-                    col.Item().Text("Servicios del cliente:").SemiBold().FontSize(16);
-
                     foreach (var servicio in cliente.Servicios)
                     {
                         col.Item().Table(table =>
                         {
                             table.ColumnsDefinition(columns =>
                             {
-                                columns.RelativeColumn(1); 
-                                columns.RelativeColumn(3); 
+                                columns.RelativeColumn(1); // Etiqueta
+                                columns.RelativeColumn(3); // Valor
                             });
 
+                            // Encabezado del servicio
                             table.Cell().ColumnSpan(2)
-                           .Background("#51D1F6")
-                           .Border(1)
-                           .Padding(5)
-                           .AlignCenter()
-                           .Text($"{servicio.Nombre}")
-                           .SemiBold()
-                           .FontSize(12)
-                           .FontColor("#000000");
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Nombre").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.Nombre);
+                                .Background("#FF4D4D") 
+                                .Padding(5)
+                                .AlignCenter()
+                                .Text($"{servicio.Nombre}") 
+                                .SemiBold()
+                                .FontSize(12)
+                                .FontColor("#FFFFFF");
 
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Descripción").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.Descripcion);
+                            // Función para agregar fila con línea horizontal y valor centrado
+                            void AddRow(string label, string value)
+                            {
+                                table.Cell() // Columna etiqueta
+                                    .BorderBottom(0.25f)
+                                    .BorderColor("#CDCDCD")
+                                    .Padding(5)
+                                    .Text(label)
+                                    .SemiBold();
 
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Tipo de servicio").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.Tipo.ToString());
+                                table.Cell() // Columna valor
+                                    .BorderBottom(0.25f)
+                                    .BorderColor("#CDCDCD")
+                                    .Padding(5)
+                                    .AlignLeft() // centra el valor
+                                    .Text(value ?? "");
+                            }
 
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Fecha (Inicio)").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.FechaInicio.ToString("dd/MM/yyyy"));
-
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Fecha (Conclusión)").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.FechaConclusion.ToString("dd/MM/yyyy"));
-
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Próximo servicio").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.ProximoServicio?.ToString("dd/MM/yyyy") ?? "");
-
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Fecha (Entrega)").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.FechaEntrega.ToString("dd/MM/yyyy"));
-
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Precio del servicio").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.PrecioServicio.ToString());
-
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Precio Total").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.PrecioTotal.ToString());
-
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Adeudo").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.Adeudo.ToString());
+                            AddRow("Nombre", servicio.Nombre);
+                            AddRow("Descripción", servicio.Descripcion);
+                            AddRow("Tipo de servicio", servicio.Tipo.ToString());
+                            AddRow("Fecha (Inicio)", servicio.FechaInicio.ToString("dd/MM/yyyy"));
+                            AddRow("Fecha (Conclusión)", servicio.FechaConclusion.ToString("dd/MM/yyyy"));
+                            AddRow("Próximo servicio", servicio.ProximoServicio?.ToString("dd/MM/yyyy") ?? "");
+                            AddRow("Fecha (Entrega)", servicio.FechaEntrega.ToString("dd/MM/yyyy"));
+                            AddRow("Precio del servicio", servicio.PrecioServicio.ToString());
+                            AddRow("Precio Total", servicio.PrecioTotal.ToString());
+                            AddRow("Adeudo", servicio.Adeudo.ToString());
                         });
 
                         // Espacio entre servicios
@@ -210,7 +212,6 @@ namespace ProyectoTallerBahena.App.Services
                 {
                     col.Item().Text("No tiene servicios registrados.");
                 }
-
                 if (cliente.Pagos != null && cliente.Pagos.Any())
                 {
                     col.Item().Text("Pagos del cliente").SemiBold().FontSize(16);
@@ -223,22 +224,25 @@ namespace ProyectoTallerBahena.App.Services
                             columns.RelativeColumn();
                             columns.RelativeColumn();
                             columns.RelativeColumn();
+                            columns.RelativeColumn();
                         });
 
                         table.Header(header =>
                         {
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Monto").SemiBold();
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Anticipo").SemiBold();
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Fecha de pago").SemiBold();
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Servicio").SemiBold();
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Monto").SemiBold().FontColor("#FFFFFF");
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Cantidad por pago").SemiBold().FontColor("#FFFFFF");
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Fecha de pago").SemiBold().FontColor("#FFFFFF");
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Num# Servicio").SemiBold().FontColor("#FFFFFF");
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Servicio").SemiBold().FontColor("#FFFFFF");
                         });
 
                         foreach (var pago in cliente.Pagos)
                         {
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.Monto.ToString());
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.Anticipo.ToString());
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.FechaPago.ToString("dd/MM/yyyy"));
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.Servicio?.Nombre ?? "SN/S");
+                            table.Cell().BorderBottom(0.25f).BorderColor("CDCDCD").Padding(5).AlignCenter().Text(pago.Monto.ToString());
+                            table.Cell().BorderBottom(0.25f).BorderColor("CDCDCD").Padding(5).AlignCenter().Text(pago.Anticipo.ToString());
+                            table.Cell().BorderBottom(0.25f).BorderColor("CDCDCD").Padding(5).AlignCenter().Text(pago.FechaPago.ToString("dd/MM/yyyy"));
+                            table.Cell().BorderBottom(0.25f).BorderColor("CDCDCD").Padding(5).AlignCenter().Text(pago.Servicio?.Id);
+                            table.Cell().BorderBottom(0.25f).BorderColor("CDCDCD").Padding(5).AlignCenter().Text(pago.Servicio?.Nombre ?? "SN/S");
 
                         }
                     });
@@ -257,6 +261,7 @@ namespace ProyectoTallerBahena.App.Services
             {
                 col.Spacing(10);
                 col.Item().Text("Información del Carro").Bold().FontSize(16);
+
 
                 col.Item().Table(table =>
                 {
@@ -277,59 +282,58 @@ namespace ProyectoTallerBahena.App.Services
                     AddRow("Año", carro.Año.ToString());
                     AddRow("Propietario", carro.Cliente?.Nombre ?? "N/A");
                 });
+                col.Item().Text("Servicios realizados").Bold().FontSize(16);
 
                 if (carro.Servicios != null && carro.Servicios.Any())
                 {
-                    col.Item().Text("Servicios del carro:").SemiBold().FontSize(16);
-
                     foreach (var servicio in carro.Servicios)
                     {
                         col.Item().Table(table =>
                         {
                             table.ColumnsDefinition(columns =>
                             {
-                                columns.RelativeColumn(1); // Campo
+                                columns.RelativeColumn(1); // Etiqueta
                                 columns.RelativeColumn(3); // Valor
                             });
 
+                            // Encabezado del servicio
                             table.Cell().ColumnSpan(2)
-                           .Background("#51D1F6")
-                           .Border(1)
-                           .Padding(5)
-                           .AlignCenter()
-                           .Text($"{servicio.Nombre}")
-                           .SemiBold()
-                           .FontSize(12)
-                           .FontColor("#000000");
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Nombre").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.Nombre);
+                                .Background("#FF4D4D") 
+                                .Padding(5)
+                                .AlignCenter()
+                                .Text($"{servicio.Nombre}") 
+                                .SemiBold()
+                                .FontSize(12)
+                                .FontColor("#FFFFFF"); 
 
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Descripción").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.Descripcion);
+                            // Función para agregar fila con línea horizontal y valor centrado
+                            void AddRow(string label, string value)
+                            {
+                                table.Cell() // Columna etiqueta
+                                    .BorderBottom(0.25f)
+                                    .BorderColor("#CDCDCD")
+                                    .Padding(5)
+                                    .Text(label)
+                                    .SemiBold();
 
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Tipo de servicio").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.Tipo.ToString());
+                                table.Cell() // Columna valor
+                                    .BorderBottom(0.25f)
+                                    .BorderColor("#CDCDCD")
+                                    .Padding(5)
+                                    .AlignLeft() // centra el valor
+                                    .Text(value ?? "");
+                            }
 
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Fecha (Inicio)").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.FechaInicio.ToString("dd/MM/yyyy"));
-
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Fecha (Conclusión)").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.FechaConclusion.ToString("dd/MM/yyyy"));
-
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Próximo servicio").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.ProximoServicio?.ToString("dd/MM/yyyy") ?? "");
-
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Fecha (Entrega)").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.FechaEntrega.ToString("dd/MM/yyyy"));
-
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Precio del servicio").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.PrecioServicio.ToString());
-
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Precio Total").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.PrecioTotal.ToString());
-
-                            table.Cell().Background("#CDCDCD").Border(1).Padding(5).AlignCenter().Text("Adeudo").SemiBold();
-                            table.Cell().Border(1).Padding(5).Text(servicio.Adeudo.ToString());
+                            AddRow("Nombre", servicio.Nombre);
+                            AddRow("Descripción", servicio.Descripcion);
+                            AddRow("Tipo de servicio", servicio.Tipo.ToString());
+                            AddRow("Fecha (Inicio)", servicio.FechaInicio.ToString("dd/MM/yyyy"));
+                            AddRow("Fecha (Conclusión)", servicio.FechaConclusion.ToString("dd/MM/yyyy"));
+                            AddRow("Próximo servicio", servicio.ProximoServicio?.ToString("dd/MM/yyyy") ?? "");
+                            AddRow("Fecha (Entrega)", servicio.FechaEntrega.ToString("dd/MM/yyyy"));
+                            AddRow("Precio del servicio", servicio.PrecioServicio.ToString());
+                            AddRow("Precio Total", servicio.PrecioTotal.ToString());
+                            AddRow("Adeudo", servicio.Adeudo.ToString());
                         });
 
                         // Espacio entre servicios
@@ -340,7 +344,6 @@ namespace ProyectoTallerBahena.App.Services
                 {
                     col.Item().Text("No tiene servicios registrados.");
                 }
-
             });
         }
 
@@ -443,28 +446,28 @@ namespace ProyectoTallerBahena.App.Services
                     {
                         table.ColumnsDefinition(columns =>
                         {
-                            columns.RelativeColumn(3); 
-                            columns.RelativeColumn(); 
-                            columns.RelativeColumn();  
-                            columns.RelativeColumn(); 
+                            columns.RelativeColumn(3);
+                            columns.RelativeColumn();
+                            columns.RelativeColumn();
+                            columns.RelativeColumn();
                         });
 
-                        // Encabezado
+                        
                         table.Header(header =>
                         {
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Producto").SemiBold();
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Cantidad").SemiBold();
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Precio Unit.").SemiBold();
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Subtotal").SemiBold();
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Producto").SemiBold().FontColor("#FFFFFF");
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Cantidad").SemiBold().FontColor("#FFFFFF");
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Precio Unit.").SemiBold().FontColor("#FFFFFF");
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Subtotal").SemiBold().FontColor("#FFFFFF");
                         });
 
-                        // Filas de productos
+                        // Filas de productos con línea horizontal tenue
                         foreach (var sp in servicio.ServicioProductos)
                         {
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text(sp.Producto?.Nombre ?? "N/A");
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text(sp.Cantidad.ToString());
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text($"${sp.Producto?.Precio:N2}");
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text($"${(sp.Cantidad * (sp.Producto?.Precio ?? 0)):N2}");
+                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(sp.Producto?.Nombre ?? "N/A");
+                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(sp.Cantidad.ToString());
+                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text($"${sp.Producto?.Precio:N2}");
+                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text($"${(sp.Cantidad * (sp.Producto?.Precio ?? 0)):N2}");
                         }
                     });
                 }
@@ -472,7 +475,9 @@ namespace ProyectoTallerBahena.App.Services
                 {
                     col.Item().Text("No tiene productos registrados.");
                 }
-                                col.Item().AlignRight().Text(text =>
+
+                // Precio total alineado a la derecha
+                col.Item().AlignRight().Text(text =>
                 {
                     text.Span($"Precio Total: ${servicio.PrecioTotal:N2}").Bold();
                 });
@@ -490,19 +495,20 @@ namespace ProyectoTallerBahena.App.Services
                             columns.RelativeColumn();
                         });
 
+                     
                         table.Header(header =>
                         {
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Monto").SemiBold();
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Anticipo").SemiBold();
-                            header.Cell().Background("#51D1F6").Border(1).Padding(5).AlignCenter().Text("Fecha de pago").SemiBold();
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Monto").SemiBold().FontColor("#FFFFFF");
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Cantidad por pago").SemiBold().FontColor("#FFFFFF");
+                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Fecha de pago").SemiBold().FontColor("#FFFFFF");
                         });
 
+                        // Filas de pagos con línea horizontal tenue
                         foreach (var pago in servicio.Pagos)
                         {
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.Monto.ToString());
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.Anticipo.ToString());
-                            table.Cell().Border(1).Padding(5).AlignCenter().Text(pago.FechaPago.ToString("dd/MM/yyyy"));
-
+                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(pago.Monto.ToString());
+                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(pago.Anticipo.ToString());
+                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(pago.FechaPago.ToString("dd/MM/yyyy"));
                         }
                     });
                 }
