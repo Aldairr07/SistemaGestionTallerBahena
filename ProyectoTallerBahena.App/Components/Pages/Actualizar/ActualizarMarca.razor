@@ -18,7 +18,10 @@ else
                         <InputText class="form-control" @bind-Value="Marca.Nombre" />
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary">Guardar</button>
-                <button type="button" class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>
-            </EditForm>
+        <div class="d-flex">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <button type="button" class="btn btn-secondary ms-2" @onclick="No">Cancelar</button>
+        </div>
+    </EditForm>
+
 }

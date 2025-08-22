@@ -76,5 +76,11 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
         {
             Navigation.NavigateTo($"/agregarpago/{Cliente.Id}");
         }
+
+        protected void Agregarservicio()
+        {
+            Navigation.NavigateTo($"/agregarservicios/{Cliente.Id}");
+        }
+
     }
 }

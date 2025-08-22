@@ -14,6 +14,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
 {
     public partial class AgregarServicio
     {
+        [Parameter]
+        public int? IdCliente { get; set; }
         [SupplyParameterFromForm]
         public Servicio Servicio { get; set; }
         [Inject]
@@ -33,7 +35,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         protected bool IsSaved = false;
         [Inject]
         public NavigationManager Navigation { get; set; }
-
+        [Inject]
+        public ServicioState ServicioState { get; set; }
         protected override void OnInitialized()
         {
             this.Servicio ??= new ();
@@ -58,11 +61,33 @@ namespace ProyectoTallerBahena.App.Components.Pages
         {
             this.Clientes = (await ClienteService.ObtenerClientesAsync()).ToList();
             this.Carros = (await CarroService.ObtenerCarrosAsync()).ToList();
+            if (ServicioState.ServicioActual != null)
+            {
+                // Si ya hay algo guardado, úsalo
+                this.Servicio = ServicioState.ServicioActual;
+            }
+            else
+            {
+                // Si es la primera vez que entras
+                this.Servicio ??= new Servicio();
 
+                if (IdCliente.HasValue)
+                {
+                    Servicio.IdCliente = IdCliente.Value;
+                }
+
+                // Guarda el servicio para siguientes navegaciones
+                ServicioState.ServicioActual = this.Servicio;
+            }
         }
         private void IrASeleccionDeCategorias()
         {
+            ServicioState.ServicioActual = this.Servicio; 
             NavigationManager.NavigateTo("/servicios/seleccionar-categoria");
+        }
+        private void Volver()
+        {
+            Navigation.NavigateTo($"/clientes/detalles/{Servicio.IdCliente}");
         }
     }
 }

@@ -49,7 +49,7 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         }
 
-        protected void Cancelar()
+        protected void No()
         {
             Navigation.NavigateTo("/marcas");
         }

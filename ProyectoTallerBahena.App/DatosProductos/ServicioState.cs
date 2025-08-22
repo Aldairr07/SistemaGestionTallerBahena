@@ -9,6 +9,7 @@ namespace ProyectoTallerBahena.App.Dto
 {
     public class ServicioState
     {
+        public Cliente? ClienteSeleccionado { get; set; }
         public Servicio ServicioActual { get; set; }
 
         public void SetServicio(Servicio servicio)
