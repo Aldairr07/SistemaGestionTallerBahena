@@ -14,24 +14,23 @@ else
     <div class="row">
         @foreach (var pagos in Pagos)
         {
-            <div class="col-md-4 mb-3">
-                <div class="card shadow-sm rounded">
-                    <div class="card-body">
+            <div class="col-md-4 mb-4 d-flex justify-content-center zoom-in-down">
+                <div class="card shadow-sm rounded card-narrow h-100">
+                    <div class="card-body d-flex flex-column">
                         <h5 class="card-title">$@pagos.Monto - @pagos.Cliente?.Nombre</h5>
-                        <p class="card-text">
-                            <strong>Servicio:</strong> @(pagos.Servicio?.Nombre ?? "Sin registro")
-                            <br />
-                            <strong>Numero# Servicio:</strong> @(pagos.Servicio?.Id)
 
+                        <hr class="card-divider" />
+
+                        <p class="card-text mb-4">
+                            <strong>Servicio:</strong> @(pagos.Servicio?.Nombre ?? "Sin registro")<br />
+                            <strong>Numero # Servicio:</strong> @(pagos.Servicio?.Id)
                         </p>
 
-                        <div class="d-flex justify-content-between mt-3">
-                            <button class="btn btn-primary"
-                                    @onclick="@(() => IrADetalles(pagos.Id))">
+                        <div class="mt-auto d-flex justify-content-between">
+                            <button class="btn btn-primary btn-sm" @onclick="@(() => IrADetalles(pagos.Id))">
                                 Detalles
                             </button>
-                            <button class="btn btn-warning"
-                                    @onclick="@(() => IrAEditar(pagos.Id))">
+                            <button class="btn btn-warning btn-sm" @onclick="@(() => IrAEditar(pagos.Id))">
                                 Actualizar
                             </button>
                         </div>

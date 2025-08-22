@@ -3,12 +3,13 @@
 <h3 class="mb-4">Panel de control</h3>
 
 <div class="menu-grid">
-    @foreach (var item in MenuItems)
+    @for (int i = 0; i < MenuItems.Count; i++)
     {
-            <div class="menu-card" @onclick="() => Nav.NavigateTo(item.Url)">
-                <img src="@item.Imagen" alt="@item.Nombre" />
-                <span>@item.Nombre</span>
-            </div>
+        var item = MenuItems[i];
+        <div class="menu-card fade-slide" style="animation-delay:@(i * 0.1)s" @onclick="() => Nav.NavigateTo(item.Url)">
+            <img src="@item.Imagen" alt="@item.Nombre" />
+            <span>@item.Nombre</span>
+        </div>
     }
 </div>
 

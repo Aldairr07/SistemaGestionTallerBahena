@@ -47,12 +47,11 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
             else
             {
                 Servicio = await ServicioService.ObtenerServicioPorIdAsync(Id);
-
                 ServicioState.ServicioActual = Servicio;
             }
 
-            this.Clientes = (await ClienteService.ObtenerClientesAsync()).ToList();
-            this.Carros = (await CarroService.ObtenerCarrosAsync()).ToList();
+            Clientes = (await ClienteService.ObtenerClientesAsync()).ToList();
+            Carros = (await CarroService.ObtenerCarrosAsync()).ToList();
         }
 
         protected async Task GuardarCambios()
@@ -75,7 +74,7 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         private void IrASeleccionDeCategorias()
         {
             ServicioState.ServicioActual = Servicio;
-            Navigation.NavigateTo("/servicios/seleccionar-categoria"); 
+            Navigation.NavigateTo("/servicios/seleccionar-categoria-actualizar"); 
         }
         private void EliminarProducto(int productoId)
         {

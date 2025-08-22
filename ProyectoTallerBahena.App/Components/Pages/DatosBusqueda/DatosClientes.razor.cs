@@ -68,6 +68,13 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
             await JS.InvokeVoidAsync("downloadFileFromStream", $"Cliente_{Cliente.Nombre}.pdf", streamRef);
         }
 
-
+        protected void Agregarcarro()
+        {
+            Navigation.NavigateTo($"/agregarcarro/{Cliente.Id}");
+        }
+        protected void Agregarpago()
+        {
+            Navigation.NavigateTo($"/agregarpago/{Cliente.Id}");
+        }
     }
 }

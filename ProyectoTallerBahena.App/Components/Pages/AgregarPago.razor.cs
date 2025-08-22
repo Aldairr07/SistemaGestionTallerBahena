@@ -12,6 +12,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
 {
     public partial class AgregarPago
     {
+        [Parameter]
+        public int? IdCliente { get; set; }
         [SupplyParameterFromForm]
         public Pago Pago { get; set; }
         [Inject]
@@ -44,7 +46,16 @@ namespace ProyectoTallerBahena.App.Components.Pages
         {
             this.Servicio = (await servicioService.ObtenerServiciosAsync()).ToList();
             this.Clientes = (await clienteService.ObtenerClientesAsync()).ToList();
+            if (IdCliente.HasValue)
+            {
+                Pago.IdCliente = IdCliente.Value;
+            }
 
         }
+        private void Volver()
+        {
+            Navigation.NavigateTo($"/clientes/detalles/{Pago.IdCliente}");
+        }
+
     }
 }

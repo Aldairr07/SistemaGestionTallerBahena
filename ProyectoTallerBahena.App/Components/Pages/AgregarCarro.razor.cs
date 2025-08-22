@@ -13,6 +13,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
 {
     public partial class AgregarCarro
     {
+        [Parameter]
+        public int? IdCliente { get; set; }
         [SupplyParameterFromForm]
         public Carro Carro { get; set; }
         [Inject]
@@ -40,6 +42,15 @@ namespace ProyectoTallerBahena.App.Components.Pages
         protected override async Task OnInitializedAsync()
         {
             this.Cliente = (await ClienteService.ObtenerClientesAsync()).ToList();
+            if (IdCliente.HasValue)
+            {
+                Carro.IdCliente = IdCliente.Value;
+            }
         }
+        private void Volver()
+        {
+            Navigation.NavigateTo($"/clientes/detalles/{Carro.IdCliente}");
+        }
+
     }
 }

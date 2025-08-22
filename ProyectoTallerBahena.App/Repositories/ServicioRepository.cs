@@ -65,7 +65,6 @@ namespace ProyectoTallerBahena.App.Repositories
             if (servicioExistente == null)
                 throw new Exception("Servicio no encontrado");
 
-            // Actualizar propiedades simples
             servicioExistente.Nombre = servicio.Nombre;
             servicioExistente.Descripcion = servicio.Descripcion;
             servicioExistente.Tipo = servicio.Tipo;
@@ -79,12 +78,11 @@ namespace ProyectoTallerBahena.App.Repositories
             servicioExistente.IdCliente = servicio.IdCliente;
             servicioExistente.IdCarro = servicio.IdCarro;
 
-            // Sincronizar productos
-            // Eliminar los que ya no están
+           
             servicioExistente.ServicioProductos
                 .RemoveAll(sp => !servicio.ServicioProductos.Any(x => x.ProductoId == sp.ProductoId));
 
-            // Agregar o actualizar
+            
             foreach (var sp in servicio.ServicioProductos)
             {
                 var existente = servicioExistente.ServicioProductos

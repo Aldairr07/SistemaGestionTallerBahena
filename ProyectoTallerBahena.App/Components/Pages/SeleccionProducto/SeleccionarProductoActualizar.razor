@@ -1,0 +1,23 @@
+﻿@page "/servicios/seleccionar-productos-actualizar"
+
+<h3>Selecciona productos</h3>
+
+@if (productos is null)
+{
+        <p>Cargando productos...</p>
+}
+else
+{
+        <EditForm Model="@seleccionados" OnValidSubmit="ConfirmarSeleccion">
+        @foreach (var item in productos)
+        {
+                    <div class="mb-3 border-bottom">
+                        <label><b>@item.Nombre</b> - $@item.Precio</label>
+                        <InputNumber class="form-control" @bind-Value="@item.Cantidad" />
+                    </div>
+        }
+            <button type="submit" class="btn btn-success">Confirmar selección</button>
+            <button class="btn btn-outline-danger mt-4" @onclick="Volver">Volver a agregar servicio</button>
+
+        </EditForm>
+}

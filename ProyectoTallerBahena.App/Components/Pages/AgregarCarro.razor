@@ -1,4 +1,4 @@
-﻿@page "/agregarcarro"
+﻿@page "/agregarcarro/{IdCliente:int?}"
 <h3>Agregar Carro</h3>
 
 @if (!this.IsSaved)
@@ -37,20 +37,19 @@
         <div class="row mb-3">
             <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
             <div class="col-md-8">
-                <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Carro.IdCliente">
-                    <option value="">-- Seleccione un cliente --</option>
-                    @foreach (var cliente in Cliente)
-                    {
-                        <option value="@cliente.Id">@cliente.Nombre</option>
-                    }
-                </InputSelect>
+                <input type="text" class="form-control" value="@Cliente.FirstOrDefault(c => c.Id == Carro.IdCliente)?.Nombre" readonly />
+
+                <input type="hidden" @bind="Carro.IdCliente" />
             </div>
         </div>
-
-        <div>
-            <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-outline-primary">
+                Guardar Información
+            </button>
+            <button class="btn btn-outline-danger" @onclick="Volver">
+                Volver al Menú
+            </button>
         </div>
-
 
     </EditForm>
 
