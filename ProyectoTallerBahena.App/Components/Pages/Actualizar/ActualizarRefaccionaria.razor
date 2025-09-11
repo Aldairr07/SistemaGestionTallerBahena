@@ -8,30 +8,30 @@
 }
 else
 {
-        <EditForm Model="Refaccionaria" OnValidSubmit="GuardarCambios">
-            <DataAnnotationsValidator />
-            <ValidationSummary />
+        <EditForm Model="copiaOriginal" OnValidSubmit="GuardarCambios">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
 
-            <div class="row mb-3">
-                <label class="col-form-label col-md-3">Nombre</label>
-                <div class="col-md-8">
-                    <InputText class="form-control" @bind-Value="Refaccionaria.Nombre" />
+                <div class="row mb-3">
+                    <label class="col-form-label col-md-3">Nombre</label>
+                    <div class="col-md-8">
+                        <InputText class="form-control" @bind-Value="Refaccionaria.Nombre" />
+                    </div>
                 </div>
-            </div>
-            <div class="row mb-3">
-                <label class="col-form-label col-md-3">Dirección</label>
-                <div class="col-md-8">
-                    <InputText class="form-control" @bind-Value="Refaccionaria.Direccion" />
+                <div class="row mb-3">
+                    <label class="col-form-label col-md-3">Dirección</label>
+                    <div class="col-md-8">
+                        <InputText class="form-control" @bind-Value="Refaccionaria.Direccion" />
+                    </div>
                 </div>
-            </div>
-            <div class="row mb-3">
-                <label class="col-form-label col-md-3">Teléfono</label>
-                <div class="col-md-8">
-                    <InputText class="form-control" @bind-Value="Refaccionaria.Telefono" />
+                <div class="row mb-3">
+                    <label class="col-form-label col-md-3">Teléfono</label>
+                    <div class="col-md-8">
+                        <InputText class="form-control" @bind-Value="Refaccionaria.Telefono" />
+                    </div>
                 </div>
-            </div>
 
-            <button type="submit" class="btn btn-primary">Guardar</button>
-        <button type="button" class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            <button type="button" class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>
         </EditForm>
 }

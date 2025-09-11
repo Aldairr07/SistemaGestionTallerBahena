@@ -11,9 +11,10 @@
             <label for="Nombre" class="col-form-label col-md-3"> Nombre </label>
             <div class="col-md-8">
                 <InputText id="Nombre" class="form-control"
-                           @bind-Value="@Cliente.Nombre"
-                           placeholder="Introduce el Nombre" />
-                <ValidationMessage For="@(() => Cliente.Nombre)" />
+                           @bind-Value="Cliente.Nombre"
+                           placeholder="Introduce el Nombre"
+                           oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')" />            
+                           <ValidationMessage For="@(() => Cliente.Nombre)" />
             </div>
         </div>
 
@@ -22,7 +23,8 @@
             <div class="col-md-8">
                 <InputText id="Telefono" class="form-control"
                            @bind-Value="@Cliente.Telefono"
-                           placeholder="Introduce el número de teléfono" />
+                           placeholder="Introduce el número de teléfono"
+                           oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
                 <ValidationMessage For="@(() => Cliente.Telefono)" />
             </div>
         </div>

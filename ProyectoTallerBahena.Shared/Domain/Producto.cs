@@ -12,6 +12,7 @@ namespace ProyectoTallerBahena.Shared.Domain
     {
         public int Id { get; set; }
         [Required(ErrorMessage = "El Nombre es obligatorio")]
+        [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "El nombre solo puede contener letras y espacios")]
         public string Nombre { get; set; }
         [Required(ErrorMessage = "La Categoria es obligatoria")]
         public CategoriaEnum Categoria { get; set; }

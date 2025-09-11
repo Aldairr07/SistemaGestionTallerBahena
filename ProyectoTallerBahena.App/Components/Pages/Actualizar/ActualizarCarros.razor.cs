@@ -28,10 +28,21 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected Carro Carro { get; set; }
         public List<Cliente> Cliente { get; set; } = [];
+        private Carro copiaOriginal;
         protected override async Task OnInitializedAsync()
         {
             Carro = await CarroService.ObtenerCarroPorIdAsync(Id);
             Cliente =( await ClienteService.ObtenerClientesAsync()).ToList();
+            copiaOriginal = new Carro
+            {
+                Id = Carro.Id,
+                Modelo = Carro.Modelo,
+                Año = Carro.Año,
+                Marca = Carro.Marca,
+                IdCliente = Carro.IdCliente,
+                Cliente = Carro.Cliente,
+            };
+
         }
 
         protected async Task GuardarCambios()
@@ -55,6 +66,10 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected void Cancelar()
         {
+            Carro.Modelo = copiaOriginal.Modelo;
+            Carro.Marca = copiaOriginal.Marca;
+            Carro.Año = copiaOriginal.Año;
+            Carro.Cliente  = copiaOriginal.Cliente;
             Navigation.NavigateTo("/carros");
         }
 

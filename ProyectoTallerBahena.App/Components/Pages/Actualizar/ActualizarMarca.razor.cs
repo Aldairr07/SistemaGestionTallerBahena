@@ -25,10 +25,15 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         protected Marca Marca { get; set; }
         [Inject]
         public IJSRuntime JS { get; set; }
-
+        private Marca copiaOriginal;
         protected override async Task OnInitializedAsync()
         {
             Marca = await MarcaService.ObtenerMarcaPorIdAsync(Id);
+            copiaOriginal = new Marca
+            {
+                Id = Marca.Id,
+                Nombre = Marca.Nombre,
+            };
         }
 
         protected async Task GuardarCambios()
@@ -51,6 +56,7 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected void No()
         {
+            Marca.Nombre = copiaOriginal.Nombre;
             Navigation.NavigateTo("/marcas");
         }
 

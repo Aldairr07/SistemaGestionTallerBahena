@@ -31,13 +31,23 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         public List<Refaccionaria> Refaccionarias { get; set; } = [];
         [Inject]
         public IJSRuntime JS { get; set; }
-
+        private Producto copiaOriginal;
         protected override async Task OnInitializedAsync()
         {
             Producto = await ProductoService.ObtenerProductoPorIdAsync(Id);
             this.Marcas = (await MarcaService.ObtenerMarcasAsync()).ToList();
             this.Refaccionarias = (await refaccionariaService.ObtenerRefaccionariasAsync()).ToList();
-
+            copiaOriginal = new Producto
+            {
+                Id = Producto.Id,
+                Nombre = Producto.Nombre,
+                Categoria = Producto.Categoria,
+                Precio = Producto.Precio,
+                IdMarca = Producto.IdMarca,
+                Marca = Producto.Marca,
+                IdRefaccionaria = Producto.IdRefaccionaria,
+                Refaccionaria = Producto.Refaccionaria,
+            };
         }
 
         protected async Task GuardarCambios()
@@ -60,6 +70,11 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected void Cancelar()
         {
+            Producto.Nombre = copiaOriginal.Nombre;
+            Producto.Categoria = copiaOriginal.Categoria;
+            Producto.Precio = copiaOriginal.Precio;
+            Producto.Marca = copiaOriginal.Marca;
+            Producto.Refaccionaria = copiaOriginal.Refaccionaria;
             Navigation.NavigateTo("/productos");
         }
 

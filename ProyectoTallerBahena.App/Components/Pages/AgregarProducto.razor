@@ -11,7 +11,7 @@
                     <label for="name" class="col-form-label col-md-3"> Nombre </label>
                     <div class="col-md-8">
                         <InputText id="Nombre" class="form-control col-md-8"
-                                   @bind-Value="@Producto.Nombre" placeholder="Introduce el nombre del producto"></InputText>
+                           @bind-Value="@Producto.Nombre" placeholder="Introduce el nombre del producto" oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"></InputText>
                                 <ValidationMessage For="@(() => Producto.Nombre)" />
                     </div>
                 </div>

@@ -25,10 +25,21 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         protected Cliente Cliente { get; set; }
         [Inject]
         public IJSRuntime JS { get; set; }
-
+        private Cliente copiaOriginal;
         protected override async Task OnInitializedAsync()
         {
             Cliente = await ClienteService.ObtenerClientePorIdAsync(Id);
+
+            copiaOriginal = new Cliente
+            {
+                    Id = Cliente.Id,
+                    Nombre = Cliente.Nombre,
+                    Telefono = Cliente.Telefono,
+                    Email = Cliente.Email,
+                    RFC = Cliente.RFC,
+                    FechaNacimiento = Cliente.FechaNacimiento,
+            };
+                                           
         }
 
         protected async Task GuardarCambios()
@@ -40,6 +51,31 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
                 if (isConfirmed)
                 {
+                    // Obtener todos los clientes para validar duplicados
+                    var clientes = await ClienteService.ObtenerClientesAsync();
+
+                    //Teléfono no duplicado
+                    if (clientes.Any(c => c.Id != Cliente.Id && c.Telefono == Cliente.Telefono))
+                    {
+                        await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El teléfono ya está registrado con otro cliente.", "error");
+                        return;
+                    }
+
+                    // RFC no duplicado
+                    if (clientes.Any(c => c.Id != Cliente.Id && c.RFC == Cliente.RFC))
+                    {
+                        await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El RFC ya está registrado con otro cliente.", "error");
+                        return;
+                    }
+
+                    // Correo no duplicado (si no es null ni vacío)
+                    if (!string.IsNullOrWhiteSpace(Cliente.Email) &&
+                        clientes.Any(c => c.Id != Cliente.Id && c.Email == Cliente.Email))
+                    {
+                        await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El correo ya está registrado con otro cliente.", "error");
+                        return;
+                    }
+
 
                     await ClienteService.ActualizarClienteAsync(Cliente);
                     Navigation.NavigateTo("/clientes");
@@ -52,6 +88,11 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected void Cancelar()
         {
+            Cliente.Nombre = copiaOriginal.Nombre;
+            Cliente.Email = copiaOriginal.Email;
+            Cliente.Telefono = copiaOriginal.Telefono;
+            Cliente.RFC = copiaOriginal.RFC;
+            Cliente.FechaNacimiento = copiaOriginal.FechaNacimiento;
             Navigation.NavigateTo("/clientes");
         }
 

@@ -38,6 +38,7 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         public ServicioState ServicioState { get; set; }
         private ServicioProducto ProductoParaEditar;
         private int CantidadEditar;
+        private Servicio copiaOriginal;
         protected override async Task OnInitializedAsync()
         {
             if (ServicioState.ServicioActual != null && ServicioState.ServicioActual.Id == Id)
@@ -52,6 +53,25 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
             Clientes = (await ClienteService.ObtenerClientesAsync()).ToList();
             Carros = (await CarroService.ObtenerCarrosAsync()).ToList();
+            copiaOriginal = new Servicio
+            {
+                Id = Servicio.Id,
+                Nombre = Servicio.Nombre,
+                Descripcion = Servicio.Descripcion,
+                Tipo = Servicio.Tipo,
+                Estatus = Servicio.Estatus,
+                FechaAgendada = Servicio.FechaAgendada,
+                FechaInicio = Servicio.FechaInicio,
+                FechaConclusion = Servicio.FechaConclusion,
+                ProximoServicio = Servicio.ProximoServicio,
+                FechaEntrega = Servicio.FechaEntrega,
+                PrecioServicio = Servicio.PrecioServicio,
+                IdCarro = Servicio.IdCarro,
+                Carro = Servicio.Carro,
+                IdCliente = Servicio.IdCliente,
+                Cliente = Servicio.Cliente,
+
+            };
         }
 
         protected async Task GuardarCambios()
@@ -68,6 +88,18 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         }
         protected void Cancelar()
         {
+            Servicio.Nombre = copiaOriginal.Nombre;
+            Servicio.Descripcion = copiaOriginal.Descripcion;
+            Servicio.Tipo = copiaOriginal.Tipo;
+            Servicio.Estatus = copiaOriginal.Estatus;
+            Servicio.FechaAgendada = copiaOriginal.FechaAgendada;
+            Servicio.FechaInicio = copiaOriginal.FechaInicio;
+            Servicio.FechaConclusion = copiaOriginal.FechaConclusion;
+            Servicio.ProximoServicio = copiaOriginal.ProximoServicio;
+            Servicio.FechaEntrega = copiaOriginal.FechaEntrega;
+            Servicio.PrecioServicio = copiaOriginal.PrecioServicio;
+            Servicio.Carro = copiaOriginal.Carro;
+            Servicio.Cliente = copiaOriginal.Cliente;
             Navigation.NavigateTo("/servicios");
         }
 

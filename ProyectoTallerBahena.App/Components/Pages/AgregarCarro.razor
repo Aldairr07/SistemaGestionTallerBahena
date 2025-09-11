@@ -10,7 +10,7 @@
             <label for="name" class="col-form-label col-md-3"> Modelo </label>
             <div class="col-md-8">
                 <InputText id="modelo" class="form-control col-md-8"
-                           @bind-Value="@Carro.Modelo" placeholder="Introduce el modelo del carro "></InputText>
+                           @bind-Value="@Carro.Modelo" placeholder="Introduce el modelo del carro " oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"></InputText>
                 <ValidationMessage For="@(() => Carro.Modelo)" />
             </div>
         </div>
@@ -30,7 +30,7 @@
             <label for="name" class="col-form-label col-md-3"> Marca </label>
             <div class="col-md-8">
                 <InputText id="marca" class="form-control col-md-8"
-                           @bind-Value="@Carro.Marca" placeholder="Introduce la marca del carro "></InputText>
+                           @bind-Value="@Carro.Marca" placeholder="Introduce la marca del carro " oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"></InputText>
                 <ValidationMessage For="@(() => Carro.Marca)" />
             </div>
         </div>

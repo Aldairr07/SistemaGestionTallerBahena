@@ -11,7 +11,7 @@
                 <label for="name" class="col-form-label col-md-3"> Nombre de refaccionaria </label>
                 <div class="col-md-8">
                     <InputText id="Nombre" class="form-control col-md-8"
-                               @bind-Value="@Refaccionaria.Nombre" placeholder="Introduce El Nombre"></InputText>
+                           @bind-Value="@Refaccionaria.Nombre" placeholder="Introduce El Nombre" oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"></InputText>
                         <ValidationMessage For="@(() => Refaccionaria.Nombre)" />
 
                 </div>
@@ -27,7 +27,7 @@
             <label for="telefono" class="col-form-label col-md-3"> Teléfono de refaccionaria  </label>
             <div class="col-md-8">
                 <InputText id="telefono" class="form-control col-md-8"
-                           @bind-Value="@Refaccionaria.Telefono" placeholder="Introduce el número de teléfono"></InputText>
+                           @bind-Value="@Refaccionaria.Telefono" placeholder="Introduce el número de teléfono" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></InputText>
             </div>
         </div>
             <div>

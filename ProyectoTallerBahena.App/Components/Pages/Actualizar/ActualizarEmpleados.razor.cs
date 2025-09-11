@@ -25,10 +25,18 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         protected Empleado Empleado { get; set; }
         [Inject]
         public IJSRuntime JS { get; set; }
-
+        private Empleado copiaOriginal;
         protected override async Task OnInitializedAsync()
         {
             Empleado = await EmpleadoService.ObtenerEmpleadoPorIdAsync(Id);
+
+            copiaOriginal = new Empleado
+            {
+                Id = Empleado.Id,
+                Nombre = Empleado.Nombre,
+                FechaNacimiento = Empleado.FechaNacimiento,
+                Sexo = Empleado.Sexo,
+            };
         }
 
         protected async Task GuardarCambios()
@@ -51,6 +59,9 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected void Cancelar()
         {
+            Empleado.Nombre = copiaOriginal.Nombre;
+            Empleado.FechaNacimiento = copiaOriginal.FechaNacimiento;
+            Empleado.Sexo = copiaOriginal.Sexo;
             Navigation.NavigateTo("/empleados");
         }
 

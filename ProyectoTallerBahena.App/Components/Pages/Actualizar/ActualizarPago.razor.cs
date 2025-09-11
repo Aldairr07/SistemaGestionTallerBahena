@@ -29,7 +29,7 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         public List<Cliente> Clientes { get; set; } = [];
         [Inject]
         public IJSRuntime JS { get; set; }
-
+        private Pago copiaOriginal;
         protected Pago Pago { get; set; }
 
         protected override async Task OnInitializedAsync()
@@ -38,7 +38,17 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
             this.Servicio = (await servicioService.ObtenerServiciosAsync()).ToList();
             this.Clientes = (await clienteService.ObtenerClientesAsync()).ToList();
 
-
+            copiaOriginal = new Pago
+            {
+                Id = Pago.Id,
+                Monto = Pago.Monto,
+                Anticipo = Pago.Anticipo,
+                FechaPago = Pago.FechaPago,
+                IdServicio = Pago.IdServicio,
+                Servicio = Pago.Servicio,
+                IdCliente = Pago.IdCliente,
+                Cliente = Pago.Cliente,
+            };
         }
 
         protected async Task GuardarCambios()
@@ -61,6 +71,11 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected void Cancelar()
         {
+            Pago.Monto = copiaOriginal.Monto;
+            Pago.Anticipo = copiaOriginal.Anticipo;
+            Pago.FechaPago = copiaOriginal.FechaPago;
+            Pago.Servicio = copiaOriginal.Servicio;
+            Pago.Cliente = copiaOriginal.Cliente;
             Navigation.NavigateTo("/pagos");
         }
 

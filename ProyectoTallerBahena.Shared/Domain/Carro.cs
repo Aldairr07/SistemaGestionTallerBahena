@@ -13,9 +13,11 @@ namespace ProyectoTallerBahena.Shared.Domain
         public int? IdCliente { get; set; }
         public Cliente? Cliente { get; set; } = null!;
         [Required(ErrorMessage = "El Model es obligatorio")]
+        [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "El nombre solo puede contener letras y espacios")]
         public string Modelo { get; set; }
         public int? Año { get; set; }
         [Required(ErrorMessage = "La Marca es obligatoria")]
+        [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "El nombre solo puede contener letras y espacios")]
         public string Marca { get; set; }
 
         public List<Servicio>? Servicios { get; set; } = new();

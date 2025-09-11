@@ -25,10 +25,19 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         protected Refaccionaria Refaccionaria { get; set; }
         [Inject]
         public IJSRuntime JS { get; set; }
+        private Refaccionaria copiaOriginal;
 
         protected override async Task OnInitializedAsync()
         {
             Refaccionaria = await RefaccionariaService.ObtenerRefaccionariaPorIdAsync(Id);
+            // clonar la entidad para que no se actualice el original en memoria
+            copiaOriginal = new Refaccionaria
+            {
+                Id = Refaccionaria.Id,
+                Nombre = Refaccionaria.Nombre,
+                Direccion = Refaccionaria.Direccion,
+                Telefono = Refaccionaria.Telefono
+            };
         }
 
         protected async Task GuardarCambios()
@@ -40,7 +49,14 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
                 if (isConfirmed)
                 {
+                    // Traer lista de clientes existentes
+                    var refaccionariasExistentes = await RefaccionariaService.ObtenerRefaccionariasAsync();
 
+                    if (refaccionariasExistentes.Any(c => c.Id != Refaccionaria.Id && c.Telefono == Refaccionaria.Telefono))
+                    {
+                        await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El teléfono ya está registrado con otra refaccionaria.", "error");
+                        return;
+                    }
                     await RefaccionariaService.ActualizarRefaccionariaAsync(Refaccionaria);
                     Navigation.NavigateTo("/refaccionarias");
                     await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
@@ -51,6 +67,11 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected void Cancelar()
         {
+            Refaccionaria.Nombre = copiaOriginal.Nombre;
+            Refaccionaria.Direccion = copiaOriginal.Direccion;
+            Refaccionaria.Telefono = copiaOriginal.Telefono;
+
+
             Navigation.NavigateTo("/refaccionarias");
         }
     }

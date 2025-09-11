@@ -29,6 +29,36 @@ namespace ProyectoTallerBahena.App.Components.Pages
 
         private async Task OnSubmit()
         {
+            // Traer lista de clientes existentes
+            var clientesExistentes = await ClientesService.ObtenerClientesAsync();
+
+            // Validar correo duplicado
+            if (!string.IsNullOrWhiteSpace(Cliente.Email) &&
+                clientesExistentes.Any(c => c.Email != null &&
+                                            c.Email.Equals(Cliente.Email, StringComparison.OrdinalIgnoreCase)))
+            {
+                await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El correo ya está registrado con otro cliente", "error");
+                return;
+            }
+
+            // Validar teléfono duplicado
+            if (!string.IsNullOrWhiteSpace(Cliente.Telefono) &&
+                clientesExistentes.Any(c => c.Telefono != null &&
+                                            c.Telefono.Equals(Cliente.Telefono, StringComparison.OrdinalIgnoreCase)))
+            {
+                await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El teléfono ya está registrado con otro cliente", "error");
+                return;
+            }
+
+            // Validar RFC duplicado
+            if (!string.IsNullOrWhiteSpace(Cliente.RFC) &&
+                clientesExistentes.Any(c => c.RFC != null &&
+                                            c.RFC.Equals(Cliente.RFC, StringComparison.OrdinalIgnoreCase)))
+            {
+                await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El RFC ya está registrado con otro cliente", "error");
+                return;
+            }
+
             await ClientesService.CrearClienteAsync(this.Cliente);
             this.IsSaved = true;
             await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
