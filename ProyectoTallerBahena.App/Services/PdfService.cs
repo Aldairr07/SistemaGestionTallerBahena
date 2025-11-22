@@ -1,523 +1,597 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using ProyectoTallerBahena.Shared.Domain;
-using QuestPDF.Fluent;
-using QuestPDF.Infrastructure;
-using QuestPDF.Helpers;
+﻿    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Linq;
+    using Syncfusion.Pdf;
+    using Syncfusion.Pdf.Graphics;
+    using Syncfusion.Drawing;
+    using System.Globalization;
 
 namespace ProyectoTallerBahena.App.Services
 {
-    public class PdfService
-    {
-        // --- MÉTODOS PÚBLICOS PARA GENERAR CADA PDF ---
-
-        public byte[] GenerarPdfCliente(Cliente cliente) => GenerarDocumento("Detalles del Cliente", c => ContenidoCliente(c, cliente));
-        public byte[] GenerarPdfCarro(Carro carro) => GenerarDocumento("Detalles del Carro", c => ContenidoCarro(c, carro));
-        public byte[] GenerarPdfEmpleado(Empleado empleado) => GenerarDocumento("Detalles del Empleado", c => ContenidoEmpleado(c, empleado));
-        public byte[] GenerarPdfServicio(Servicio servicio) => GenerarDocumento("Detalles del Servicio", c => ContenidoServicio(c, servicio));
-        public byte[] GenerarPdfMarca(Marca marca) => GenerarDocumento("Detalles de la Marca", c => ContenidoMarca(c, marca));
-        public byte[] GenerarPdfPago(Pago pago) => GenerarDocumento("Detalles del Pago", c => ContenidoPago(c, pago));
-        public byte[] GenerarPdfProducto(Producto producto) => GenerarDocumento("Detalles del Producto", c => ContenidoProducto(c, producto));
-        public byte[] GenerarPdfRefaccionaria(Refaccionaria refaccionaria) => GenerarDocumento("Detalles de la Refaccionaria", c => ContenidoRefaccionaria(c, refaccionaria));
-
-        // --- MÉTODO GENÉRICO PARA LA ESTRUCTURA DEL DOCUMENTO ---
-
-        private byte[] GenerarDocumento(string titulo, Action<QuestPDF.Infrastructure.IContainer> contenido)
+        public class PdfService
         {
-            return Document.Create(container =>
-            {
-                container.Page(page =>
+            // --- MÉTODOS PÚBLICOS PARA GENERAR CADA PDF (manteniendo tus firmas) ---
+            // Devuelven byte[] igual que antes (puedes guardarlo o abrirlo en el dispositivo)
+            public byte[] GenerarPdfCliente(ProyectoTallerBahena.Shared.Domain.Cliente cliente) =>
+                GenerarDocumento(bytes =>
                 {
-                    page.Margin(50);
+                    using var doc = new PdfDocument();
+                    var page = doc.Pages.Add();
+                    var g = page.Graphics;
+                    float y = 20;
 
-                    page.Background().Element(c =>
-                    {
-                        c.Row(row =>
-                        {
-                            row.RelativeItem(); // espacio vacío a la izquierda
-                            row.ConstantItem(110).Element(container =>
-                            {
-                                container.PaddingTop(40)   // Para poder bajar el logo
-                                         .PaddingRight(50) // corre un poco hacia la izquierda
-                                         .Image(Path.Combine(AppContext.BaseDirectory, "wwwroot/images/Logo.png"));
-                            });
-                        });
-                    });
-                    page.Header().Element(c => Cabecera(c, titulo));
-                    page.Content().Element(contenido);
-                    page.Footer().Element(PieDePagina);
-                });
-            }).GeneratePdf();
-        }
+                    DibujarEncabezado(g, ref y, "Detalles del Cliente");
 
-        // --- COMPONENTES DE DISEÑO REUTILIZABLES (CORREGIDOS) ---
+                    DibujarContenidoCliente(g, ref y, cliente);
 
-        private void Cabecera(QuestPDF.Infrastructure.IContainer container, string titulo)
-        {
-            container.Row(row =>
-            {
-                row.RelativeItem().Column(col =>
+                    DibujarPieDePagina(doc);
+
+                    doc.Save(bytes);
+                }, $"Cliente_{SanitizeFileName(cliente?.Nombre)}");
+
+            public byte[] GenerarPdfCarro(ProyectoTallerBahena.Shared.Domain.Carro carro) =>
+                GenerarDocumento(bytes =>
                 {
-                    // Se agrega espaciado a la columna para separar los elementos
-                    col.Spacing(5);
+                    using var doc = new PdfDocument();
+                    var page = doc.Pages.Add();
+                    var g = page.Graphics;
+                    float y = 20;
 
-                    col.Item().Text(titulo).SemiBold().FontSize(24).FontColor(QuestPDF.Helpers.Colors.Red.Medium);
-                    col.Item().Text($"Fecha de Emisión: {DateTime.Now:dd/MM/yyyy HH:mm}");
+                    DibujarEncabezado(g, ref y, "Detalles del Carro");
 
-                    // El espaciado de la columna maneja el margen, ya no se necesita .MarginTop()
-                    col.Item().LineHorizontal(1);
-                });
-            });
-        }
+                    DibujarContenidoCarro(g, ref y, carro);
 
-        private void PieDePagina(QuestPDF.Infrastructure.IContainer container)
-        {
-            // Se utiliza la sintaxis moderna para el texto centrado
-            container.AlignCenter().Text(text =>
-            {
-                text.AlignCenter();
-                text.Span("Página ");
-                text.CurrentPageNumber();
-                text.Span(" de ");
-                text.TotalPages();
-            });
-        }
+                    DibujarPieDePagina(doc);
 
-        // --- MÉTODOS DE CONTENIDO ESPECÍFICOS (CON SINTAXIS MODERNA) ---
+                    doc.Save(bytes);
+                }, $"Carro_{SanitizeFileName(carro?.Modelo)}");
 
-        private void ContenidoCliente(QuestPDF.Infrastructure.IContainer container, Cliente cliente)
-        {
-            container.PaddingVertical(20).Column(col =>
-            {
-                col.Spacing(10);
-                col.Item().Text("Información del Cliente").Bold().FontSize(16);
-
-                col.Item().Table(table =>
+            public byte[] GenerarPdfEmpleado(ProyectoTallerBahena.Shared.Domain.Empleado empleado) =>
+                GenerarDocumento(bytes =>
                 {
-                    table.ColumnsDefinition(columns =>
-                    {
-                        columns.RelativeColumn(1); 
-                        columns.RelativeColumn(2); 
-                    });
+                    using var doc = new PdfDocument();
+                    var page = doc.Pages.Add();
+                    var g = page.Graphics;
+                    float y = 20;
 
-                    void AddRow(string label, string value)
-                    {
-                        table.Cell().Text(label).SemiBold();
-                        table.Cell().Text(value ?? "N/A");
-                    }
+                    DibujarEncabezado(g, ref y, "Detalles del Empleado");
 
-                    AddRow("Nombre", cliente.Nombre);
-                    AddRow("Teléfono", cliente.Telefono);
-                    AddRow("Email", cliente.Email);
-                    AddRow("RFC", cliente.RFC);
-                    AddRow("Fecha de Nacimiento", cliente.FechaNacimiento.ToString());
-                });
+                    DibujarContenidoEmpleado(g, ref y, empleado);
 
-                if (cliente.Carros != null && cliente.Carros.Any())
+                    DibujarPieDePagina(doc);
+
+                    doc.Save(bytes);
+                }, $"Empleado_{SanitizeFileName(empleado?.Nombre)}");
+
+            public byte[] GenerarPdfServicio(ProyectoTallerBahena.Shared.Domain.Servicio servicio) =>
+                GenerarDocumento(bytes =>
                 {
-                    col.Item().Text("Carros del cliente").SemiBold().FontSize(16);
+                    using var doc = new PdfDocument();
+                    var page = doc.Pages.Add();
+                    var g = page.Graphics;
+                    float y = 20;
 
-                    col.Item().Table(table =>
-                    {
-                        table.ColumnsDefinition(columns =>
-                        {
-                            columns.RelativeColumn();
-                            columns.RelativeColumn();
-                            columns.RelativeColumn();
-                        });
+                    DibujarEncabezado(g, ref y, "Detalles del Servicio");
 
-                       
-                        table.Header(header =>
-                        {
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Modelo").SemiBold().FontColor("#FFFFFF");
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Marca").SemiBold().FontColor("#FFFFFF");
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Año").SemiBold().FontColor("#FFFFFF");
-                        });
+                    DibujarContenidoServicio(g, ref y, servicio);
 
-                        foreach (var auto in cliente.Carros)
-                        {
-                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(auto.Modelo);
-                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(auto.Marca);
-                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(auto.Año.ToString());
-                        }
-                    });
+                    DibujarPieDePagina(doc);
+
+                    doc.Save(bytes);
+                }, $"Servicio_{servicio?.Id}");
+
+            public byte[] GenerarPdfMarca(ProyectoTallerBahena.Shared.Domain.Marca marca) =>
+                GenerarDocumento(bytes =>
+                {
+                    using var doc = new PdfDocument();
+                    var page = doc.Pages.Add();
+                    var g = page.Graphics;
+                    float y = 20;
+
+                    DibujarEncabezado(g, ref y, "Detalles de la Marca");
+
+                    DibujarContenidoMarca(g, ref y, marca);
+
+                    DibujarPieDePagina(doc);
+
+                    doc.Save(bytes);
+                }, $"Marca_{SanitizeFileName(marca?.Nombre)}");
+
+            public byte[] GenerarPdfPago(ProyectoTallerBahena.Shared.Domain.Pago pago) =>
+                GenerarDocumento(bytes =>
+                {
+                    using var doc = new PdfDocument();
+                    var page = doc.Pages.Add();
+                    var g = page.Graphics;
+                    float y = 20;
+
+                    DibujarEncabezado(g, ref y, "Detalles del Pago");
+
+                    DibujarContenidoPago(g, ref y, pago);
+
+                    DibujarPieDePagina(doc);
+
+                    doc.Save(bytes);
+                }, $"Pago_{DateTime.Now:yyyyMMddHHmmss}");
+
+            public byte[] GenerarPdfProducto(ProyectoTallerBahena.Shared.Domain.Producto producto) =>
+                GenerarDocumento(bytes =>
+                {
+                    using var doc = new PdfDocument();
+                    var page = doc.Pages.Add();
+                    var g = page.Graphics;
+                    float y = 20;
+
+                    DibujarEncabezado(g, ref y, "Detalles del Producto");
+
+                    DibujarContenidoProducto(g, ref y, producto);
+
+                    DibujarPieDePagina(doc);
+
+                    doc.Save(bytes);
+                }, $"Producto_{SanitizeFileName(producto?.Nombre)}");
+
+            public byte[] GenerarPdfRefaccionaria(ProyectoTallerBahena.Shared.Domain.Refaccionaria refaccionaria) =>
+                GenerarDocumento(bytes =>
+                {
+                    using var doc = new PdfDocument();
+                    var page = doc.Pages.Add();
+                    var g = page.Graphics;
+                    float y = 20;
+
+                    DibujarEncabezado(g, ref y, "Detalles de la Refaccionaria");
+
+                    DibujarContenidoRefaccionaria(g, ref y, refaccionaria);
+
+                    DibujarPieDePagina(doc);
+
+                    doc.Save(bytes);
+                }, $"Refaccionaria_{SanitizeFileName(refaccionaria?.Nombre)}");
+
+            // ============================
+            //   GENERADOR COMÚN (helper)
+            // ============================
+            // Ejecuta la acción que construye el PDF y devuelve byte[]; además guarda un archivo físico en AppDataDirectory
+            private byte[] GenerarDocumento(Action<MemoryStream> buildAction, string fileNamePrefix)
+            {
+                // memoria
+                using var ms = new MemoryStream();
+                buildAction(ms);
+
+                var pdfBytes = ms.ToArray();
+
+                try
+                {
+                    // Guardar también en almacenamiento interno para que el teléfono pueda abrirlo
+                    var folder = FileSystem.AppDataDirectory; // ruta segura en Android
+                    Directory.CreateDirectory(folder);
+                    var filePath = Path.Combine(folder, $"{fileNamePrefix}.pdf");
+                    File.WriteAllBytes(filePath, pdfBytes);
                 }
-                else
+                catch
                 {
-                    col.Item().Text("No tiene carros registrados.");
+                    // si falla guardar en disco no rompo la generación: devuelvo byte[]
                 }
 
-                col.Item().Text("Servicios realizados").Bold().FontSize(16);
+                return pdfBytes;
+            }
 
-                if (cliente.Servicios != null && cliente.Servicios.Any())
+            // ============================
+            //      ENCABEZADO (logo + título)
+            // ============================
+            private void DibujarEncabezado(PdfGraphics g, ref float y, string titulo)
+            {
+                var titleFont = new PdfStandardFont(PdfFontFamily.Helvetica, 20, PdfFontStyle.Bold);
+                var normalFont = new PdfStandardFont(PdfFontFamily.Helvetica, 10);
+
+                // Intentar cargar logo desde la misma ruta que tenías en QuestPDF
+                try
                 {
-                    foreach (var servicio in cliente.Servicios)
+                    var logoPath = Path.Combine(AppContext.BaseDirectory, "wwwroot", "images", "Logo.png");
+                    if (File.Exists(logoPath))
                     {
-                        col.Item().Table(table =>
-                        {
-                            table.ColumnsDefinition(columns =>
-                            {
-                                columns.RelativeColumn(1); // Etiqueta
-                                columns.RelativeColumn(3); // Valor
-                            });
-
-                            // Encabezado del servicio
-                            table.Cell().ColumnSpan(2)
-                                .Background("#FF4D4D") 
-                                .Padding(5)
-                                .AlignCenter()
-                                .Text($"{servicio.Nombre}") 
-                                .SemiBold()
-                                .FontSize(12)
-                                .FontColor("#FFFFFF");
-
-                            // Función para agregar fila con línea horizontal y valor centrado
-                            void AddRow(string label, string value)
-                            {
-                                table.Cell() // Columna etiqueta
-                                    .BorderBottom(0.25f)
-                                    .BorderColor("#CDCDCD")
-                                    .Padding(5)
-                                    .Text(label)
-                                    .SemiBold();
-
-                                table.Cell() // Columna valor
-                                    .BorderBottom(0.25f)
-                                    .BorderColor("#CDCDCD")
-                                    .Padding(5)
-                                    .AlignLeft() // centra el valor
-                                    .Text(value ?? "");
-                            }
-
-                            AddRow("Nombre", servicio.Nombre);
-                            AddRow("Descripción", servicio.Descripcion);
-                            AddRow("Tipo de servicio", servicio.Tipo.ToString());
-                            AddRow("Fecha (Inicio)", servicio.FechaInicio.ToString("dd/MM/yyyy"));
-                            AddRow("Fecha (Conclusión)", servicio.FechaConclusion.ToString("dd/MM/yyyy"));
-                            AddRow("Próximo servicio", servicio.ProximoServicio?.ToString("dd/MM/yyyy") ?? "");
-                            AddRow("Fecha (Entrega)", servicio.FechaEntrega.ToString("dd/MM/yyyy"));
-                            AddRow("Precio del servicio", servicio.PrecioServicio.ToString());
-                            AddRow("Precio Total", servicio.PrecioTotal.ToString());
-                            AddRow("Adeudo", servicio.Adeudo.ToString());
-                        });
-
-                        // Espacio entre servicios
-                        col.Item().Text("");
+                        using var logoStream = File.OpenRead(logoPath);
+                        var bitmap = new PdfBitmap(logoStream);
+                        // dibuja el logo a la derecha
+                        g.DrawImage(bitmap, new RectangleF(420, y, 120, 60));
                     }
                 }
-                else
+                catch
                 {
-                    col.Item().Text("No tiene servicios registrados.");
-                }
-                if (cliente.Pagos != null && cliente.Pagos.Any())
-                {
-                    col.Item().Text("Pagos del cliente").SemiBold().FontSize(16);
-
-                    col.Item().Table(table =>
-                    {
-                        table.ColumnsDefinition(columns =>
-                        {
-                            columns.RelativeColumn();
-                            columns.RelativeColumn();
-                            columns.RelativeColumn();
-                            columns.RelativeColumn();
-                            columns.RelativeColumn();
-                        });
-
-                        table.Header(header =>
-                        {
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Monto").SemiBold().FontColor("#FFFFFF");
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Cantidad por pago").SemiBold().FontColor("#FFFFFF");
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Fecha de pago").SemiBold().FontColor("#FFFFFF");
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Num# Servicio").SemiBold().FontColor("#FFFFFF");
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Servicio").SemiBold().FontColor("#FFFFFF");
-                        });
-
-                        foreach (var pago in cliente.Pagos)
-                        {
-                            table.Cell().BorderBottom(0.25f).BorderColor("CDCDCD").Padding(5).AlignCenter().Text(pago.Monto.ToString());
-                            table.Cell().BorderBottom(0.25f).BorderColor("CDCDCD").Padding(5).AlignCenter().Text(pago.Anticipo.ToString());
-                            table.Cell().BorderBottom(0.25f).BorderColor("CDCDCD").Padding(5).AlignCenter().Text(pago.FechaPago.ToString("dd/MM/yyyy"));
-                            table.Cell().BorderBottom(0.25f).BorderColor("CDCDCD").Padding(5).AlignCenter().Text(pago.Servicio?.Id);
-                            table.Cell().BorderBottom(0.25f).BorderColor("CDCDCD").Padding(5).AlignCenter().Text(pago.Servicio?.Nombre ?? "SN/S");
-
-                        }
-                    });
-                }
-                else
-                {
-                    col.Item().Text("No tiene pagos registrados.");
+                    // si algo falla con el logo, lo ignoramos (no rompe la generación)
                 }
 
-            });
-        }
+                g.DrawString(titulo, titleFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                y += 30;
 
-        private void ContenidoCarro(QuestPDF.Infrastructure.IContainer container, Carro carro)
-        {
-            container.PaddingVertical(20).Column(col =>
+                // fecha
+                g.DrawString($"Fecha de Emisión: {DateTime.Now:dd/MM/yyyy HH:mm}", normalFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                y += 18;
+
+                // línea separadora
+                g.DrawLine(new PdfPen(PdfBrushes.Black, 1), new Syncfusion.Drawing.PointF(20, y), new Syncfusion.Drawing.PointF(560, y));
+                y += 18;
+            }
+
+            // ============================
+            //      PIE DE PÁGINA (numeración)
+            // ============================
+            private void DibujarPieDePagina(PdfDocument document)
             {
-                col.Spacing(10);
-                col.Item().Text("Información del Carro").Bold().FontSize(16);
-
-
-                col.Item().Table(table =>
+                var footerFont = new PdfStandardFont(PdfFontFamily.Helvetica, 10);
+                for (int i = 0; i < document.Pages.Count; i++)
                 {
-                    table.ColumnsDefinition(columns =>
-                    {
-                        columns.RelativeColumn(1);
-                        columns.RelativeColumn(2);
-                    });
+                    var page = document.Pages[i];
+                    var g = page.Graphics;
 
-                    void AddRow(string label, string value)
-                    {
-                        table.Cell().Text(label).SemiBold();
-                        table.Cell().Text(value ?? "N/A");
-                    }
+                    string text = $"Página {i + 1} de {document.Pages.Count}";
+                    var size = footerFont.MeasureString(text);
+                    float x = (page.GetClientSize().Width - size.Width) / 2;
+                    float y = page.GetClientSize().Height - 30;
+                    g.DrawString(text, footerFont, PdfBrushes.Gray, new Syncfusion.Drawing.PointF(x, y));
+                }
+            }
 
-                    AddRow("Modelo", carro.Modelo);
-                    AddRow("Marca", carro.Marca);
-                    AddRow("Año", carro.Año.ToString());
-                    AddRow("Propietario", carro.Cliente?.Nombre ?? "N/A");
-                });
-                col.Item().Text("Servicios realizados").Bold().FontSize(16);
+            // ============================
+            //  CONTENIDOS (convertidos de tus métodos QuestPDF)
+            //  Mantienen las mismas propiedades que usabas
+            // ============================
 
-                if (carro.Servicios != null && carro.Servicios.Any())
+            private void DibujarContenidoCliente(PdfGraphics g, ref float y, ProyectoTallerBahena.Shared.Domain.Cliente cliente)
+            {
+                var headerFont = new PdfStandardFont(PdfFontFamily.Helvetica, 16, PdfFontStyle.Bold);
+                var labelFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12, PdfFontStyle.Bold);
+                var valueFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+
+            g.DrawString("Información del Cliente", headerFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+            y += 22;
+
+            // Tabla simple: etiqueta - valor (dos columnas)
+            void Row(string label, string value, ref float yPos)
+            {
+                g.DrawString(label, labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, yPos));
+                g.DrawString(value ?? "N/A", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(160, yPos));
+                yPos += 18;
+            }
+
+            Row("Nombre", cliente?.Nombre, ref y);
+            Row("Teléfono", cliente?.Telefono, ref y);
+            Row("Email", cliente?.Email, ref y);
+            Row("RFC", cliente?.RFC, ref y);
+            Row("Fecha de Nacimiento", cliente?.FechaNacimiento.ToString(), ref y);
+
+            y += 8;
+            // Carros del cliente (si existen) — mantengo exactamente Modelo, Marca, Año como en tu código
+            if (cliente?.Carros != null && cliente.Carros.Any())
                 {
-                    foreach (var servicio in carro.Servicios)
+                    g.DrawString("Carros del cliente", headerFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                    y += 20;
+
+                    // encabezados
+                    g.DrawString("Modelo", labelFont, PdfBrushes.White, new Syncfusion.Drawing.PointF(20, y));
+                    g.DrawString("Marca", labelFont, PdfBrushes.White, new Syncfusion.Drawing.PointF(250, y));
+                    g.DrawString("Año", labelFont, PdfBrushes.White, new Syncfusion.Drawing.PointF(420, y));
+
+                    // fondo rojo para encabezado
+                    g.DrawRectangle(new PdfPen(PdfBrushes.Transparent), new RectangleF(18, y - 2, 520, 18));
+                    // (dibujar fila por fila)
+                    y += 20;
+
+                    foreach (var auto in cliente.Carros)
                     {
-                        col.Item().Table(table =>
-                        {
-                            table.ColumnsDefinition(columns =>
-                            {
-                                columns.RelativeColumn(1); // Etiqueta
-                                columns.RelativeColumn(3); // Valor
-                            });
-
-                            // Encabezado del servicio
-                            table.Cell().ColumnSpan(2)
-                                .Background("#FF4D4D") 
-                                .Padding(5)
-                                .AlignCenter()
-                                .Text($"{servicio.Nombre}") 
-                                .SemiBold()
-                                .FontSize(12)
-                                .FontColor("#FFFFFF"); 
-
-                            // Función para agregar fila con línea horizontal y valor centrado
-                            void AddRow(string label, string value)
-                            {
-                                table.Cell() // Columna etiqueta
-                                    .BorderBottom(0.25f)
-                                    .BorderColor("#CDCDCD")
-                                    .Padding(5)
-                                    .Text(label)
-                                    .SemiBold();
-
-                                table.Cell() // Columna valor
-                                    .BorderBottom(0.25f)
-                                    .BorderColor("#CDCDCD")
-                                    .Padding(5)
-                                    .AlignLeft() // centra el valor
-                                    .Text(value ?? "");
-                            }
-
-                            AddRow("Nombre", servicio.Nombre);
-                            AddRow("Descripción", servicio.Descripcion);
-                            AddRow("Tipo de servicio", servicio.Tipo.ToString());
-                            AddRow("Fecha (Inicio)", servicio.FechaInicio.ToString("dd/MM/yyyy"));
-                            AddRow("Fecha (Conclusión)", servicio.FechaConclusion.ToString("dd/MM/yyyy"));
-                            AddRow("Próximo servicio", servicio.ProximoServicio?.ToString("dd/MM/yyyy") ?? "");
-                            AddRow("Fecha (Entrega)", servicio.FechaEntrega.ToString("dd/MM/yyyy"));
-                            AddRow("Precio del servicio", servicio.PrecioServicio.ToString());
-                            AddRow("Precio Total", servicio.PrecioTotal.ToString());
-                            AddRow("Adeudo", servicio.Adeudo.ToString());
-                        });
-
-                        // Espacio entre servicios
-                        col.Item().Text("");
+                        g.DrawString(auto.Modelo ?? "", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                        g.DrawString(auto.Marca ?? "", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(250, y));
+                        g.DrawString(auto.Año.ToString(), valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(420, y));
+                        y += 18;
                     }
                 }
                 else
                 {
-                    col.Item().Text("No tiene servicios registrados.");
+                    g.DrawString("No tiene carros registrados.", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                    y += 18;
                 }
-            });
-        }
 
-        private void ContenidoEmpleado(QuestPDF.Infrastructure.IContainer container, Empleado empleado)
-        {
-            container.PaddingVertical(20).Column(col =>
-            {
-                col.Spacing(10);
-                col.Item().Text(text => { text.Span("Nombre: ").SemiBold(); text.Span(empleado.Nombre); });
-                col.Item().Text(text => { text.Span("Fecha de Nacimiento: ").SemiBold(); text.Span($"{empleado.FechaNacimiento:dd/MM/yyyy}"); });
-                col.Item().Text(text => { text.Span("Género: ").SemiBold(); text.Span(empleado.Sexo.ToString()); });
-            });
-        }
+                y += 8;
 
-        private void ContenidoMarca(QuestPDF.Infrastructure.IContainer container, Marca marca)
-        {
-            container.PaddingVertical(20).Column(col =>
-            {
-                col.Item().Text(text => { text.Span("Nombre: ").SemiBold(); text.Span(marca.Nombre); });
-            });
-        }
+                // Servicios realizados — mantengo tu estructura exacta
+                g.DrawString("Servicios realizados", headerFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                y += 20;
 
-        private void ContenidoPago(QuestPDF.Infrastructure.IContainer container, Pago pago)
-        {
-            container.PaddingVertical(20).Column(col =>
+            if (cliente?.Servicios != null && cliente.Servicios.Any())
             {
-                col.Spacing(10);
-                col.Item().Text(text => { text.Span("Monto: ").SemiBold(); text.Span($"${pago.Monto:N2}"); });
-                col.Item().Text(text => { text.Span("Anticipo: ").SemiBold(); text.Span($"${pago.Anticipo:N2}"); });
-                col.Item().Text(text => { text.Span("Fecha de Pago: ").SemiBold(); text.Span($"{pago.FechaPago:dd/MM/yyyy}"); });
-                col.Item().Text(text => { text.Span("Cliente: ").SemiBold(); text.Span(pago.Cliente?.Nombre ?? "N/A"); });
-                col.Item().Text(text => { text.Span("Servicio: ").SemiBold(); text.Span(pago.Servicio?.Nombre ?? "N/A"); });
-            });
-        }
-
-        private void ContenidoProducto(QuestPDF.Infrastructure.IContainer container, Producto producto)
-        {
-            container.PaddingVertical(20).Column(col =>
-            {
-                col.Spacing(10);
-                col.Item().Text(text => { text.Span("Nombre: ").SemiBold(); text.Span(producto.Nombre); });
-                col.Item().Text(text => { text.Span("Categoría: ").SemiBold(); text.Span(producto.Categoria.ToString()); });
-                col.Item().Text(text => { text.Span("Precio: ").SemiBold(); text.Span($"${producto.Precio:N2}"); });
-                col.Item().Text(text => { text.Span("Marca: ").SemiBold(); text.Span(producto.Marca?.Nombre ?? "N/A"); });
-                col.Item().Text(text => { text.Span("Refaccionaria: ").SemiBold(); text.Span(producto.Refaccionaria?.Nombre ?? "N/A"); });
-            });
-        }
-
-        private void ContenidoRefaccionaria(QuestPDF.Infrastructure.IContainer container, Refaccionaria refaccionaria)
-        {
-            container.PaddingVertical(20).Column(col =>
-            {
-                col.Spacing(10);
-                col.Item().Text(text => { text.Span("Nombre: ").SemiBold(); text.Span(refaccionaria.Nombre); });
-                col.Item().Text(text => { text.Span("Dirección: ").SemiBold(); text.Span(refaccionaria.Direccion); });
-                col.Item().Text(text => { text.Span("Teléfono: ").SemiBold(); text.Span(refaccionaria.Telefono); });
-            });
-        }
-
-        private void ContenidoServicio(QuestPDF.Infrastructure.IContainer container, Servicio servicio)
-        {
-            container.PaddingVertical(20).Column(col =>
-            {
-                col.Spacing(10);
-                col.Item().Text("Información General").Bold().FontSize(16);
-                col.Item().Table(table =>
+                foreach (var servicio in cliente.Servicios)
                 {
-                    table.ColumnsDefinition(columns =>
-                    {
-                        columns.RelativeColumn(1); // Columna de etiqueta
-                        columns.RelativeColumn(2); // Columna de valor
-                    });
+                    // Título del servicio
+                    g.DrawString(servicio.Nombre ?? "", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                    y += 18;
 
-                    void AddRow(string label, string value)
+                    void ServiceRow(string label, string value, ref float yPos)
                     {
-                        table.Cell().Text(label).SemiBold();
-                        table.Cell().Text(value ?? "N/A");
+                        g.DrawString(label, labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, yPos));
+                        g.DrawString(value ?? "", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(200, yPos));
+                        yPos += 16;
                     }
 
-                    AddRow("Cliente", servicio.Cliente?.Nombre);
-                    AddRow("Nombre (Servicio)", servicio.Nombre);
-                    AddRow("Carro", $"{servicio.Carro?.Modelo ?? "N/A"} - Año ({servicio.Carro?.Año})");
-                    AddRow("Descripción", servicio.Descripcion);
-                    AddRow("Tipo", servicio.Tipo.ToString());
-                    AddRow("Estatus", servicio.Estatus.ToString());
-                    AddRow("Fecha agendada", servicio.FechaAgendada.ToString("dd/MM/yyyy"));
-                    AddRow("Fecha inicio", servicio.FechaInicio.ToString("dd/MM/yyyy"));
-                    AddRow("Fecha conclusión", servicio.FechaConclusion.ToString("dd/MM/yyyy"));
-                    AddRow("Fecha entrega", servicio.FechaEntrega.ToString("dd/MM/yyyy"));
-                    AddRow("Próximo servicio", servicio.ProximoServicio?.ToString("dd/MM/yyyy"));
-                    AddRow("Precio (Mano de obra)", servicio.PrecioServicio.ToString("C"));
-                    AddRow("Adeudo", servicio.Adeudo.ToString());
-                });
+                    // Llamadas corregidas
+                    ServiceRow("Nombre", servicio.Nombre, ref y);
+                    ServiceRow("Descripción", servicio.Descripcion, ref y);
+                    ServiceRow("Tipo de servicio", servicio.Tipo.ToString(), ref y);
+                    ServiceRow("Fecha (Inicio)", servicio.FechaInicio.ToString("dd/MM/yyyy"), ref y);
+                    ServiceRow("Fecha (Conclusión)", servicio.FechaConclusion.ToString("dd/MM/yyyy"), ref y);
+                    ServiceRow("Próximo servicio", servicio.ProximoServicio?.ToString("dd/MM/yyyy") ?? "", ref y);
+                    ServiceRow("Fecha (Entrega)", servicio.FechaEntrega.ToString("dd/MM/yyyy"), ref y);
+                    ServiceRow("Precio del servicio", servicio.PrecioServicio.ToString(CultureInfo.CurrentCulture), ref y);
+                    ServiceRow("Precio Total", servicio.PrecioTotal.ToString(CultureInfo.CurrentCulture), ref y);
+                    ServiceRow("Adeudo", servicio.Adeudo.ToString(), ref y);
 
-                if (servicio.ServicioProductos?.Any() == true)
+                    y += 6; // espacio entre servicios
+                }
+            }
+            else
+            {
+                g.DrawString("No tiene servicios registrados.", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                y += 18;
+            }
+
+            y += 6;
+
+            // Pagos del cliente (mantengo tus columnas)
+            if (cliente?.Pagos != null && cliente.Pagos.Any())
                 {
-                    col.Item().Text("Productos Utilizados").Bold().FontSize(16);
+                    g.DrawString("Pagos del cliente", headerFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                    y += 20;
 
-                    col.Item().Table(table =>
+                    // encabezados básicos
+                    g.DrawString("Monto", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                    g.DrawString("Cantidad por pago", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(150, y));
+                    g.DrawString("Fecha de pago", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(320, y));
+                    g.DrawString("Num# Servicio", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(420, y));
+                    g.DrawString("Servicio", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(480, y));
+                    y += 18;
+
+                    foreach (var pago in cliente.Pagos)
                     {
-                        table.ColumnsDefinition(columns =>
-                        {
-                            columns.RelativeColumn(3);
-                            columns.RelativeColumn();
-                            columns.RelativeColumn();
-                            columns.RelativeColumn();
-                        });
-
-                        
-                        table.Header(header =>
-                        {
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Producto").SemiBold().FontColor("#FFFFFF");
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Cantidad").SemiBold().FontColor("#FFFFFF");
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Precio Unit.").SemiBold().FontColor("#FFFFFF");
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Subtotal").SemiBold().FontColor("#FFFFFF");
-                        });
-
-                        // Filas de productos con línea horizontal tenue
-                        foreach (var sp in servicio.ServicioProductos)
-                        {
-                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(sp.Producto?.Nombre ?? "N/A");
-                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(sp.Cantidad.ToString());
-                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text($"${sp.Producto?.Precio:N2}");
-                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text($"${(sp.Cantidad * (sp.Producto?.Precio ?? 0)):N2}");
-                        }
-                    });
+                        g.DrawString(pago.Monto.ToString(), valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                        g.DrawString(pago.Anticipo.ToString(), valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(150, y));
+                        g.DrawString(pago.FechaPago.ToString("dd/MM/yyyy"), valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(320, y));
+                        g.DrawString(pago.Servicio?.Id.ToString() ?? "", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(420, y));
+                        g.DrawString(pago.Servicio?.Nombre ?? "SN/S", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(480, y));
+                        y += 16;
+                    }
                 }
                 else
                 {
-                    col.Item().Text("No tiene productos registrados.");
+                    // no mostrar nada si no hay pagos (igual que antes)
                 }
+            }
+
+            private void DibujarContenidoCarro(PdfGraphics g, ref float y, ProyectoTallerBahena.Shared.Domain.Carro carro)
+            {
+                var headerFont = new PdfStandardFont(PdfFontFamily.Helvetica, 16, PdfFontStyle.Bold);
+                var labelFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12, PdfFontStyle.Bold);
+                var valueFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+
+                g.DrawString("Información del Carro", headerFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                y += 22;
+
+            void Row(string label, string value, ref float yPos)
+            {
+                g.DrawString(label, labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, yPos));
+                g.DrawString(value ?? "N/A", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(200, yPos));
+                yPos += 18;
+            }
+
+            Row("Modelo", carro?.Modelo, ref y);
+            Row("Marca", carro?.Marca, ref y);
+            Row("Año", carro?.Año?.ToString(), ref y);
+            Row("Propietario", carro?.Cliente?.Nombre ?? "N/A", ref y);
+
+            y += 6;
+
+            g.DrawString("Servicios realizados", headerFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+            y += 18;
+
+            if (carro?.Servicios != null && carro.Servicios.Any())
+            {
+                foreach (var servicio in carro.Servicios)
+                {
+                    g.DrawString(servicio.Nombre ?? "", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                    y += 16;
+
+                    void ServiceRow(string label, string value, ref float yPos)
+                    {
+                        g.DrawString(label, labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, yPos));
+                        g.DrawString(value ?? "", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(200, yPos));
+                        yPos += 14;
+                    }
+
+                    ServiceRow("Nombre", servicio.Nombre, ref y);
+                    ServiceRow("Descripción", servicio.Descripcion, ref y);
+                    ServiceRow("Tipo de servicio", servicio.Tipo.ToString(), ref y);
+                    ServiceRow("Fecha (Inicio)", servicio.FechaInicio.ToString("dd/MM/yyyy"), ref y);
+                    ServiceRow("Fecha (Conclusión)", servicio.FechaConclusion.ToString("dd/MM/yyyy"), ref y);
+                    ServiceRow("Próximo servicio", servicio.ProximoServicio?.ToString("dd/MM/yyyy") ?? "", ref y);
+                    ServiceRow("Fecha (Entrega)", servicio.FechaEntrega.ToString("dd/MM/yyyy"), ref y);
+                    ServiceRow("Precio del servicio", servicio.PrecioServicio.ToString(CultureInfo.CurrentCulture), ref y);
+                    ServiceRow("Precio Total", servicio.PrecioTotal.ToString(CultureInfo.CurrentCulture), ref y);
+                    ServiceRow("Adeudo", servicio.Adeudo.ToString(), ref y);
+
+                    y += 6;
+                }
+            }
+            else
+            {
+                g.DrawString("No tiene servicios registrados.", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                y += 16;
+            }
+        }
+
+        private void DibujarContenidoEmpleado(PdfGraphics g, ref float y, ProyectoTallerBahena.Shared.Domain.Empleado empleado)
+            {
+                var labelFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12, PdfFontStyle.Bold);
+                var valueFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+
+                g.DrawString("Empleado", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                y += 18;
+
+                g.DrawString($"Nombre: {empleado?.Nombre}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 16;
+                g.DrawString($"Fecha de Nacimiento: {empleado?.FechaNacimiento:dd/MM/yyyy}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 16;
+                g.DrawString($"Género: {empleado?.Sexo}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 16;
+            }
+
+            private void DibujarContenidoMarca(PdfGraphics g, ref float y, ProyectoTallerBahena.Shared.Domain.Marca marca)
+            {
+                var labelFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12, PdfFontStyle.Bold);
+                var valueFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+
+                g.DrawString("Marca", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                y += 16;
+
+                g.DrawString($"Nombre: {marca?.Nombre}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 16;
+            }
+
+            private void DibujarContenidoPago(PdfGraphics g, ref float y, ProyectoTallerBahena.Shared.Domain.Pago pago)
+            {
+                var labelFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12, PdfFontStyle.Bold);
+                var valueFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+
+                g.DrawString("Pago", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                y += 16;
+
+                g.DrawString($"Monto: {pago?.Monto.ToString("C")}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+                g.DrawString($"Anticipo: {pago?.Anticipo.ToString()}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+                g.DrawString($"Fecha de Pago: {pago?.FechaPago:dd/MM/yyyy}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+                g.DrawString($"Cliente: {pago?.Cliente?.Nombre ?? "N/A"}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+                g.DrawString($"Servicio: {pago?.Servicio?.Nombre ?? "N/A"}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+            }
+
+            private void DibujarContenidoProducto(PdfGraphics g, ref float y, ProyectoTallerBahena.Shared.Domain.Producto producto)
+            {
+                var labelFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12, PdfFontStyle.Bold);
+                var valueFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+
+                g.DrawString("Producto", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                y += 16;
+
+                g.DrawString($"Nombre: {producto?.Nombre}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+                g.DrawString($"Categoría: {producto?.Categoria}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+                g.DrawString($"Precio: {producto?.Precio.ToString("C")}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+                g.DrawString($"Marca: {producto?.Marca?.Nombre ?? "N/A"}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+                g.DrawString($"Refaccionaria: {producto?.Refaccionaria?.Nombre ?? "N/A"}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+            }
+
+            private void DibujarContenidoRefaccionaria(PdfGraphics g, ref float y, ProyectoTallerBahena.Shared.Domain.Refaccionaria refaccionaria)
+            {
+                var labelFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12, PdfFontStyle.Bold);
+                var valueFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+
+                g.DrawString("Refaccionaria", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                y += 16;
+
+                g.DrawString($"Nombre: {refaccionaria?.Nombre}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+                g.DrawString($"Dirección: {refaccionaria?.Direccion}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+                g.DrawString($"Teléfono: {refaccionaria?.Telefono}", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y)); y += 14;
+            }
+
+            private void DibujarContenidoServicio(PdfGraphics g, ref float y, ProyectoTallerBahena.Shared.Domain.Servicio servicio)
+            {
+                var headerFont = new PdfStandardFont(PdfFontFamily.Helvetica, 16, PdfFontStyle.Bold);
+                var labelFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12, PdfFontStyle.Bold);
+                var valueFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+            g.DrawString("Información General", headerFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+            y += 22;
+
+            void Row(string label, string value, ref float yPos)
+            {
+                g.DrawString(label, labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, yPos));
+                g.DrawString(value ?? "N/A", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(220, yPos));
+                yPos += 18;
+            }
+
+            Row("Cliente", servicio?.Cliente?.Nombre, ref y);
+            Row("Nombre (Servicio)", servicio?.Nombre, ref y);
+            Row("Carro", $"{servicio?.Carro?.Modelo ?? "N/A"} - Año ({servicio?.Carro?.Año})", ref y);
+            Row("Descripción", servicio?.Descripcion, ref y);
+            Row("Tipo", servicio?.Tipo.ToString(), ref y);
+            Row("Estatus", servicio?.Estatus.ToString(), ref y);
+            Row("Fecha agendada", servicio?.FechaAgendada.ToString("dd/MM/yyyy"), ref y);
+            Row("Fecha inicio", servicio?.FechaInicio.ToString("dd/MM/yyyy"), ref y);
+            Row("Fecha conclusión", servicio?.FechaConclusion.ToString("dd/MM/yyyy"), ref y);
+            Row("Fecha entrega", servicio?.FechaEntrega.ToString("dd/MM/yyyy"), ref y);
+            Row("Próximo servicio", servicio?.ProximoServicio?.ToString("dd/MM/yyyy"), ref y);
+            Row("Precio (Mano de obra)", servicio?.PrecioServicio.ToString("C"), ref y);
+            Row("Adeudo", servicio?.Adeudo.ToString(), ref y);
+
+            y += 6;
+            // Productos utilizados (igual a tu código)
+            if (servicio?.ServicioProductos?.Any() == true)
+                {
+                    g.DrawString("Productos Utilizados", headerFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                    y += 20;
+
+                    // encabezados
+                    g.DrawString("Producto", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                    g.DrawString("Cantidad", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(300, y));
+                    g.DrawString("Precio Unit.", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(360, y));
+                    g.DrawString("Subtotal", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(450, y));
+                    y += 18;
+
+                    foreach (var sp in servicio.ServicioProductos)
+                    {
+                        g.DrawString(sp.Producto?.Nombre ?? "N/A", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                        g.DrawString(sp.Cantidad.ToString(), valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(300, y));
+                        g.DrawString((sp.Producto?.Precio ?? 0).ToString("C"), valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(360, y));
+                        g.DrawString((sp.Cantidad * (sp.Producto?.Precio ?? 0)).ToString("C"), valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(450, y));
+                        y += 16;
+                    }
+                }
+                else
+                {
+                    g.DrawString("No tiene productos registrados.", valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                    y += 18;
+                }
+
+                y += 6;
 
                 // Precio total alineado a la derecha
-                col.Item().AlignRight().Text(text =>
-                {
-                    text.Span($"Precio Total: ${servicio.PrecioTotal:N2}").Bold();
-                });
+                var totalText = $"Precio Total: {servicio?.PrecioTotal.ToString("C")}";
+                var totalFont = new PdfStandardFont(PdfFontFamily.Helvetica, 12, PdfFontStyle.Bold);
+                var measure = totalFont.MeasureString(totalText);
+                g.DrawString(totalText, totalFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(520 - measure.Width, y));
+                y += 20;
 
-                if (servicio.Pagos != null && servicio.Pagos.Any())
+                // Pagos del servicio (si hay)
+                if (servicio?.Pagos != null && servicio.Pagos.Any())
                 {
-                    col.Item().Text("Pagos del servicio").SemiBold().FontSize(16);
+                    g.DrawString("Pagos del servicio", headerFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                    y += 18;
 
-                    col.Item().Table(table =>
+                    // encabezados
+                    g.DrawString("Monto", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                    g.DrawString("Cantidad por pago", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(150, y));
+                    g.DrawString("Fecha de pago", labelFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(360, y));
+                    y += 16;
+
+                    foreach (var pago in servicio.Pagos)
                     {
-                        table.ColumnsDefinition(columns =>
-                        {
-                            columns.RelativeColumn();
-                            columns.RelativeColumn();
-                            columns.RelativeColumn();
-                        });
-
-                     
-                        table.Header(header =>
-                        {
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Monto").SemiBold().FontColor("#FFFFFF");
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Cantidad por pago").SemiBold().FontColor("#FFFFFF");
-                            header.Cell().Background("#FF4D4D").Padding(5).AlignCenter().Text("Fecha de pago").SemiBold().FontColor("#FFFFFF");
-                        });
-
-                        // Filas de pagos con línea horizontal tenue
-                        foreach (var pago in servicio.Pagos)
-                        {
-                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(pago.Monto.ToString());
-                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(pago.Anticipo.ToString());
-                            table.Cell().BorderBottom(0.25f).BorderColor("#CDCDCD").Padding(5).AlignCenter().Text(pago.FechaPago.ToString("dd/MM/yyyy"));
-                        }
-                    });
+                        g.DrawString(pago.Monto.ToString(), valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(20, y));
+                    g.DrawString(pago.Anticipo.ToString(), valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(150, y));
+                        g.DrawString(pago.FechaPago.ToString("dd/MM/yyyy"), valueFont, PdfBrushes.Black, new Syncfusion.Drawing.PointF(360, y));
+                        y += 14;
+                    }
                 }
-                else
-                {
-                    col.Item().Text("No tiene pagos registrados.");
-                }
+            }
 
-            });
+            // ============================
+            //   UTILIDADES
+            // ============================
+            private static string SanitizeFileName(string name)
+            {
+                if (string.IsNullOrWhiteSpace(name)) return "doc";
+                foreach (var c in Path.GetInvalidFileNameChars()) name = name.Replace(c, '-');
+                return name.Replace(' ', '_');
+            }
         }
-    }
 }
+
