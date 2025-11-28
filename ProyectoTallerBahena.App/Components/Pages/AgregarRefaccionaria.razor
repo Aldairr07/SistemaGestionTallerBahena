@@ -8,7 +8,7 @@
                 <DataAnnotationsValidator />
                 <ValidationSummary />
             <div class="row mb-3">
-                <label for="name" class="col-form-label col-md-3"> Nombre de refaccionaria </label>
+                <label for="name" class="col-form-label col-md-3"> Nombre de la refaccionaria </label>
                 <div class="col-md-8">
                     <InputText id="Nombre" class="form-control col-md-8"
                            @bind-Value="@Refaccionaria.Nombre" placeholder="Introduce El Nombre" oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"></InputText>
@@ -17,14 +17,14 @@
                 </div>
             </div>
         <div class="row mb-3">
-            <label for="name" class="col-form-label col-md-3"> Dirección de refaccionaria </label>
+            <label for="name" class="col-form-label col-md-3"> Dirección de la refaccionaria </label>
             <div class="col-md-8">
                 <InputText id="direccion" class="form-control col-md-8"
                            @bind-Value="@Refaccionaria.Direccion" placeholder="Introduce la dirección"></InputText>
             </div>
         </div>
         <div class="row mb-3">
-            <label for="telefono" class="col-form-label col-md-3"> Teléfono de refaccionaria  </label>
+            <label for="telefono" class="col-form-label col-md-3"> Teléfono de la refaccionaria  </label>
             <div class="col-md-8">
                 <InputText id="telefono" class="form-control col-md-8"
                            @bind-Value="@Refaccionaria.Telefono" placeholder="Introduce el número de teléfono" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></InputText>

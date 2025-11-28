@@ -33,6 +33,7 @@ namespace ProyectoTallerBahena.App.Components.Pages
         protected override void OnInitialized()
         {
             this.Pago ??= new();
+            Pago.FechaPago = DateOnly.FromDateTime(DateTime.Today);
         }
         private async Task OnSubmit()
         {

@@ -25,6 +25,7 @@ namespace ProyectoTallerBahena.App.Components.Pages
         protected override void OnInitialized()
         {
             this.Cliente ??= new();
+            Cliente.FechaNacimiento = DateOnly.FromDateTime(DateTime.Today);
         }
 
         private async Task OnSubmit()

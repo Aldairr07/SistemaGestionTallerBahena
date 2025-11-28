@@ -71,6 +71,12 @@ namespace ProyectoTallerBahena.App.Components.Pages
                 // Si es la primera vez que entras
                 this.Servicio ??= new Servicio();
 
+                Servicio.FechaAgendada = DateOnly.FromDateTime(DateTime.Today);
+                Servicio.FechaInicio = DateOnly.FromDateTime(DateTime.Today);
+                Servicio.FechaConclusion = DateOnly.FromDateTime(DateTime.Today);
+                Servicio.ProximoServicio = DateOnly.FromDateTime(DateTime.Today);
+                Servicio.FechaEntrega = DateOnly.FromDateTime(DateTime.Today);
+
                 if (IdCliente.HasValue)
                 {
                     Servicio.IdCliente = IdCliente.Value;
