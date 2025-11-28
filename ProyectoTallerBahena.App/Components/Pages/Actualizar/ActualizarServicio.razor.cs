@@ -72,7 +72,22 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
                 Cliente = Servicio.Cliente,
 
             };
-
+            // Copia profunda de los productos
+            copiaOriginal.ServicioProductos = Servicio.ServicioProductos
+                .Select(sp => new ServicioProducto
+                {
+                    ServicioId = sp.ServicioId,
+                    ProductoId = sp.ProductoId,
+                    Cantidad = sp.Cantidad,
+                    PrecioUnitario = sp.PrecioUnitario,
+                    Producto = new Producto
+                    {
+                        Id = sp.Producto?.Id ?? 0,
+                        Nombre = sp.Producto?.Nombre,
+                        Precio = sp.Producto?.Precio ?? 0
+                    }
+                })
+                .ToList();
             if (Servicio.ServicioProductos == null)
                 Servicio.ServicioProductos = new List<ServicioProducto>();
 
@@ -135,6 +150,18 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
             Servicio.PrecioServicio = copiaOriginal.PrecioServicio;
             Servicio.Carro = copiaOriginal.Carro;
             Servicio.Cliente = copiaOriginal.Cliente;
+
+            Servicio.ServicioProductos = copiaOriginal.ServicioProductos
+            .Select(sp => new ServicioProducto
+            {
+                ServicioId = sp.ServicioId,
+                ProductoId = sp.ProductoId,
+                Cantidad = sp.Cantidad,
+                PrecioUnitario = sp.PrecioUnitario,
+                Producto = sp.Producto
+            })
+            .ToList();
+
             Navigation.NavigateTo("/servicios");
         }
 
