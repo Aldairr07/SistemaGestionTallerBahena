@@ -72,6 +72,41 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
                 Cliente = Servicio.Cliente,
 
             };
+
+            if (Servicio.ServicioProductos == null)
+                Servicio.ServicioProductos = new List<ServicioProducto>();
+
+            foreach (var prod in SeleccionProductoService.ProductosSeleccionados)
+            {
+                // Verificar si el producto ya existe
+                var existente = Servicio.ServicioProductos
+                    .FirstOrDefault(p => p.ProductoId == prod.ProductoId);
+
+                if (existente != null)
+                {
+                    existente.Cantidad += prod.Cantidad; // Sumamos cantidades
+                }
+                else
+                {
+                    Servicio.ServicioProductos.Add(new ServicioProducto
+                    {
+                        ServicioId = Servicio.Id,
+                        ProductoId = prod.ProductoId,
+                        Cantidad = prod.Cantidad,
+                        PrecioUnitario = prod.Precio,
+
+                        // Agregar objeto Producto para que la tabla lo muestre al volver
+                        Producto = new Producto
+                        {
+                            Nombre = prod.Nombre,
+                            Precio = prod.Precio
+                        }
+                    });
+                }
+            }
+
+            // Limpiar el estado temporal
+            SeleccionProductoService.Limpiar();
         }
 
         protected async Task GuardarCambios()
