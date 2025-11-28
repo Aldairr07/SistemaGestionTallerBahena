@@ -16,8 +16,9 @@ else
                         <InputNumber class="form-control" @bind-Value="@item.Cantidad" />
                     </div>
         }
+        <div class="d-flex gap-2 mt-3">
             <button type="submit" class="btn btn-success">Confirmar selección</button>
-            <button class="btn btn-outline-danger mt-4" @onclick="Volver">Volver a agregar servicio</button>
-
-        </EditForm>
+            <button type="button" class="btn btn-danger" @onclick="Volver">Volver a agregar servicio</button>
+        </div>
+    </EditForm>
 }
