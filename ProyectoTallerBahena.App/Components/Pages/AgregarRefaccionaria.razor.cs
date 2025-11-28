@@ -29,23 +29,27 @@ namespace ProyectoTallerBahena.App.Components.Pages
 
         private async Task OnSubmit()
         {
-            // Traer lista de clientes existentes
-            var refaccionariasExistentes = await RefaccionariaService.ObtenerRefaccionariasAsync();
-
-            // Validar teléfono duplicado
-            if (!string.IsNullOrWhiteSpace(Refaccionaria.Telefono) &&
-                refaccionariasExistentes.Any(c => c.Telefono != null &&
-                                            c.Telefono.Equals(Refaccionaria.Telefono, StringComparison.OrdinalIgnoreCase)))
+            await ErrorService.ManejarError(async () =>
             {
-                await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El teléfono ya está registrado con otra refaccionaria", "error");
-                return;
-            }
+
+                // Traer lista de clientes existentes
+                var refaccionariasExistentes = await RefaccionariaService.ObtenerRefaccionariasAsync();
+
+                // Validar teléfono duplicado
+                if (!string.IsNullOrWhiteSpace(Refaccionaria.Telefono) &&
+                    refaccionariasExistentes.Any(c => c.Telefono != null &&
+                                                c.Telefono.Equals(Refaccionaria.Telefono, StringComparison.OrdinalIgnoreCase)))
+                {
+                    await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El teléfono ya está registrado con otra refaccionaria", "error");
+                    return;
+                }
 
 
-            await RefaccionariaService.CrearRefaccionariaAsync(this.Refaccionaria);
-            this.IsSaved = true;
-            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
-            Navigation.NavigateTo("/");
+                await RefaccionariaService.CrearRefaccionariaAsync(this.Refaccionaria);
+                this.IsSaved = true;
+                await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
+                Navigation.NavigateTo("/");
+            });
         }
     }
 }

@@ -1,4 +1,6 @@
-﻿@page "/agregarcliente"
+﻿@using ProyectoTallerBahena.App.Services
+@inject ErrorService ErrorService
+@page "/agregarcliente"
 <h3>Agregar Cliente</h3>
 
 @if (!this.IsSaved)

@@ -29,10 +29,14 @@ namespace ProyectoTallerBahena.App.Components.Pages
 
         private async Task OnSubmit()
         {
-            await MarcaService.CrearMarcaAsync(this.Marca);
-            this.IsSaved = true;
-            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
-            Navigation.NavigateTo("/");
+            await ErrorService.ManejarError(async () =>
+            {
+
+                await MarcaService.CrearMarcaAsync(this.Marca);
+                this.IsSaved = true;
+                await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
+                Navigation.NavigateTo("/");
+            });
         }
     }
 }

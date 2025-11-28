@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using ProyectoTallerBahena.App.Contracts.Services;
+using ProyectoTallerBahena.App.Services;
 using ProyectoTallerBahena.Shared.Domain;
 using System;
 using System.Collections.Generic;
@@ -42,27 +43,29 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected async Task GuardarCambios()
         {
-            var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionActualizacion");
-            if (resultado.TryGetProperty("isConfirmed", out JsonElement isConfirmedProp))
+            await ErrorService.ManejarError(async () =>
             {
-                bool isConfirmed = isConfirmedProp.GetBoolean();
-
-                if (isConfirmed)
+                var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionActualizacion");
+                if (resultado.TryGetProperty("isConfirmed", out JsonElement isConfirmedProp))
                 {
-                    // Traer lista de clientes existentes
-                    var refaccionariasExistentes = await RefaccionariaService.ObtenerRefaccionariasAsync();
+                    bool isConfirmed = isConfirmedProp.GetBoolean();
 
-                    if (refaccionariasExistentes.Any(c => c.Id != Refaccionaria.Id && c.Telefono == Refaccionaria.Telefono))
+                    if (isConfirmed)
                     {
-                        await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El teléfono ya está registrado con otra refaccionaria.", "error");
-                        return;
-                    }
-                    await RefaccionariaService.ActualizarRefaccionariaAsync(Refaccionaria);
-                    Navigation.NavigateTo("/refaccionarias");
-                    await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
-                }
-            }
+                        // Traer lista de clientes existentes
+                        var refaccionariasExistentes = await RefaccionariaService.ObtenerRefaccionariasAsync();
 
+                        if (refaccionariasExistentes.Any(c => c.Id != Refaccionaria.Id && c.Telefono == Refaccionaria.Telefono))
+                        {
+                            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El teléfono ya está registrado con otra refaccionaria.", "error");
+                            return;
+                        }
+                        await RefaccionariaService.ActualizarRefaccionariaAsync(Refaccionaria);
+                        Navigation.NavigateTo("/refaccionarias");
+                        await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
+                    }
+                }
+            });
         }
 
         protected void Cancelar()

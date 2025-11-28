@@ -1,4 +1,6 @@
-﻿@page "/agregarcarro/{IdCliente:int?}"
+﻿@using ProyectoTallerBahena.App.Services
+@inject ErrorService ErrorService
+@page "/agregarcarro/{IdCliente:int?}"
 <h3>Agregar Carro</h3>
 
 @if (!this.IsSaved)

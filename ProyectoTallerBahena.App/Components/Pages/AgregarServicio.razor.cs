@@ -44,46 +44,49 @@ namespace ProyectoTallerBahena.App.Components.Pages
 
         private async Task OnSubmit()
         {
-                    Servicio.ServicioProductos = SeleccionProductoService.ProductosSeleccionados
+            await ErrorService.ManejarError(async () =>
+            {
+
+                Servicio.ServicioProductos = SeleccionProductoService.ProductosSeleccionados
                    .Select(p => new ServicioProducto
                    {
                        ProductoId = p.ProductoId,
                        Cantidad = p.Cantidad
                    }).ToList();
 
-            await ServicioService.CrearServicioAsync(this.Servicio);
-            SeleccionProductoService.Limpiar();
-            this.IsSaved = true;
-            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
-            Navigation.NavigateTo("/");
+                await ServicioService.CrearServicioAsync(this.Servicio);
+                SeleccionProductoService.Limpiar();
+                this.IsSaved = true;
+                await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
+                Navigation.NavigateTo("/");
+            });
         }
         protected override async Task OnInitializedAsync()
         {
-            this.Clientes = (await ClienteService.ObtenerClientesAsync()).ToList();
-            this.Carros = (await CarroService.ObtenerCarrosAsync()).ToList();
+            Clientes = (await ClienteService.ObtenerClientesAsync()).ToList();
+            Carros = (await CarroService.ObtenerCarrosAsync()).ToList();
+
+            // 1️⃣ Si venimos de selección de productos, restaurar el servicio
             if (ServicioState.ServicioActual != null)
             {
-                // Si ya hay algo guardado, úsalo
                 this.Servicio = ServicioState.ServicioActual;
+                return; // YA NO CREES UNO NUEVO
             }
-            else
+
+            // 2️⃣ Si NO venimos de productos, es un servicio nuevo
+            this.Servicio = new Servicio
             {
-                // Si es la primera vez que entras
-                this.Servicio ??= new Servicio();
+                FechaAgendada = DateOnly.FromDateTime(DateTime.Today),
+                FechaInicio = DateOnly.FromDateTime(DateTime.Today),
+                FechaConclusion = DateOnly.FromDateTime(DateTime.Today),
+                ProximoServicio = DateOnly.FromDateTime(DateTime.Today),
+                FechaEntrega = DateOnly.FromDateTime(DateTime.Today)
+            };
 
-                Servicio.FechaAgendada = DateOnly.FromDateTime(DateTime.Today);
-                Servicio.FechaInicio = DateOnly.FromDateTime(DateTime.Today);
-                Servicio.FechaConclusion = DateOnly.FromDateTime(DateTime.Today);
-                Servicio.ProximoServicio = DateOnly.FromDateTime(DateTime.Today);
-                Servicio.FechaEntrega = DateOnly.FromDateTime(DateTime.Today);
-
-                if (IdCliente.HasValue)
-                {
-                    Servicio.IdCliente = IdCliente.Value;
-                }
-
-                // Guarda el servicio para siguientes navegaciones
-                ServicioState.ServicioActual = this.Servicio;
+            // 3️⃣ Si viene de un cliente específico
+            if (IdCliente.HasValue)
+            {
+                Servicio.IdCliente = IdCliente.Value;
             }
         }
         private void IrASeleccionDeCategorias()

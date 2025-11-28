@@ -142,6 +142,7 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         }
         protected void Cancelar()
         {
+
             Servicio.Nombre = copiaOriginal.Nombre;
             Servicio.Descripcion = copiaOriginal.Descripcion;
             Servicio.Tipo = copiaOriginal.Tipo;

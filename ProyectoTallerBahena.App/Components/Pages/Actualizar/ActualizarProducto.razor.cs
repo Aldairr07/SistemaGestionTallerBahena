@@ -52,20 +52,23 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected async Task GuardarCambios()
         {
-            var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionActualizacion");
-            if (resultado.TryGetProperty("isConfirmed", out JsonElement isConfirmedProp))
+            await ErrorService.ManejarError(async () =>
             {
-                bool isConfirmed = isConfirmedProp.GetBoolean();
 
-                if (isConfirmed)
+                var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionActualizacion");
+                if (resultado.TryGetProperty("isConfirmed", out JsonElement isConfirmedProp))
                 {
+                    bool isConfirmed = isConfirmedProp.GetBoolean();
 
-                    await ProductoService.ActualizarProductoAsync(Producto);
-                    Navigation.NavigateTo("/productos");
-                    await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
+                    if (isConfirmed)
+                    {
+
+                        await ProductoService.ActualizarProductoAsync(Producto);
+                        Navigation.NavigateTo("/productos");
+                        await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
+                    }
                 }
-            }
-
+            });
         }
 
         protected void Cancelar()

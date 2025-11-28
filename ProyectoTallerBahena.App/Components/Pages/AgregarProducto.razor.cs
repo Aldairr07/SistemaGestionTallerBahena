@@ -35,10 +35,14 @@ namespace ProyectoTallerBahena.App.Components.Pages
 
         private async Task OnSubmit()
         {
-            await ProductoService.CrearProductoAsync(this.Producto);
-            this.IsSaved = true;
-            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
-            Navigation.NavigateTo("/");
+            await ErrorService.ManejarError(async () =>
+            {
+
+                await ProductoService.CrearProductoAsync(this.Producto);
+                this.IsSaved = true;
+                await JS.InvokeVoidAsync("mostrarAlertaSimple", "Agregado", "Registro Agregado Con Éxito", "success");
+                Navigation.NavigateTo("/");
+            });
         }
         protected async override Task OnInitializedAsync()
         {

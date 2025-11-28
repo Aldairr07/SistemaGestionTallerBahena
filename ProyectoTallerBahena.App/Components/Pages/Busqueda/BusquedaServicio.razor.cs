@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using ProyectoTallerBahena.App.Contracts.Services;
 using ProyectoTallerBahena.Shared.Domain;
+using ProyectoTallerBahena.Shared.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,6 +29,10 @@ namespace ProyectoTallerBahena.App.Components.Pages.Busqueda
         protected override async Task OnInitializedAsync()
         {
             Servicios = (await ServicioService.ObtenerServiciosAsync()).ToList();
+            Servicios = Servicios
+           .OrderBy(s => s.Estatus == EstatusEnum.Servicio ? 0 :
+                         s.Estatus == EstatusEnum.Espera ? 1 : 2)
+           .ToList();
         }
 
         protected void IrADetalles(int id)
@@ -44,6 +49,15 @@ namespace ProyectoTallerBahena.App.Components.Pages.Busqueda
             Navigation.NavigateTo("/control");
         }
 
-
+        public string ClaseEstado(Servicio s)
+        {
+            return s.Estatus switch
+            {
+                EstatusEnum.Servicio => "estado-badge estado-proceso",
+                EstatusEnum.Espera => "estado-badge estado-espera",
+                EstatusEnum.Terminado => "estado-badge estado-terminado",
+                _ => "estado-badge"
+            };
+        }
     }
 }

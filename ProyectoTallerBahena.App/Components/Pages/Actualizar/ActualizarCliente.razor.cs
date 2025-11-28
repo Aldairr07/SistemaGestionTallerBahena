@@ -44,46 +44,49 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected async Task GuardarCambios()
         {
-            var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionActualizacion");
-            if (resultado.TryGetProperty("isConfirmed", out JsonElement isConfirmedProp))
+            await ErrorService.ManejarError(async () =>
             {
-                bool isConfirmed = isConfirmedProp.GetBoolean();
 
-                if (isConfirmed)
+                var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionActualizacion");
+                if (resultado.TryGetProperty("isConfirmed", out JsonElement isConfirmedProp))
                 {
-                    // Obtener todos los clientes para validar duplicados
-                    var clientes = await ClienteService.ObtenerClientesAsync();
+                    bool isConfirmed = isConfirmedProp.GetBoolean();
 
-                    //Teléfono no duplicado
-                    if (clientes.Any(c => c.Id != Cliente.Id && c.Telefono == Cliente.Telefono))
+                    if (isConfirmed)
                     {
-                        await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El teléfono ya está registrado con otro cliente.", "error");
-                        return;
+                        // Obtener todos los clientes para validar duplicados
+                        var clientes = await ClienteService.ObtenerClientesAsync();
+
+                        //Teléfono no duplicado
+                        if (clientes.Any(c => c.Id != Cliente.Id && c.Telefono == Cliente.Telefono))
+                        {
+                            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El teléfono ya está registrado con otro cliente.", "error");
+                            return;
+                        }
+
+                        // RFC no duplicado
+                        if (clientes.Any(c => c.Id != Cliente.Id && c.RFC == Cliente.RFC))
+                        {
+                            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El RFC ya está registrado con otro cliente.", "error");
+                            return;
+                        }
+
+                        // Correo no duplicado (si no es null ni vacío)
+                        if (!string.IsNullOrWhiteSpace(Cliente.Email) &&
+                            clientes.Any(c => c.Id != Cliente.Id && c.Email == Cliente.Email))
+                        {
+                            await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El correo ya está registrado con otro cliente.", "error");
+                            return;
+                        }
+
+
+                        await ClienteService.ActualizarClienteAsync(Cliente);
+                        Navigation.NavigateTo("/clientes");
+
+                        await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
                     }
-
-                    // RFC no duplicado
-                    if (clientes.Any(c => c.Id != Cliente.Id && c.RFC == Cliente.RFC))
-                    {
-                        await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El RFC ya está registrado con otro cliente.", "error");
-                        return;
-                    }
-
-                    // Correo no duplicado (si no es null ni vacío)
-                    if (!string.IsNullOrWhiteSpace(Cliente.Email) &&
-                        clientes.Any(c => c.Id != Cliente.Id && c.Email == Cliente.Email))
-                    {
-                        await JS.InvokeVoidAsync("mostrarAlertaSimple", "Error", "El correo ya está registrado con otro cliente.", "error");
-                        return;
-                    }
-
-
-                    await ClienteService.ActualizarClienteAsync(Cliente);
-                    Navigation.NavigateTo("/clientes");
-
-                    await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
                 }
-            }
-
+            });
         }
 
         protected void Cancelar()
