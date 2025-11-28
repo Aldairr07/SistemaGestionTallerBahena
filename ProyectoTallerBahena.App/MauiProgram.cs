@@ -18,7 +18,7 @@ namespace ProyectoTallerBahena.App
             var builder = MauiApp.CreateBuilder();
 
             
-            QuestPDF.Settings.License = LicenseType.Community;
+            //QuestPDF.Settings.License = LicenseType.Community;
 
             builder
                 .UseMauiApp<App>()
