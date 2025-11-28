@@ -25,7 +25,7 @@
                          <label for="anticipo" class="col-form-label col-md-3"> Anticipo </label>
                            <div class="col-md-8">
                                 <InputNumber id="anticipo" class="form-control col-md-8"
-                                     @bind-Value="@Pago.Anticipo" placeholder="Introduce el precio del anticipo"></InputNumber>
+                             @bind-Value="@Pago.Anticipo" @onchange="ValidarAnticipo" placeholder="Introduce el precio del anticipo"></InputNumber>
                            </div>
                      </div>
                    <div class="row mb-3">
@@ -40,7 +40,7 @@
                   <div class="row mb-3">
                        <label for="servicio" class="col-form-label col-md-3"> Servicio </label>
                           <div class="col-md-8">
-                            <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Pago.IdServicio">
+                <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Pago.IdServicio" @onchange="OnServicioChanged">
                                 <option value="">-- Seleccione un Servicio --</option>
                                 @foreach (var servicio in Servicio)
                                 {

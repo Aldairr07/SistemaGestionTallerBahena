@@ -66,14 +66,18 @@ namespace ProyectoTallerBahena.App.Components.Pages
             Clientes = (await ClienteService.ObtenerClientesAsync()).ToList();
             Carros = (await CarroService.ObtenerCarrosAsync()).ToList();
 
-            // 1️⃣ Si venimos de selección de productos, restaurar el servicio
-            if (ServicioState.ServicioActual != null)
+            // 1️⃣ SOLO restaurar el servicio si vienes desde seleccionar productos
+            if (ServicioState.VieneDeSeleccionProductos && ServicioState.ServicioActual != null)
             {
                 this.Servicio = ServicioState.ServicioActual;
-                return; // YA NO CREES UNO NUEVO
+                return;
             }
 
-            // 2️⃣ Si NO venimos de productos, es un servicio nuevo
+            // 2️⃣ SI NO vienes desde productos → limpiar todo
+            ServicioState.ServicioActual = null;
+            ServicioState.VieneDeSeleccionProductos = false;
+
+            // 3️⃣ Crear servicio nuevo
             this.Servicio = new Servicio
             {
                 FechaAgendada = DateOnly.FromDateTime(DateTime.Today),
@@ -83,7 +87,6 @@ namespace ProyectoTallerBahena.App.Components.Pages
                 FechaEntrega = DateOnly.FromDateTime(DateTime.Today)
             };
 
-            // 3️⃣ Si viene de un cliente específico
             if (IdCliente.HasValue)
             {
                 Servicio.IdCliente = IdCliente.Value;
@@ -91,7 +94,8 @@ namespace ProyectoTallerBahena.App.Components.Pages
         }
         private void IrASeleccionDeCategorias()
         {
-            ServicioState.ServicioActual = this.Servicio; 
+            ServicioState.ServicioActual = this.Servicio;
+            ServicioState.VieneDeSeleccionProductos = true;
             NavigationManager.NavigateTo("/servicios/seleccionar-categoria");
         }
         private void Volver()

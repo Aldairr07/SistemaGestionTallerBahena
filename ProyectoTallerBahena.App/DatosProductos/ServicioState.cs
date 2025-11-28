@@ -11,7 +11,7 @@ namespace ProyectoTallerBahena.App.Dto
     {
         public Cliente? ClienteSeleccionado { get; set; }
         public Servicio ServicioActual { get; set; }
-
+        public bool VieneDeSeleccionProductos { get; set; } = false;
         public void SetServicio(Servicio servicio)
         {
             ServicioActual = new Servicio

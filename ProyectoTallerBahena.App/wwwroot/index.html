@@ -60,6 +60,15 @@
                 return result.isConfirmed; // true = Reiniciar, false = Cerrar
             });
         }
+        window.mostrarErrorAnticipo = async function (mensaje) {
+            await Swal.fire({
+                title: 'Cantidad inválida',
+                text: mensaje,
+                icon: 'warning',
+                confirmButtonColor: '#d33',
+                confirmButtonText: 'Entendido'
+            });
+        }
 
     </script>
 </head>

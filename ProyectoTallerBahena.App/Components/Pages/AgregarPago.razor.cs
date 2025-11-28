@@ -27,6 +27,7 @@ namespace ProyectoTallerBahena.App.Components.Pages
         [Inject]
         public IJSRuntime JS {  get; set; }
         protected bool IsSaved = false;
+        public decimal AdeudoActual { get; set; } = 0;
         [Inject]
         public NavigationManager Navigation { get; set; }
 
@@ -61,6 +62,37 @@ namespace ProyectoTallerBahena.App.Components.Pages
         {
             Navigation.NavigateTo($"/clientes/detalles/{Pago.IdCliente}");
         }
+        private void OnServicioChanged(ChangeEventArgs e)
+        {
+            int id = int.Parse(e.Value.ToString());
+            Pago.IdServicio = id;
 
+            var servicio = Servicio.FirstOrDefault(s => s.Id == id);
+
+            if (servicio != null)
+            {
+                AdeudoActual = servicio.Adeudo ?? 0; // 
+            }
+
+            // Limpiar anticipo
+            Pago.Anticipo = 0;
+        }
+
+        private async Task ValidarAnticipo(ChangeEventArgs e)
+        {
+            if (!decimal.TryParse(e.Value?.ToString(), out decimal anticipo))
+                return;
+
+            Pago.Anticipo = anticipo;
+
+            if (anticipo > AdeudoActual)
+            {
+                Pago.Anticipo = 0;
+
+                // OPCIÓN A — Función personalizada
+                await JS.InvokeVoidAsync("mostrarErrorAnticipo",
+                    "El anticipo no puede ser mayor al adeudo. Este servicio ya está pagado.");
+            }
+        }
     }
 }
