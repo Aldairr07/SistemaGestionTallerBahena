@@ -60,7 +60,7 @@ namespace ProyectoTallerBahena.App
             builder.Services.AddScoped<IServicioProductoService, ServicioProductoService>();
             builder.Services.AddScoped<PdfService>();
 
-
+            builder.Services.AddScoped<ErrorService>();
             builder.Services.AddSingleton<SeleccionProductoService>();
             builder.Services.AddScoped<ServicioState>();
             builder.Services.AddSweetAlert2();

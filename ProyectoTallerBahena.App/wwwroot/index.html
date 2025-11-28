@@ -48,6 +48,19 @@
 
             return result;
         };
+        window.mostrarErrorConOpciones = function () {
+            return Swal.fire({
+                icon: 'error',
+                title: 'Ocurrió un error',
+                text: 'La app está presentando un error.',
+                showCancelButton: true,
+                confirmButtonText: 'Reiniciar',
+                cancelButtonText: 'Cerrar app'
+            }).then((result) => {
+                return result.isConfirmed; // true = Reiniciar, false = Cerrar
+            });
+        }
+
     </script>
 </head>
 

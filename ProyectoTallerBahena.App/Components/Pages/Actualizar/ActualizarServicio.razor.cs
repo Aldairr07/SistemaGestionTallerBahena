@@ -39,6 +39,7 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         private ServicioProducto ProductoParaEditar;
         private int CantidadEditar;
         private Servicio copiaOriginal;
+       
         protected override async Task OnInitializedAsync()
         {
             if (ServicioState.ServicioActual != null && ServicioState.ServicioActual.Id == Id)
@@ -126,15 +127,18 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
 
         protected async Task GuardarCambios()
         {
-            var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionActualizacion");
-
-            if (resultado.TryGetProperty("isConfirmed", out var isConfirmedProp) &&
-                isConfirmedProp.GetBoolean())
+            await ErrorService.ManejarError(async () =>
             {
-                await ServicioService.ActualizarServicioAsync(Servicio);
-                Navigation.NavigateTo("/servicios");
-                await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
-            }
+                var resultado = await JS.InvokeAsync<JsonElement>("mostrarConfirmacionActualizacion");
+
+                if (resultado.TryGetProperty("isConfirmed", out var isConfirmedProp) &&
+                    isConfirmedProp.GetBoolean())
+                {
+                    await ServicioService.ActualizarServicioAsync(Servicio);
+                    Navigation.NavigateTo("/servicios");
+                    await JS.InvokeVoidAsync("mostrarAlertaSimple", "Actualizado", "El registro fue actualizado correctamente", "success");
+                }
+            });
         }
         protected void Cancelar()
         {
