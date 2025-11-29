@@ -49,31 +49,33 @@
                     </div>
                 </div>
 
-                <div class="mb-3 row align-items-center">
-                    <label for="servicio" class="col-md-3 col-form-label fw-semibold">Servicio</label>
-                    <div class="col-md-9">
-                        <InputSelect id="clientes" class="form-control form-control-sm"
-                                     @bind-Value="@Pago.IdServicio"
-                                     @onchange="OnServicioChanged">
-                            <option value="">-- Seleccione un Servicio --</option>
-                            @foreach (var servicio in Servicio)
-                            {
-                                <option value="@servicio.Id">@servicio.Nombre - Total $@servicio.PrecioTotal / Restan $@servicio.Adeudo</option>
-                            }
-                        </InputSelect>
-                    </div>
-                </div>
-
-                <div class="mb-3 row align-items-center">
-                    <label for="cliente" class="col-md-3 col-form-label fw-semibold">Cliente</label>
-                    <div class="col-md-9">
-                        <input type="text" class="form-control form-control-sm"
-                               value="@Clientes.FirstOrDefault(c => c.Id == Pago.IdCliente)?.Nombre"
-                               readonly />
-                        <input type="hidden" @bind="Pago.IdCliente" />
-                    </div>
+            <div class="mb-3 row align-items-center">
+                <label for="servicio" class="col-md-3 col-form-label fw-semibold">Servicio</label>
+                <div class="col-md-9">
+                    <InputSelect id="servicio" class="form-control form-control-sm"
+                                 @bind-Value="@Pago.IdServicio"
+                                 >
+                        <option value="">-- Seleccione un Servicio --</option>
+                        @foreach (var servicio in ServiciosDelCliente)
+                        {
+                            <option value="@servicio.Id">
+                                @servicio.Nombre - Total $@servicio.PrecioTotal / Restan $@servicio.Adeudo
+                            </option>
+                        }
+                    </InputSelect>
                 </div>
             </div>
+
+            <div class="mb-3 row align-items-center">
+                <label for="cliente" class="col-md-3 col-form-label fw-semibold">Cliente</label>
+                <div class="col-md-9">
+                    <input type="text" class="form-control form-control-sm"
+                           value="@Clientes.FirstOrDefault(c => c.Id == Pago.IdCliente)?.Nombre"
+                           readonly />
+                    <input type="hidden" @bind="Pago.IdCliente" />
+                </div>
+            </div>
+        </div>
 
 
                     <div class="d-flex gap-3 mt-3 justify-content-start">

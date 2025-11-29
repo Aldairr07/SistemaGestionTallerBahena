@@ -37,7 +37,9 @@ namespace ProyectoTallerBahena.App.Components.Pages
         public NavigationManager Navigation { get; set; }
         [Inject]
         public ServicioState ServicioState { get; set; }
-        protected override void OnInitialized()
+        private List<Carro> CarrosDelCliente => Carros
+            .Where(c => c.IdCliente == Servicio.IdCliente)
+            .ToList(); protected override void OnInitialized()
         {
             this.Servicio ??= new ();
         }

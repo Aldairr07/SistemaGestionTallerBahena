@@ -50,13 +50,10 @@ else
             <div class="row mb-3 align-items-center">
                 <label class="col-md-3 col-form-label fw-semibold">Cliente</label>
                 <div class="col-md-9">
-                    <InputSelect class="form-control form-control-sm" @bind-Value="@Servicio.IdCliente">
-                        <option value="">-- Seleccione un cliente --</option>
-                        @foreach (var cliente in Clientes)
-                        {
-                            <option value="@cliente.Id">@cliente.Nombre</option>
-                        }
-                    </InputSelect>
+                    <input type="text" class="form-control form-control-sm"
+                           value="@Clientes.FirstOrDefault(c => c.Id == Servicio.IdCliente)?.Nombre"
+                           readonly />
+                    <input type="hidden" @bind="Servicio.IdCliente" />
                 </div>
             </div>
 
@@ -65,14 +62,13 @@ else
                 <div class="col-md-9">
                     <InputSelect class="form-control form-control-sm" @bind-Value="@Servicio.IdCarro">
                         <option value="">-- Seleccione un carro --</option>
-                        @foreach (var carro in Carros)
+                        @foreach (var carro in CarrosDelCliente)
                         {
-                            <option value="@carro.Id">@carro.Marca - @carro.Modelo/@carro.Año</option>
+                            <option value="@carro.Id">@carro.Marca - @carro.Modelo / @carro.Año</option>
                         }
                     </InputSelect>
                 </div>
             </div>
-
             <div class="row mb-3 align-items-center">
                 <label class="col-md-3 col-form-label fw-semibold">Categoría del servicio</label>
                 <div class="col-md-9">

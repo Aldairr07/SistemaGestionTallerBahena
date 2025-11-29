@@ -30,6 +30,9 @@ namespace ProyectoTallerBahena.App.Components.Pages
         public decimal AdeudoActual { get; set; } = 0;
         [Inject]
         public NavigationManager Navigation { get; set; }
+        private IEnumerable<Servicio> ServiciosDelCliente => Servicio
+        .Where(s => s.IdCliente == Pago.IdCliente)
+        .ToList();
 
         protected override void OnInitialized()
         {
@@ -61,21 +64,6 @@ namespace ProyectoTallerBahena.App.Components.Pages
         private void Volver()
         {
             Navigation.NavigateTo($"/clientes/detalles/{Pago.IdCliente}");
-        }
-        private void OnServicioChanged(ChangeEventArgs e)
-        {
-            int id = int.Parse(e.Value.ToString());
-            Pago.IdServicio = id;
-
-            var servicio = Servicio.FirstOrDefault(s => s.Id == id);
-
-            if (servicio != null)
-            {
-                AdeudoActual = servicio.Adeudo ?? 0; // 
-            }
-
-            // Limpiar anticipo
-            Pago.Anticipo = 0;
         }
 
         private async Task ValidarAnticipo(ChangeEventArgs e)

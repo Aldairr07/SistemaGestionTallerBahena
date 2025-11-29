@@ -47,31 +47,31 @@ else
                 </div>
             </div>
 
+            <!-- Cliente (readonly) -->
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Cliente</label>
+                <div class="col-md-9">
+                    <input type="text" class="form-control form-control-sm"
+                           value="@Clientes.FirstOrDefault(c => c.Id == Pago.IdCliente)?.Nombre"
+                           readonly />
+                    <input type="hidden" @bind="Pago.IdCliente" />
+                </div>
+            </div>
+
+            <!-- Servicio (solo servicios del cliente) -->
             <div class="row mb-3 align-items-center">
                 <label class="col-md-3 col-form-label fw-semibold">Servicio</label>
                 <div class="col-md-9">
                     <InputSelect class="form-control form-control-sm" @bind-Value="@Pago.IdServicio">
                         <option value="">-- Seleccione un Servicio --</option>
-                        @foreach (var servicio in Servicio)
+                        @foreach (var servicio in ServiciosDelCliente)
                         {
-                            <option value="@servicio.Id">@servicio.Nombre</option>
+                            <option value="@servicio.Id">
+                                @servicio.Nombre - Total $@servicio.PrecioTotal / Restan $@servicio.Adeudo
+                            </option>
                         }
                     </InputSelect>
                     <ValidationMessage class="text-danger" For="@(() => Pago.IdServicio)" />
-                </div>
-            </div>
-
-            <div class="row mb-3 align-items-center">
-                <label class="col-md-3 col-form-label fw-semibold">Cliente</label>
-                <div class="col-md-9">
-                    <InputSelect class="form-control form-control-sm" @bind-Value="@Pago.IdCliente">
-                        <option value="">-- Seleccione un Cliente --</option>
-                        @foreach (var cliente in Clientes)
-                        {
-                            <option value="@cliente.Id">@cliente.Nombre</option>
-                        }
-                    </InputSelect>
-                    <ValidationMessage class="text-danger" For="@(() => Pago.IdCliente)" />
                 </div>
             </div>
         </div>

@@ -31,7 +31,9 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         public IJSRuntime JS { get; set; }
         private Pago copiaOriginal;
         protected Pago Pago { get; set; }
-
+        private IEnumerable<Servicio> ServiciosDelCliente => Servicio
+        .Where(s => s.IdCliente == Pago.IdCliente)
+        .ToList();
         protected override async Task OnInitializedAsync()
         {
             Pago = await PagoService.ObtenerPagoPorIdAsync(Id);

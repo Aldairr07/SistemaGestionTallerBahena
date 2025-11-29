@@ -39,7 +39,9 @@ namespace ProyectoTallerBahena.App.Components.Pages.Actualizar
         private ServicioProducto ProductoParaEditar;
         private int CantidadEditar;
         private Servicio copiaOriginal;
-       
+        private List<Carro> CarrosDelCliente => Carros
+         .Where(c => c.IdCliente == Servicio.IdCliente)
+         .ToList();
         protected override async Task OnInitializedAsync()
         {
             if (ServicioState.ServicioActual != null && ServicioState.ServicioActual.Id == Id)
