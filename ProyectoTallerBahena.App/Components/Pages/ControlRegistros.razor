@@ -1,14 +1,22 @@
 ﻿@page "/control"
 
-<h3 class="mb-4">Panel de control</h3>
+<h3 class="fw-bold mb-4 p-3 shadow-sm rounded-start text-center"
+    style="color:#c02828; /* vino oscuro */
+           background-color:#f8f9fa;
+           border-left: 5px solid #c02828;
+           box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    PANEL DE CONTROL
+</h3>
 
 <div class="menu-grid">
     @for (int i = 0; i < MenuItems.Count; i++)
     {
         var item = MenuItems[i];
         <div class="menu-card fade-slide" style="animation-delay:@(i * 0.1)s" @onclick="() => Nav.NavigateTo(item.Url)">
-            <img src="@item.Imagen" alt="@item.Nombre" />
-            <span>@item.Nombre</span>
+            <div class="menu-card-img-wrapper">
+                <img src="@item.Imagen" alt="@item.Nombre" />
+            </div>
+            <span class="menu-card-title">@item.Nombre</span>
         </div>
     }
 </div>

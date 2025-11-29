@@ -3,7 +3,13 @@
 @inject ErrorService ErrorService
 @page "/empleados/editar/{Id:int}"
 
-<h3>Actualizar Empleados</h3>
+<h3 class="fw-bold mb-4 p-3 shadow-sm rounded-start text-center"
+    style="color:#c02828; /* vino oscuro */
+           background-color:#f8f9fa;
+           border-left: 5px solid #c02828;
+           box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    ACTUALIZAR EMPLEADO
+</h3>
 
 @if (Empleado is null)
 {
@@ -14,34 +20,56 @@ else
     <EditForm Model="copiaOriginal" OnValidSubmit="GuardarCambios">
         <DataAnnotationsValidator />
         <ValidationSummary />
+        <div class="card shadow-sm rounded p-4 mb-4">
+            <h5 class="card-title mb-4">Información del Empleado</h5>
 
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3">Nombre</label>
-            <div class="col-md-8">
-                <InputText class="form-control" @bind-Value="Empleado.Nombre" />
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3"> Fecha de nacimiento </label>
-            <div class="col-md-8">
-                <InputDate class="form-control" @bind-Value="@Empleado.FechaNacimiento"/>
-            </div>
-        </div>
-        <div class="row mb-3">
-            <InputRadioGroup Name="genderRadioGroup" @bind-Value="@Empleado.Sexo">
-                <label class="col-form-label col-md-3">Género</label>
-                <div class="col-md-3">
-                    @foreach (var gender in (GeneroEnum[])Enum.GetValues(typeof(GeneroEnum)))
-                    {
-                        <InputRadio Name="genderRadioGroup" Value="gender" class="form-check-input" />
-                        <label class="form-check-label">@gender</label>
-                        <br />
-                    }
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Nombre</label>
+                <div class="col-md-9">
+                    <InputText class="form-control form-control-sm" @bind-Value="Empleado.Nombre" placeholder="Introduce el nombre" />
+                    <ValidationMessage class="text-danger" For="@(() => Empleado.Nombre)" />
                 </div>
-            </InputRadioGroup>
-        </div>
+            </div>
 
-        <button type="submit" class="btn btn-primary">Guardar</button>
-        <button type="button" class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Fecha de nacimiento</label>
+                <div class="col-md-9">
+                    <InputDate class="form-control form-control-sm" @bind-Value="@Empleado.FechaNacimiento" />
+                    <ValidationMessage class="text-danger" For="@(() => Empleado.FechaNacimiento)" />
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Género</label>
+                <div class="col-md-9">
+                    <InputRadioGroup Name="genderRadioGroup" @bind-Value="@Empleado.Sexo">
+                        @foreach (var gender in (GeneroEnum[])Enum.GetValues(typeof(GeneroEnum)))
+                        {
+                            <div class="form-check form-check-inline">
+                                <InputRadio Name="genderRadioGroup" Value="gender" class="form-check-input" />
+                                <label class="form-check-label">@gender</label>
+                            </div>
+                        }
+                    </InputRadioGroup>
+                    <ValidationMessage class="text-danger" For="@(() => Empleado.Sexo)" />
+                </div>
+            </div>
+        </div>
+        <div class="d-flex gap-3 mt-3 justify-content-start">
+
+            <!-- Botón Guardar -->
+            <button type="submit" class="btn btn-success shadow-sm px-4 py-2 rounded-3">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Guardar
+            </button>
+
+            <!-- Botón Cancelar -->
+            <button type="button" class="btn btn-outline-secondary shadow-sm px-4 py-2 rounded-3"
+                    @onclick="Cancelar">
+                <i class="bi bi-x-circle me-2"></i>
+                Cancelar
+            </button>
+
+        </div>
     </EditForm>
 }

@@ -2,25 +2,37 @@
 @using ProyectoTallerBahena.App.Services
 @inject ErrorService ErrorService
 @page "/agregarproducto"
-<h3>Agregar Producto</h3>
+<h3 class="fw-bold mb-4 p-3 shadow-sm rounded-start text-center"
+    style="color:#c02828; /* vino oscuro */
+           background-color:#f8f9fa;
+           border-left: 5px solid #c02828;
+           box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    PRODUCTO
+</h3>
 
 @if (!this.IsSaved)
 {
              <EditForm method="post" Model="Producto" OnValidSubmit="OnSubmit">
                 <DataAnnotationsValidator />
                 <ValidationSummary />
-                <div class="row mb-3">
-                    <label for="name" class="col-form-label col-md-3"> Nombre </label>
-                    <div class="col-md-8">
-                        <InputText id="Nombre" class="form-control col-md-8"
-                           @bind-Value="@Producto.Nombre" placeholder="Introduce el nombre del producto" oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"></InputText>
-                                <ValidationMessage For="@(() => Producto.Nombre)" />
+                <div class="card shadow-sm rounded p-4 mb-4">
+                    <h5 class="card-title mb-4">Datos del Producto</h5>
+
+                    <div class="mb-3 row align-items-center">
+                        <label for="Nombre" class="col-md-3 col-form-label fw-semibold">Nombre</label>
+                        <div class="col-md-9">
+                            <InputText id="Nombre" class="form-control form-control-sm"
+                                       @bind-Value="@Producto.Nombre"
+                                       placeholder="Introduce el nombre del producto"
+                                       oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')" />
+                            <ValidationMessage For="@(() => Producto.Nombre)" />
+                        </div>
                     </div>
-                </div>
-                    <div class="row mb-3">
-                        <label for="categoria" class="col-form-label col-md-3">Categoría</label>
-                        <div class="col-md-8">
-                            <InputSelect id="categoria" class="form-select" @bind-Value="@this.Producto.Categoria">
+
+                    <div class="mb-3 row align-items-center">
+                        <label for="categoria" class="col-md-3 col-form-label fw-semibold">Categoría</label>
+                        <div class="col-md-9">
+                            <InputSelect id="categoria" class="form-select form-select-sm" @bind-Value="@Producto.Categoria">
                                 <option disabled value="">-- Selecciona una categoría --</option>
                                 <option value="@CategoriaEnum.Encendido">Encendido</option>
                                 <option value="@CategoriaEnum.Suspension">Suspensión</option>
@@ -35,23 +47,23 @@
                                 <option value="@CategoriaEnum.Miscelaneos">Misceláneos</option>
                             </InputSelect>
                             <ValidationMessage For="@(() => Producto.Categoria)" />
-
                         </div>
                     </div>
 
-
-                  <div class="row mb-3">
-                     <label for="latitud" class="col-form-label col-md-3"> Precio </label>
-                     <div class="col-md-8">
-                        <InputNumber id="precio" class="form-control col-md-8"
-                             @bind-Value="@Producto.Precio" placeholder="Introduce el precio del producto"></InputNumber>
+                    <div class="mb-3 row align-items-center">
+                        <label for="precio" class="col-md-3 col-form-label fw-semibold">Precio</label>
+                        <div class="col-md-9">
+                            <InputNumber id="precio" class="form-control form-control-sm"
+                                         @bind-Value="@Producto.Precio"
+                                         placeholder="Introduce el precio del producto" />
                             <ValidationMessage For="@(() => Producto.Precio)" />
-                     </div>
-                  </div>
-                    <div class="row mb-3">
-                        <label for="marca" class="col-form-label col-md-3"> Marca del producto </label>
-                        <div class="col-md-8">
-                            <InputSelect id="marca" class="form-control col-md-8" @bind-Value="@Producto.IdMarca">
+                        </div>
+                    </div>
+
+                    <div class="mb-3 row align-items-center">
+                        <label for="marca" class="col-md-3 col-form-label fw-semibold">Marca del producto</label>
+                        <div class="col-md-9">
+                            <InputSelect id="marca" class="form-select form-select-sm" @bind-Value="@Producto.IdMarca">
                                 <option value="">-- Seleccione una Marca --</option>
                                 @foreach (var marca in Marcas)
                                 {
@@ -60,24 +72,29 @@
                             </InputSelect>
                         </div>
                     </div>
-                    <div class="row mb-3">
-                        <label for="refaccionaria" class="col-form-label col-md-3"> Refaccionaria del producto </label>
-                        <div class="col-md-8">
-                                <InputSelect id="refaccionaria" class="form-control col-md-8" @bind-Value="@Producto.IdRefaccionaria">
-                                    <option value="">-- Seleccione una Refaccionaria --</option>
-                                    @foreach (var refaccionaria in Refaccionarias)
-                                    {
-                                        <option value="@refaccionaria.Id">@refaccionaria.Nombre</option>
-                                    }
-                                </InputSelect>
+
+                    <div class="mb-3 row align-items-center">
+                        <label for="refaccionaria" class="col-md-3 col-form-label fw-semibold">Refaccionaria del producto</label>
+                        <div class="col-md-9">
+                            <InputSelect id="refaccionaria" class="form-select form-select-sm" @bind-Value="@Producto.IdRefaccionaria">
+                                <option value="">-- Seleccione una Refaccionaria --</option>
+                                @foreach (var refaccionaria in Refaccionarias)
+                                {
+                                    <option value="@refaccionaria.Id">@refaccionaria.Nombre</option>
+                                }
+                            </InputSelect>
                         </div>
                     </div>
-
-
-
-                <div>
-            <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
                 </div>
+
+
+
+                    <div class="d-flex justify-content-start mt-3">
+                        <button type="submit" class="btn btn-primary shadow-sm px-4 py-2 rounded-3">
+                            <i class="bi bi-save-fill me-2"></i>
+                            Guardar Información
+                        </button>
+                    </div>
 
 
              </EditForm>

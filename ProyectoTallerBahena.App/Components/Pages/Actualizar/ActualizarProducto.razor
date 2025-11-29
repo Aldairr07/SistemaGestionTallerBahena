@@ -3,7 +3,13 @@
 @inject ErrorService ErrorService
 @page "/productos/editar/{Id:int}"
 
-<h3>Actualizar Productos</h3>
+<h3 class="fw-bold mb-4 p-3 shadow-sm rounded-start text-center"
+    style="color:#c02828; /* vino oscuro */
+           background-color:#f8f9fa;
+           border-left: 5px solid #c02828;
+           box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    ACTUALIZAR PRODUCTO
+</h3>
 
 @if (Producto is null)
 {
@@ -15,65 +21,90 @@ else
         <DataAnnotationsValidator />
         <ValidationSummary />
 
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3">Nombre</label>
-            <div class="col-md-8">
-                    <InputText class="form-control" @bind-Value="Producto.Nombre" />
+        <div class="card shadow-sm rounded p-4 mb-4">
+            <h5 class="card-title mb-4">Información del Producto</h5>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Nombre</label>
+                <div class="col-md-9">
+                    <InputText class="form-control form-control-sm" @bind-Value="Producto.Nombre" placeholder="Introduce el nombre del producto" />
+                    <ValidationMessage class="text-danger" For="@(() => Producto.Nombre)" />
+                </div>
             </div>
-        </div>
-        <div class="row mb-3">
-            <label for="categoria" class="col-form-label col-md-3">Categoría</label>
-            <div class="col-md-8">
-                <InputSelect id="categoria" class="form-select" @bind-Value="@this.Producto.Categoria">
-                    <option disabled value="">-- Selecciona una categoría --</option>
-                    <option value="@CategoriaEnum.Encendido">Encendido</option>
-                    <option value="@CategoriaEnum.Suspension">Suspensión</option>
-                    <option value="@CategoriaEnum.Carburacion">Carburación</option>
-                    <option value="@CategoriaEnum.Motor">Motor</option>
-                    <option value="@CategoriaEnum.Direccion">Dirección</option>
-                    <option value="@CategoriaEnum.Diferencial">Diferencial</option>
-                    <option value="@CategoriaEnum.Enfriamiento">Enfriamiento</option>
-                    <option value="@CategoriaEnum.Frenos">Frenos</option>
-                    <option value="@CategoriaEnum.FuelInjection">Fuel Injectión</option>
-                    <option value="@CategoriaEnum.Transmision">Transmisión</option>
-                    <option value="@CategoriaEnum.Miscelaneos">Misceláneos</option>
-                </InputSelect>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Categoría</label>
+                <div class="col-md-9">
+                    <InputSelect class="form-control form-control-sm" @bind-Value="@Producto.Categoria">
+                        <option disabled value="">-- Selecciona una categoría --</option>
+                        <option value="@CategoriaEnum.Encendido">Encendido</option>
+                        <option value="@CategoriaEnum.Suspension">Suspensión</option>
+                        <option value="@CategoriaEnum.Carburacion">Carburación</option>
+                        <option value="@CategoriaEnum.Motor">Motor</option>
+                        <option value="@CategoriaEnum.Direccion">Dirección</option>
+                        <option value="@CategoriaEnum.Diferencial">Diferencial</option>
+                        <option value="@CategoriaEnum.Enfriamiento">Enfriamiento</option>
+                        <option value="@CategoriaEnum.Frenos">Frenos</option>
+                        <option value="@CategoriaEnum.FuelInjection">Fuel Injectión</option>
+                        <option value="@CategoriaEnum.Transmision">Transmisión</option>
+                        <option value="@CategoriaEnum.Miscelaneos">Misceláneos</option>
+                    </InputSelect>
+                    <ValidationMessage class="text-danger" For="@(() => Producto.Categoria)" />
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Precio</label>
+                <div class="col-md-9">
+                    <InputNumber class="form-control form-control-sm" @bind-Value="Producto.Precio" placeholder="Introduce el precio del producto" />
+                    <ValidationMessage class="text-danger" For="@(() => Producto.Precio)" />
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Marca del producto</label>
+                <div class="col-md-9">
+                    <InputSelect class="form-control form-control-sm" @bind-Value="@Producto.IdMarca">
+                        <option value="">-- Seleccione una Marca --</option>
+                        @foreach (var marca in Marcas)
+                        {
+                            <option value="@marca.Id">@marca.Nombre</option>
+                        }
+                    </InputSelect>
+                    <ValidationMessage class="text-danger" For="@(() => Producto.IdMarca)" />
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Refaccionaria del producto</label>
+                <div class="col-md-9">
+                    <InputSelect class="form-control form-control-sm" @bind-Value="@Producto.IdRefaccionaria">
+                        <option value="">-- Seleccione una Refaccionaria --</option>
+                        @foreach (var refaccionaria in Refaccionarias)
+                        {
+                            <option value="@refaccionaria.Id">@refaccionaria.Nombre</option>
+                        }
+                    </InputSelect>
+                    <ValidationMessage class="text-danger" For="@(() => Producto.IdRefaccionaria)" />
+                </div>
             </div>
         </div>
 
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3">Precio</label>
-            <div class="col-md-8">
-                <InputNumber class="form-control" @bind-Value="Producto.Precio" />
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="marca" class="col-form-label col-md-3"> Marca del producto </label>
-            <div class="col-md-8">
-                <InputSelect id="marca" class="form-control col-md-8" @bind-Value="@Producto.IdMarca">
-                    <option value="">-- Seleccione una Marca --</option>
-                    @foreach (var marca in Marcas)
-                    {
-                        <option value="@marca.Id">@marca.Nombre</option>
-                    }
-                </InputSelect>
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="refaccionaria" class="col-form-label col-md-3"> Refaccionaria del producto </label>
-            <div class="col-md-8">
-                <InputSelect id="refaccionaria" class="form-control col-md-8" @bind-Value="@Producto.IdRefaccionaria">
-                    <option value="">-- Seleccione una Refaccionaria --</option>
-                    @foreach (var refaccionaria in Refaccionarias)
-                    {
-                        <option value="@refaccionaria.Id">@refaccionaria.Nombre</option>
-                    }
-                </InputSelect>
-            </div>
-        </div>
+        <div class="d-flex gap-3 mt-3 justify-content-start">
 
+            <!-- Botón Guardar -->
+            <button type="submit" class="btn btn-success shadow-sm px-4 py-2 rounded-3">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Guardar
+            </button>
 
-        <button type="submit" class="btn btn-primary">Guardar</button>
-        <button type="button" class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>
+            <!-- Botón Cancelar -->
+            <button type="button" class="btn btn-outline-secondary shadow-sm px-4 py-2 rounded-3"
+                    @onclick="Cancelar">
+                <i class="bi bi-x-circle me-2"></i>
+                Cancelar
+            </button>
+
+        </div>
     </EditForm>
 }

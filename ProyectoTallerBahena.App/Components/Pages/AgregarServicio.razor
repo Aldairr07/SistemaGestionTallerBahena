@@ -3,142 +3,174 @@
 @inject ErrorService ErrorService
 @page "/agregarservicios/{IdCliente:int?}"
 
-<h3>Agregar Servicio</h3>
+<h3 class="fw-bold mb-4 p-3 shadow-sm rounded-start text-center"
+    style="color:#c02828; /* vino oscuro */
+           background-color:#f8f9fa;
+           border-left: 5px solid #c02828;
+           box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    SERVICIO
+</h3>
 
 @if(!this.IsSaved)
 {
     <EditForm Model="@Servicio" OnValidSubmit="OnSubmit">
         <DataAnnotationsValidator />
         <ValidationSummary />
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="fw-bold">Escoge productos que se asociarán a este servicio:</span>
-            <button type="button" class="btn btn-primary" @onclick="IrASeleccionDeCategorias">
-                Agregar Productos
-            </button>
-        </div>
+            <div class="card shadow-sm rounded p-4 mb-4">
+                <h5 class="card-title mb-4">Detalles del Servicio</h5>
 
-        <div class="row mb-3">
-            <label for="name" class="col-form-label col-md-3"> Nombre de servicio </label>
-            <div class="col-md-8">
-                <InputText id="Nombre" class="form-control col-md-8"
-                           @bind-Value="@Servicio.Nombre" placeholder="Introduce el Nombre" oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"></InputText>
-                <ValidationMessage For="@(() => Servicio.Nombre)" />
-
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="descripcion" class="col-form-label col-md-3"> Descripción del servicio realizado </label>
-            <div class="col-md-8">
-                <InputText id="descripcion" class="form-control col-md-8"
-                           @bind-Value="@Servicio.Descripcion" placeholder="Servicio realizado"></InputText>
-                <ValidationMessage For="@(() => Servicio.Descripcion)" />
-
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
-            <div class="col-md-8">
-                <input type="text" class="form-control" value="@Clientes.FirstOrDefault(c => c.Id == Servicio.IdCliente)?.Nombre" readonly />
-
-                <input type="hidden" @bind="Servicio.IdCliente" />
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="cliente" class="col-form-label col-md-3"> Carro </label>
-            <div class="col-md-8">
-                <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Servicio.IdCarro">
-                    <option value="">-- Seleccione un Carro --</option>
-                    @foreach (var carro in Carros)
-                    {
-                        <option value="@carro.Id">@carro.Marca - @carro.Modelo/@carro.Año</option>
-                    }
-                </InputSelect>
-            </div>
-        </div>
-
-        <div class="row mb-3">
-            <InputRadioGroup Name="tipoRadioGroup" @bind-Value="@Servicio.Tipo">
-                <label class="col-form-label col-md-3">Tipo de servicio</label>
-                <div class="col-md-3">
-                    @foreach (var ser in (ServicioEnum[])Enum.GetValues(typeof(ServicioEnum)))
-                    {
-                        <InputRadio Name="tipoRadioGroup" Value="ser" class="form-check-input" />
-                        <label class="form-check-label">@ser</label>
-                        <br />
-                    }
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fw-bold">Escoge productos que se asociarán a este servicio:</span>
+                    <button type="button" class="btn btn-outline-primary btn-sm shadow-sm px-3 py-1 rounded-3"
+                            @onclick="IrASeleccionDeCategorias">
+                        <i class="bi bi-plus-circle me-1"></i>
+                        Agregar Productos
+                    </button>
                 </div>
-            </InputRadioGroup>
-        </div>
-        <div class="row mb-3">
-            <label for="fechaagenda" class="col-form-label col-md-3"> Fecha de agenda </label>
-            <div class="col-md-8">
-                <InputDate id="fechaagenda" class="form-control col-md-8" @bind-Value="@Servicio.FechaAgendada" placeholder="Introduce la fecha agendada">
-                </InputDate>
-                <ValidationMessage For="@(() => Servicio.FechaAgendada)" />
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="fechainicio" class="col-form-label col-md-3"> Fecha de inicio de servicio </label>
-            <div class="col-md-8">
-                <InputDate id="fechainicio" class="form-control col-md-8" @bind-Value="@Servicio.FechaInicio" placeholder="Introduce la fecha de inicio del servicio">
-                </InputDate>
-                <ValidationMessage For="@(() => Servicio.FechaInicio)" />
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="fechaconclusion" class="col-form-label col-md-3"> Fecha de conclusión de servicio </label>
-            <div class="col-md-8">
-                <InputDate id="fechaconclusion" class="form-control col-md-8" @bind-Value="@Servicio.FechaConclusion" placeholder="Introduce la fecha de conslusión del servicio">
-                </InputDate>
-                <ValidationMessage For="@(() => Servicio.FechaConclusion)" />
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="proximoservicio" class="col-form-label col-md-3"> Fecha del próximo servicio </label>
-            <div class="col-md-8">
-                <InputDate id="proximoservicio" class="form-control col-md-8" @bind-Value="@Servicio.ProximoServicio" placeholder="Introduce la fecha del próximo servicio">
-                </InputDate>
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="fechaentrega" class="col-form-label col-md-3"> Fecha de entrega </label>
-            <div class="col-md-8">
-                <InputDate id="fechaconclusion" class="form-control col-md-8" @bind-Value="@Servicio.FechaEntrega" placeholder="Introduce la fecha de entrega">
-                </InputDate>
-                <ValidationMessage For="@(() => Servicio.FechaEntrega)" />
-            </div>
-        </div>
 
-        <div class="row mb-3">
-            <InputRadioGroup Name="statusRadioGroup" @bind-Value="@Servicio.Estatus">
-                <label class="col-form-label col-md-3">Estatus</label>
-                <div class="col-md-3">
-                    @foreach (var est in (EstatusEnum[])Enum.GetValues(typeof(EstatusEnum)))
-                    {
-                        <InputRadio Name="statusRadioGroup" Value="est" class="form-check-input" />
-                        <label class="form-check-label">@est</label>
-                        <br />
-                    }
+                <div class="mb-3 row align-items-center">
+                    <label for="Nombre" class="col-md-3 col-form-label fw-semibold">Nombre de servicio</label>
+                    <div class="col-md-9">
+                        <InputText id="Nombre" class="form-control form-control-sm"
+                                   @bind-Value="@Servicio.Nombre"
+                                   placeholder="Introduce el Nombre"
+                                   oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')" />
+                        <ValidationMessage For="@(() => Servicio.Nombre)" />
+                    </div>
                 </div>
-            </InputRadioGroup>
-            <ValidationMessage For="@(() => Servicio.Estatus)" />
-        </div>
 
-        <div class="row mb-3">
-            <label for="precioservicio" class="col-form-label col-md-3"> Precio del servicio realizado </label>
-            <div class="col-md-8">
-                <InputNumber id="precioservicio" class="form-control col-md-8"
-                             @bind-Value="@Servicio.PrecioServicio" placeholder="Introduce el precio del servicio realizado"></InputNumber>
-                <ValidationMessage For="@(() => Servicio.PrecioServicio)" />
+                <div class="mb-3 row align-items-center">
+                    <label for="descripcion" class="col-md-3 col-form-label fw-semibold">Descripción del servicio realizado</label>
+                    <div class="col-md-9">
+                        <InputText id="descripcion" class="form-control form-control-sm"
+                                   @bind-Value="@Servicio.Descripcion"
+                                   placeholder="Servicio realizado" />
+                        <ValidationMessage For="@(() => Servicio.Descripcion)" />
+                    </div>
+                </div>
+
+                <div class="mb-3 row align-items-center">
+                    <label for="cliente" class="col-md-3 col-form-label fw-semibold">Cliente</label>
+                    <div class="col-md-9">
+                        <input type="text" class="form-control form-control-sm"
+                               value="@Clientes.FirstOrDefault(c => c.Id == Servicio.IdCliente)?.Nombre"
+                               readonly />
+                        <input type="hidden" @bind="Servicio.IdCliente" />
+                    </div>
+                </div>
+
+                <div class="mb-3 row align-items-center">
+                    <label for="carro" class="col-md-3 col-form-label fw-semibold">Carro</label>
+                    <div class="col-md-9">
+                        <InputSelect id="carro" class="form-select form-select-sm" @bind-Value="@Servicio.IdCarro">
+                            <option value="">-- Seleccione un Carro --</option>
+                            @foreach (var carro in Carros)
+                            {
+                                <option value="@carro.Id">@carro.Marca - @carro.Modelo/@carro.Año</option>
+                            }
+                        </InputSelect>
+                    </div>
+                </div>
+
+                <div class="mb-3 row align-items-center">
+                    <label class="col-md-3 col-form-label fw-semibold">Tipo de servicio</label>
+                    <div class="col-md-9">
+                        <InputRadioGroup Name="tipoRadioGroup" @bind-Value="@Servicio.Tipo">
+                            @foreach (var ser in (ServicioEnum[])Enum.GetValues(typeof(ServicioEnum)))
+                            {
+                                <div class="form-check form-check-inline">
+                                    <InputRadio Name="tipoRadioGroup" Value="ser" class="form-check-input" />
+                                    <label class="form-check-label">@ser</label>
+                                </div>
+                            }
+                        </InputRadioGroup>
+                    </div>
+                </div>
+
+                <div class="mb-3 row align-items-center">
+                    <label for="fechaagenda" class="col-md-3 col-form-label fw-semibold">Fecha de agenda</label>
+                    <div class="col-md-9">
+                        <InputDate id="fechaagenda" class="form-control form-control-sm"
+                                   @bind-Value="@Servicio.FechaAgendada" />
+                        <ValidationMessage For="@(() => Servicio.FechaAgendada)" />
+                    </div>
+                </div>
+
+                <div class="mb-3 row align-items-center">
+                    <label for="fechainicio" class="col-md-3 col-form-label fw-semibold">Fecha de inicio de servicio</label>
+                    <div class="col-md-9">
+                        <InputDate id="fechainicio" class="form-control form-control-sm"
+                                   @bind-Value="@Servicio.FechaInicio" />
+                        <ValidationMessage For="@(() => Servicio.FechaInicio)" />
+                    </div>
+                </div>
+
+                <div class="mb-3 row align-items-center">
+                    <label for="fechaconclusion" class="col-md-3 col-form-label fw-semibold">Fecha de conclusión de servicio</label>
+                    <div class="col-md-9">
+                        <InputDate id="fechaconclusion" class="form-control form-control-sm"
+                                   @bind-Value="@Servicio.FechaConclusion" />
+                        <ValidationMessage For="@(() => Servicio.FechaConclusion)" />
+                    </div>
+                </div>
+
+                <div class="mb-3 row align-items-center">
+                    <label for="proximoservicio" class="col-md-3 col-form-label fw-semibold">Fecha del próximo servicio</label>
+                    <div class="col-md-9">
+                        <InputDate id="proximoservicio" class="form-control form-control-sm"
+                                   @bind-Value="@Servicio.ProximoServicio" />
+                    </div>
+                </div>
+
+                <div class="mb-3 row align-items-center">
+                    <label for="fechaentrega" class="col-md-3 col-form-label fw-semibold">Fecha de entrega</label>
+                    <div class="col-md-9">
+                        <InputDate id="fechaentrega" class="form-control form-control-sm"
+                                   @bind-Value="@Servicio.FechaEntrega" />
+                        <ValidationMessage For="@(() => Servicio.FechaEntrega)" />
+                    </div>
+                </div>
+
+                <div class="mb-3 row align-items-center">
+                    <label class="col-md-3 col-form-label fw-semibold">Estatus</label>
+                    <div class="col-md-9">
+                        <InputRadioGroup Name="statusRadioGroup" @bind-Value="@Servicio.Estatus">
+                            @foreach (var est in (EstatusEnum[])Enum.GetValues(typeof(EstatusEnum)))
+                            {
+                                <div class="form-check form-check-inline">
+                                    <InputRadio Name="statusRadioGroup" Value="est" class="form-check-input" />
+                                    <label class="form-check-label">@est</label>
+                                </div>
+                            }
+                        </InputRadioGroup>
+                        <ValidationMessage For="@(() => Servicio.Estatus)" />
+                    </div>
+                </div>
+
+                <div class="mb-3 row align-items-center">
+                    <label for="precioservicio" class="col-md-3 col-form-label fw-semibold">Precio del servicio realizado</label>
+                    <div class="col-md-9">
+                        <InputNumber id="precioservicio" class="form-control form-control-sm"
+                                     @bind-Value="@Servicio.PrecioServicio"
+                                     placeholder="Introduce el precio del servicio realizado" />
+                        <ValidationMessage For="@(() => Servicio.PrecioServicio)" />
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="d-flex gap-2 mt-3">
-            <button type="submit" class="btn btn-outline-primary">
+        <div class="d-flex gap-3 mt-3 justify-content-start">
+
+            <!-- Guardar Información -->
+            <button type="submit" class="btn btn-primary shadow-sm px-4 py-2 rounded-3">
+                <i class="bi bi-save-fill me-2"></i>
                 Guardar Información
             </button>
-            <button class="btn btn-outline-danger" @onclick="Volver">
+
+            <!-- Volver al Menú -->
+            <button class="btn btn-outline-danger shadow-sm px-4 py-2 rounded-3" @onclick="Volver">
+                <i class="bi bi-arrow-left-circle me-2"></i>
                 Volver al Menú
             </button>
+
         </div>
 
     </EditForm>

@@ -1,56 +1,82 @@
 ﻿@using ProyectoTallerBahena.App.Services
 @inject ErrorService ErrorService
 @page "/agregarcarro/{IdCliente:int?}"
-<h3>Agregar Carro</h3>
+<h3 class="fw-bold mb-4 p-3 shadow-sm rounded-start text-center"
+    style="color:#c02828; /* vino oscuro */
+           background-color:#f8f9fa;
+           border-left: 5px solid #c02828;
+           box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    CARRO
+</h3>
 
 @if (!this.IsSaved)
 {
     <EditForm method="post" Model="Carro" OnValidSubmit="OnSubmit">
         <DataAnnotationsValidator />
         <ValidationSummary />
-        <div class="row mb-3">
-            <label for="name" class="col-form-label col-md-3"> Modelo </label>
-            <div class="col-md-8">
-                <InputText id="modelo" class="form-control col-md-8"
-                           @bind-Value="@Carro.Modelo" placeholder="Introduce el modelo del carro " oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"></InputText>
-                <ValidationMessage For="@(() => Carro.Modelo)" />
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="añocarro" class="col-form-label col-md-3">Año</label>
-            <div class="col-md-8">
-                <select id="añocarro" class="form-control" @bind="Carro.Año">
-                    <option value="">-- Selecciona el año --</option>
-                    @foreach (var año in Enumerable.Range(1980, DateTime.Now.Year - 1980 + 1).Reverse())
-                    {
-                        <option value="@año">@año</option>
-                    }
-                </select>
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="name" class="col-form-label col-md-3"> Marca </label>
-            <div class="col-md-8">
-                <InputText id="marca" class="form-control col-md-8"
-                           @bind-Value="@Carro.Marca" placeholder="Introduce la marca del carro " oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"></InputText>
-                <ValidationMessage For="@(() => Carro.Marca)" />
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
-            <div class="col-md-8">
-                <input type="text" class="form-control" value="@Cliente.FirstOrDefault(c => c.Id == Carro.IdCliente)?.Nombre" readonly />
+        <div class="card shadow-sm rounded p-4 mb-4">
+            <h5 class="card-title mb-4">Datos del Carro</h5>
 
-                <input type="hidden" @bind="Carro.IdCliente" />
+            <div class="mb-3 row align-items-center">
+                <label for="modelo" class="col-md-3 col-form-label fw-semibold">Modelo</label>
+                <div class="col-md-9">
+                    <InputText id="modelo" class="form-control form-control-sm"
+                               @bind-Value="@Carro.Modelo"
+                               placeholder="Introduce el modelo del carro"
+                               oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')" />
+                    <ValidationMessage For="@(() => Carro.Modelo)" />
+                </div>
+            </div>
+
+            <div class="mb-3 row align-items-center">
+                <label for="añocarro" class="col-md-3 col-form-label fw-semibold">Año</label>
+                <div class="col-md-9">
+                    <select id="añocarro" class="form-control form-control-sm" @bind="Carro.Año">
+                        <option value="">-- Selecciona el año --</option>
+                        @foreach (var año in Enumerable.Range(1980, DateTime.Now.Year - 1980 + 1).Reverse())
+                        {
+                            <option value="@año">@año</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3 row align-items-center">
+                <label for="marca" class="col-md-3 col-form-label fw-semibold">Marca</label>
+                <div class="col-md-9">
+                    <InputText id="marca" class="form-control form-control-sm"
+                               @bind-Value="@Carro.Marca"
+                               placeholder="Introduce la marca del carro"
+                               oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')" />
+                    <ValidationMessage For="@(() => Carro.Marca)" />
+                </div>
+            </div>
+
+            <div class="mb-3 row align-items-center">
+                <label for="cliente" class="col-md-3 col-form-label fw-semibold">Cliente</label>
+                <div class="col-md-9">
+                    <input type="text" class="form-control form-control-sm"
+                           value="@Cliente.FirstOrDefault(c => c.Id == Carro.IdCliente)?.Nombre"
+                           readonly />
+                    <input type="hidden" @bind="Carro.IdCliente" />
+                </div>
             </div>
         </div>
-        <div class="d-flex gap-2 mt-3">
-            <button type="submit" class="btn btn-outline-primary">
+
+        <div class="d-flex gap-3 mt-3 justify-content-start">
+
+            <!-- Guardar Información -->
+            <button type="submit" class="btn btn-primary shadow-sm px-4 py-2 rounded-3">
+                <i class="bi bi-save-fill me-2"></i>
                 Guardar Información
             </button>
-            <button class="btn btn-outline-danger" @onclick="Volver">
+
+            <!-- Volver al Menú -->
+            <button class="btn btn-outline-danger shadow-sm px-4 py-2 rounded-3" @onclick="Volver">
+                <i class="bi bi-arrow-left-circle me-2"></i>
                 Volver al Menú
             </button>
+
         </div>
 
     </EditForm>

@@ -2,7 +2,13 @@
 @page "/refaccionarias/editar/{Id:int}"
 @inject ErrorService ErrorService
 
-<h3>Actualizar Refaccionaria</h3>
+<h3 class="fw-bold mb-4 p-3 shadow-sm rounded-start text-center"
+    style="color:#c02828; /* vino oscuro */
+           background-color:#f8f9fa;
+           border-left: 5px solid #c02828;
+           box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    ACTUALIZAR REFACCIONARIA
+</h3>
 
 @if (Refaccionaria is null)
 {
@@ -13,27 +19,48 @@ else
         <EditForm Model="copiaOriginal" OnValidSubmit="GuardarCambios">
                 <DataAnnotationsValidator />
                 <ValidationSummary />
+        <div class="card shadow-sm rounded p-4 mb-4">
+            <h5 class="card-title mb-4">Información de la Refaccionaria</h5>
 
-                <div class="row mb-3">
-                    <label class="col-form-label col-md-3">Nombre de la refaccionaria</label>
-                    <div class="col-md-8">
-                        <InputText class="form-control" @bind-Value="Refaccionaria.Nombre" />
-                    </div>
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Nombre de la refaccionaria</label>
+                <div class="col-md-9">
+                    <InputText class="form-control form-control-sm" @bind-Value="Refaccionaria.Nombre" placeholder="Introduce el nombre de la refaccionaria" />
+                    <ValidationMessage class="text-danger" For="@(() => Refaccionaria.Nombre)" />
                 </div>
-                <div class="row mb-3">
-                    <label class="col-form-label col-md-3">Dirección de la refaccionaria</label>
-                    <div class="col-md-8">
-                        <InputText class="form-control" @bind-Value="Refaccionaria.Direccion" />
-                    </div>
-                </div>
-                <div class="row mb-3">
-                    <label class="col-form-label col-md-3">Teléfono de la refaccionaria</label>
-                    <div class="col-md-8">
-                        <InputText class="form-control" @bind-Value="Refaccionaria.Telefono" />
-                    </div>
-                </div>
+            </div>
 
-                <button type="submit" class="btn btn-primary">Guardar</button>
-            <button type="button" class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>
-        </EditForm>
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Dirección de la refaccionaria</label>
+                <div class="col-md-9">
+                    <InputText class="form-control form-control-sm" @bind-Value="Refaccionaria.Direccion" placeholder="Introduce la dirección" />
+                    <ValidationMessage class="text-danger" For="@(() => Refaccionaria.Direccion)" />
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Teléfono de la refaccionaria</label>
+                <div class="col-md-9">
+                    <InputText class="form-control form-control-sm" @bind-Value="Refaccionaria.Telefono" placeholder="Introduce el teléfono" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+                    <ValidationMessage class="text-danger" For="@(() => Refaccionaria.Telefono)" />
+                </div>
+            </div>
+        </div>
+        <div class="d-flex gap-3 mt-3 justify-content-start">
+
+                    <!-- Botón Guardar -->
+                    <button type="submit" class="btn btn-success shadow-sm px-4 py-2 rounded-3">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        Guardar
+                    </button>
+
+                    <!-- Botón Cancelar -->
+                    <button type="button" class="btn btn-outline-secondary shadow-sm px-4 py-2 rounded-3"
+                            @onclick="Cancelar">
+                        <i class="bi bi-x-circle me-2"></i>
+                        Cancelar
+                    </button>
+
+                </div>
+    </EditForm>
 }

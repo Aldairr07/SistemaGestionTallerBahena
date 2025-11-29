@@ -3,7 +3,13 @@
 @inject ErrorService ErrorService
 @page "/pagos/editar/{Id:int}"
 
-<h3>Actualizar Pagos</h3>
+<h3 class="fw-bold mb-4 p-3 shadow-sm rounded-start text-center"
+    style="color:#c02828; /* vino oscuro */
+           background-color:#f8f9fa;
+           border-left: 5px solid #c02828;
+           box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    ACTUALIZAR PAGO
+</h3>
 
 @if (Pago is null)
 {
@@ -14,52 +20,77 @@ else
         <EditForm Model="copiaOriginal" OnValidSubmit="GuardarCambios">
             <DataAnnotationsValidator />
             <ValidationSummary />
+        <div class="card shadow-sm rounded p-4 mb-4">
+            <h5 class="card-title mb-4">Información del Pago</h5>
 
-            <div class="row mb-3">
-                <label class="col-form-label col-md-3">Monto</label>
-                <div class="col-md-8">
-                    <InputNumber class="form-control" @bind-Value="Pago.Monto" />
-                </div>
-            </div>
-            <div class="row mb-3">
-                <label class="col-form-label col-md-3">Anticipo</label>
-                <div class="col-md-8">
-                    <InputNumber class="form-control" @bind-Value="Pago.Anticipo" />
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Monto</label>
+                <div class="col-md-9">
+                    <InputNumber class="form-control form-control-sm" @bind-Value="Pago.Monto" placeholder="Introduce el monto a pagar" />
+                    <ValidationMessage class="text-danger" For="@(() => Pago.Monto)" />
                 </div>
             </div>
 
-            <div class="row mb-3">
-                <label class="col-form-label col-md-3"> Fecha de pago</label>
-                <div class="col-md-8">
-                    <InputDate class="form-control" @bind-Value="@Pago.FechaPago"/>
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Anticipo</label>
+                <div class="col-md-9">
+                    <InputNumber class="form-control form-control-sm" @bind-Value="Pago.Anticipo" placeholder="Introduce el anticipo" />
+                    <ValidationMessage class="text-danger" For="@(() => Pago.Anticipo)" />
                 </div>
             </div>
-        <div class="row mb-3">
-            <label for="servicio" class="col-form-label col-md-3"> Servicio </label>
-            <div class="col-md-8">
-                <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Pago.IdServicio">
-                    <option value="">-- Seleccione un Servicio --</option>
-                    @foreach (var servicio in Servicio)
-                    {
-                        <option value="@servicio.Id">@servicio.Nombre</option>
-                    }
-                </InputSelect>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Fecha de pago</label>
+                <div class="col-md-9">
+                    <InputDate class="form-control form-control-sm" @bind-Value="@Pago.FechaPago" />
+                    <ValidationMessage class="text-danger" For="@(() => Pago.FechaPago)" />
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Servicio</label>
+                <div class="col-md-9">
+                    <InputSelect class="form-control form-control-sm" @bind-Value="@Pago.IdServicio">
+                        <option value="">-- Seleccione un Servicio --</option>
+                        @foreach (var servicio in Servicio)
+                        {
+                            <option value="@servicio.Id">@servicio.Nombre</option>
+                        }
+                    </InputSelect>
+                    <ValidationMessage class="text-danger" For="@(() => Pago.IdServicio)" />
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Cliente</label>
+                <div class="col-md-9">
+                    <InputSelect class="form-control form-control-sm" @bind-Value="@Pago.IdCliente">
+                        <option value="">-- Seleccione un Cliente --</option>
+                        @foreach (var cliente in Clientes)
+                        {
+                            <option value="@cliente.Id">@cliente.Nombre</option>
+                        }
+                    </InputSelect>
+                    <ValidationMessage class="text-danger" For="@(() => Pago.IdCliente)" />
+                </div>
             </div>
         </div>
-        <div class="row mb-3">
-            <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
-            <div class="col-md-8">
-                <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Pago.IdCliente">
-                    <option value="">-- Seleccione un Cliente --</option>
-                    @foreach (var cliente in Clientes)
-                    {
-                        <option value="@cliente.Id">@cliente.Nombre</option>
-                    }
-                </InputSelect>
-            </div>
-        </div>
 
-            <button type="submit" class="btn btn-primary">Guardar</button>
-            <button type="button" class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>
-        </EditForm>
+            <div class="d-flex gap-3 mt-3 justify-content-start">
+
+                <!-- Botón Guardar -->
+                <button type="submit" class="btn btn-success shadow-sm px-4 py-2 rounded-3">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    Guardar
+                </button>
+
+                <!-- Botón Cancelar -->
+                <button type="button" class="btn btn-outline-secondary shadow-sm px-4 py-2 rounded-3"
+                        @onclick="Cancelar">
+                    <i class="bi bi-x-circle me-2"></i>
+                    Cancelar
+                </button>
+
+            </div>
+    </EditForm>
 }

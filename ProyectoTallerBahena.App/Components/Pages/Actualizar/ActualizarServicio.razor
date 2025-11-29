@@ -4,7 +4,13 @@
 @inject ErrorService ErrorService
 
 
-<h3>Actualizar Servicio</h3>
+<h3 class="fw-bold mb-4 p-3 shadow-sm rounded-start text-center"
+    style="color:#c02828; /* vino oscuro */
+           background-color:#f8f9fa;
+           border-left: 5px solid #c02828;
+           box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    ACTUALIZAR SERVICIO
+</h3>
 
 @if (Servicio is null)
 {
@@ -15,154 +21,198 @@ else
     <EditForm Model="copiaOriginal" OnValidSubmit="GuardarCambios">
         <DataAnnotationsValidator />
         <ValidationSummary />
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="fw-bold">Escoge productos que se asociarán a este servicio:</span>
-            <button type="button" class="btn btn-primary" @onclick="IrASeleccionDeCategorias">
-                Agregar Productos
-            </button>
-        </div>
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3">Nombre</label>
-            <div class="col-md-8">
-                <InputText class="form-control" @bind-Value="Servicio.Nombre" />
+        <div class="card shadow-sm rounded p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="fw-bold">Escoge productos que se asociarán a este servicio:</span>
+                <button type="button" class="btn btn-outline-primary btn-sm shadow-sm px-3 py-1 rounded-3"
+                        @onclick="IrASeleccionDeCategorias">
+                    <i class="bi bi-plus-circle me-1"></i>
+                    Agregar Productos
+                </button>
             </div>
-        </div>
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3">Descripcion del servicio realizado</label>
-            <div class="col-md-8">
-                <InputText class="form-control" @bind-Value="Servicio.Descripcion" />
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="cliente" class="col-form-label col-md-3"> Cliente </label>
-            <div class="col-md-8">
-                <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Servicio.IdCliente">
-                    <option value="">-- Seleccione un cliente --</option>
-                    @foreach (var cliente in Clientes)
-                    {
-                        <option value="@cliente.Id">@cliente.Nombre</option>
-                    }
-                </InputSelect>
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="cliente" class="col-form-label col-md-3"> Carro </label>
-            <div class="col-md-8">
-                <InputSelect id="clientes" class="form-control col-md-8" @bind-Value="@Servicio.IdCarro">
-                    <option value="">-- Seleccione un Carro --</option>
-                    @foreach (var carro in Carros)
-                    {
-                        <option value="@carro.Id">@carro.Marca - @carro.Modelo/@carro.Año</option>
-                    }
-                </InputSelect>
-            </div>
-        </div>
 
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3"> Categoria del servicio </label>
-            <div class="col-md-8">
-                <InputSelect id="tipo" class="form-select col-md-1" @bind-Value="@this.Servicio.Tipo">
-                    <option value="@ServicioEnum.Correctivo">Correctivo</option>
-                    <option value="@ServicioEnum.Preventivo">Preventivo</option>
-                    <option value="@ServicioEnum.Reparacion">Reparación</option>
-                </InputSelect>
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Nombre del servicio</label>
+                <div class="col-md-9">
+                    <InputText class="form-control form-control-sm" @bind-Value="Servicio.Nombre" placeholder="Introduce el nombre del servicio" />
+                    <ValidationMessage class="text-danger" For="@(() => Servicio.Nombre)" />
+                </div>
             </div>
-        </div>
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3"> Estatus </label>
-            <div class="col-md-8">
-                <InputSelect id="status" class="form-select col-md-1" @bind-Value="@this.Servicio.Estatus">
-                    <option value="@EstatusEnum.Espera">Espera</option>
-                    <option value="@EstatusEnum.Terminado">Terminado</option>
-                    <option value="@EstatusEnum.Servicio">Servicio</option>
-                </InputSelect>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Descripción del servicio</label>
+                <div class="col-md-9">
+                    <InputText class="form-control form-control-sm" @bind-Value="Servicio.Descripcion" placeholder="Describe el servicio realizado" />
+                    <ValidationMessage class="text-danger" For="@(() => Servicio.Descripcion)" />
+                </div>
             </div>
-        </div>
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3"> Fecha de agendada </label>
-            <div class="col-md-8">
-                <InputDate class="form-control" @bind-Value="@Servicio.FechaAgendada" />
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Cliente</label>
+                <div class="col-md-9">
+                    <InputSelect class="form-control form-control-sm" @bind-Value="@Servicio.IdCliente">
+                        <option value="">-- Seleccione un cliente --</option>
+                        @foreach (var cliente in Clientes)
+                        {
+                            <option value="@cliente.Id">@cliente.Nombre</option>
+                        }
+                    </InputSelect>
+                </div>
             </div>
-        </div>
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3"> Fecha de inicio </label>
-            <div class="col-md-8">
-                <InputDate class="form-control" @bind-Value="@Servicio.FechaInicio" />
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Carro</label>
+                <div class="col-md-9">
+                    <InputSelect class="form-control form-control-sm" @bind-Value="@Servicio.IdCarro">
+                        <option value="">-- Seleccione un carro --</option>
+                        @foreach (var carro in Carros)
+                        {
+                            <option value="@carro.Id">@carro.Marca - @carro.Modelo/@carro.Año</option>
+                        }
+                    </InputSelect>
+                </div>
             </div>
-        </div>
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3"> Fecha de Conclusión </label>
-            <div class="col-md-8">
-                <InputDate class="form-control" @bind-Value="@Servicio.FechaConclusion" />
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Categoría del servicio</label>
+                <div class="col-md-9">
+                    <InputSelect class="form-select form-select-sm" @bind-Value="@Servicio.Tipo">
+                        <option value="@ServicioEnum.Correctivo">Correctivo</option>
+                        <option value="@ServicioEnum.Preventivo">Preventivo</option>
+                        <option value="@ServicioEnum.Reparacion">Reparación</option>
+                    </InputSelect>
+                </div>
             </div>
-        </div>
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3"> Próximo servicio</label>
-            <div class="col-md-8">
-                <InputDate class="form-control" @bind-Value="@Servicio.ProximoServicio" />
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Estatus</label>
+                <div class="col-md-9">
+                    <InputSelect class="form-select form-select-sm" @bind-Value="@Servicio.Estatus">
+                        <option value="@EstatusEnum.Espera">Espera</option>
+                        <option value="@EstatusEnum.Terminado">Terminado</option>
+                        <option value="@EstatusEnum.Servicio">Servicio</option>
+                    </InputSelect>
+                </div>
             </div>
-        </div>
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3"> Fecha de entrega </label>
-            <div class="col-md-8">
-                <InputDate class="form-control" @bind-Value="@Servicio.FechaEntrega" />
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Fecha agendada</label>
+                <div class="col-md-9">
+                    <InputDate class="form-control form-control-sm" @bind-Value="@Servicio.FechaAgendada" />
+                </div>
             </div>
-        </div>
-        <div class="row mb-3">
-            <label class="col-form-label col-md-3">Precio del servicio realizado</label>
-            <div class="col-md-8">
-                <InputNumber class="form-control" @bind-Value="Servicio.PrecioServicio" />
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Fecha de inicio</label>
+                <div class="col-md-9">
+                    <InputDate class="form-control form-control-sm" @bind-Value="@Servicio.FechaInicio" />
+                </div>
             </div>
-        </div>
-        @if (Servicio.ServicioProductos?.Any() == true)
-        {
-            <h4>Productos agregados</h4>
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>Producto</th>
-                        <th>Cantidad</th>
-                        <th>Precio</th>
-                        <th>Total</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var sp in Servicio.ServicioProductos)
-                    {
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Fecha de conclusión</label>
+                <div class="col-md-9">
+                    <InputDate class="form-control form-control-sm" @bind-Value="@Servicio.FechaConclusion" />
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Próximo servicio</label>
+                <div class="col-md-9">
+                    <InputDate class="form-control form-control-sm" @bind-Value="@Servicio.ProximoServicio" />
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Fecha de entrega</label>
+                <div class="col-md-9">
+                    <InputDate class="form-control form-control-sm" @bind-Value="@Servicio.FechaEntrega" />
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Precio del servicio</label>
+                <div class="col-md-9">
+                    <InputNumber class="form-control form-control-sm" @bind-Value="@Servicio.PrecioServicio" />
+                </div>
+            </div>
+
+            @if (Servicio.ServicioProductos?.Any() == true)
+            {
+                <h5 class="mt-4">Productos agregados</h5>
+                <table class="table table-bordered table-sm">
+                    <thead>
                         <tr>
-                            <td>@sp.Producto?.Nombre</td>
-                            <td>
-                                @if (sp == ProductoParaEditar)
-                                {
-                                    <InputNumber class="form-control" @bind-Value="CantidadEditar" style="width:80px;" />
-                                }
-                                else
-                                {
-                                    @sp.Cantidad
-                                }
-                            </td>
-                            <td>$@sp.Producto?.Precio</td>
-                            <td>$@(sp.Cantidad * sp.Producto?.Precio)</td>
-                            <td>
-                                <button type="button" class="btn btn-danger btn-sm me-1" @onclick="() => EliminarProducto(sp.ProductoId.Value)">Eliminar</button>
-
-                                @if (sp == ProductoParaEditar)
-                                {
-                                    <button type="button" class="btn btn-success btn-sm" @onclick="() => ConfirmarActualizarCantidad(sp)">Guardar</button>
-                                    <button type="button" class="btn btn-secondary btn-sm ms-1" @onclick="CancelarEditarCantidad">Cancelar</button>
-                                }
-                                else
-                                {
-                                    <button type="button" class="btn btn-outline-info btn-sm" @onclick="() => EditarCantidad(sp)">Actualizar</button>
-                                }
-                            </td>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio</th>
+                            <th>Total</th>
+                            <th>Acciones</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
-        }
-        <button type="submit" class="btn btn-primary">Guardar</button>
-        <button type="button" class="btn btn-secondary ms-2" @onclick="Cancelar">Cancelar</button>
+                    </thead>
+                    <tbody>
+                        @foreach (var sp in Servicio.ServicioProductos)
+                        {
+                            <tr>
+                                <td>@sp.Producto?.Nombre</td>
+                                <td>
+                                    @if (sp == ProductoParaEditar)
+                                    {
+                                        <InputNumber class="form-control form-control-sm" @bind-Value="CantidadEditar" style="width:80px;" />
+                                    }
+                                    else
+                                    {
+                                        @sp.Cantidad
+                                    }
+                                </td>
+                                <td>$@sp.Producto?.Precio</td>
+                                <td>$@(sp.Cantidad * sp.Producto?.Precio)</td>
+                                <td>
+                                    <button type="button" class="btn btn-outline-danger btn-sm shadow-sm px-3 py-1 rounded-3 me-1"
+                                            @onclick="() => EliminarProducto(sp.ProductoId.Value)">
+                                        <i class="bi bi-trash me-1"></i>Eliminar
+                                    </button>
+
+                                    @if (sp == ProductoParaEditar)
+                                    {
+                                        <button type="button" class="btn btn-outline-success btn-sm shadow-sm px-3 py-1 rounded-3"
+                                                @onclick="() => ConfirmarActualizarCantidad(sp)">
+                                            <i class="bi bi-check2 me-1"></i>Guardar
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm shadow-sm px-3 py-1 rounded-3 ms-1"
+                                                @onclick="CancelarEditarCantidad">
+                                            <i class="bi bi-x me-1"></i>Cancelar
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" class="btn btn-outline-info btn-sm shadow-sm px-3 py-1 rounded-3"
+                                                @onclick="() => EditarCantidad(sp)">
+                                            <i class="bi bi-pencil-square me-1"></i>Actualizar
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+        <div class="d-flex gap-3 mt-3 justify-content-start">
+
+            <!-- Botón Guardar -->
+            <button type="submit" class="btn btn-success shadow-sm px-4 py-2 rounded-3">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Guardar
+            </button>
+
+            <!-- Botón Cancelar -->
+            <button type="button" class="btn btn-outline-secondary shadow-sm px-4 py-2 rounded-3"
+                    @onclick="Cancelar">
+                <i class="bi bi-x-circle me-2"></i>
+                Cancelar
+            </button>
+
+        </div>
     </EditForm>
 }

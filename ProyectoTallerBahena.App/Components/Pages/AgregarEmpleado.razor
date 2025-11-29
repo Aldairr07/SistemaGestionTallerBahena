@@ -3,47 +3,65 @@
 @inject ErrorService ErrorService
 @page "/agregarempleado"
 
-<h3>Agregar Empleado</h3>
+<h3 class="fw-bold mb-4 p-3 shadow-sm rounded-start text-center"
+    style="color:#c02828; /* vino oscuro */
+           background-color:#f8f9fa;
+           border-left: 5px solid #c02828;
+           box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    EMPLEADO
+</h3>
 
 @if(!this.IsSaved)
 {
     <EditForm method="post" Model="Empleado" OnValidSubmit="OnSubmit">
         <DataAnnotationsValidator />
         <ValidationSummary />
-        <div class="row mb-3">
-            <label for="name" class="col-form-label col-md-3"> Nombre </label>
-            <div class="col-md-8">
-                <InputText id="Nombre" class="form-control col-md-8"
-                           @bind-Value="@Empleado.Nombre" placeholder="Introduce El Nombre" oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"></InputText>
-                <ValidationMessage For="@(() => Empleado.Nombre)" />
+        <div class="card shadow-sm rounded p-4 mb-4">
+            <h5 class="card-title mb-4">Datos del Empleado</h5>
 
-            </div>
-        </div>
-        <div class="row mb-3">
-            <label for="fechanacimiento" class="col-form-label col-md-3"> Fecha de nacimiento </label>
-            <div class="col-md-8">
-                <InputDate id="fechanacimiento" class="form-control col-md-8" @bind-Value="@Empleado.FechaNacimiento" placeholder="Introduce la fecha de nacimiento">
-                </InputDate>
-            </div>
-        </div>
-        <div class="row mb-3">
-            <InputRadioGroup Name="genderRadioGroup" @bind-Value="@Empleado.Sexo">
-                <label class="col-form-label col-md-3">Género</label>
-                <div class="col-md-3">
-                    @foreach (var gender in (GeneroEnum[])Enum.GetValues(typeof(GeneroEnum)))
-                    {
-                        <InputRadio Name="genderRadioGroup" Value="gender" class="form-check-input" />
-                        <label class="form-check-label">@gender</label>
-                        <br />
-                    }
+            <div class="mb-3 row align-items-center">
+                <label for="Nombre" class="col-md-3 col-form-label fw-semibold">Nombre</label>
+                <div class="col-md-9">
+                    <InputText id="Nombre" class="form-control form-control-sm"
+                               @bind-Value="@Empleado.Nombre"
+                               placeholder="Introduce el Nombre"
+                               oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')" />
+                    <ValidationMessage For="@(() => Empleado.Nombre)" />
                 </div>
-            </InputRadioGroup>
-            <ValidationMessage For="@(() => Empleado.Sexo)" />
+            </div>
 
+            <div class="mb-3 row align-items-center">
+                <label for="fechanacimiento" class="col-md-3 col-form-label fw-semibold">Fecha de nacimiento</label>
+                <div class="col-md-9">
+                    <InputDate id="fechanacimiento" class="form-control form-control-sm"
+                               @bind-Value="@Empleado.FechaNacimiento" />
+                    <ValidationMessage For="@(() => Empleado.FechaNacimiento)" />
+                </div>
+            </div>
+
+            <div class="mb-3 row align-items-center">
+                <label class="col-md-3 col-form-label fw-semibold">Género</label>
+                <div class="col-md-9">
+                    <InputRadioGroup Name="genderRadioGroup" @bind-Value="@Empleado.Sexo" class="d-flex gap-3">
+                        @foreach (var gender in (GeneroEnum[])Enum.GetValues(typeof(GeneroEnum)))
+                        {
+                            <div class="form-check form-check-inline">
+                                <InputRadio Name="genderRadioGroup" Value="gender" class="form-check-input" />
+                                <label class="form-check-label">@gender</label>
+                            </div>
+                        }
+                    </InputRadioGroup>
+                    <ValidationMessage For="@(() => Empleado.Sexo)" />
+                </div>
+            </div>
         </div>
 
-        <div>
-            <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
+
+        <div class="d-flex justify-content-start mt-3">
+            <button type="submit" class="btn btn-primary shadow-sm px-4 py-2 rounded-3">
+                <i class="bi bi-save-fill me-2"></i>
+                Guardar Información
+            </button>
         </div>
 
 

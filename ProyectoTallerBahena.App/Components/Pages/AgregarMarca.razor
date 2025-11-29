@@ -2,25 +2,38 @@
 @inject ErrorService ErrorService
 @page "/agregarmarca"
 
-<h3>Agregar Marca</h3>
-
-@if(!this.IsSaved)
+<h3 class="fw-bold mb-4 p-3 shadow-sm rounded-start text-center"
+    style="color:#c02828; /* vino oscuro */
+           background-color:#f8f9fa;
+           border-left: 5px solid #c02828;
+           box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+     MARCA
+</h3>
+@if (!this.IsSaved)
 {
     <EditForm method="post" Model="Marca" OnValidSubmit="OnSubmit">
         <DataAnnotationsValidator />
         <ValidationSummary />
+        <div class="card shadow-sm rounded p-4 mb-4">
+            <h5 class="card-title mb-4">Datos de la Marca</h5>
 
-        <div class="row mb-3">
-            <label for="name" class="col-form-label col-md-3"> Nombre </label>
-            <div class="col-md-8">
-                <InputText id="Nombre" class="form-control col-md-8"
-                           @bind-Value="@Marca.Nombre" placeholder="Introduce El Nombre" oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"></InputText>
-                <ValidationMessage For="@(() => Marca.Nombre)" />
-
+            <div class="mb-3 row align-items-center">
+                <label for="Nombre" class="col-md-3 col-form-label fw-semibold">Nombre</label>
+                <div class="col-md-9">
+                    <InputText id="Nombre" class="form-control form-control-sm"
+                               @bind-Value="@Marca.Nombre"
+                               placeholder="Introduce el Nombre"
+                               oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')" />
+                    <ValidationMessage For="@(() => Marca.Nombre)" />
+                </div>
             </div>
         </div>
-        <div>
-            <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
+
+        <div class="d-flex justify-content-start mt-3">
+            <button type="submit" class="btn btn-primary shadow-sm px-4 py-2 rounded-3">
+                <i class="bi bi-save-fill me-2"></i>
+                Guardar Información
+            </button>
         </div>
 
     

@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
+using Microsoft.Maui.ApplicationModel.Communication;
 using ProyectoTallerBahena.App.Contracts.Services;
 using ProyectoTallerBahena.App.Services;
 using ProyectoTallerBahena.Shared.Domain;
@@ -28,6 +30,9 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
         [Inject]
         public IJSRuntime JS {  get; set; }
         protected Cliente Cliente { get; set; }
+        private IBrowserFile PdfFile;
+        private string PdfNombre;
+
         protected override async Task OnInitializedAsync()
         {
             Cliente = await ClienteService.ObtenerClientePorIdAsync(Id);
@@ -80,6 +85,111 @@ namespace ProyectoTallerBahena.App.Components.Pages.DatosBusqueda
         protected void Agregarservicio()
         {
             Navigation.NavigateTo($"/agregarservicios/{Cliente.Id}");
+        }
+        protected async Task EnviarPdfAlCorreo(string correo)
+        {
+            try
+            {
+                // 1. Generar PDF igual que tu botón "Generar PDF"
+                var pdfBytes = PdfService.GenerarPdfCliente(Cliente);
+
+                // 2. Guardarlo en el dispositivo
+                string folder = FileSystem.AppDataDirectory;
+                string filePath = Path.Combine(folder, $"Cliente_{Cliente.Nombre}.pdf");
+                await File.WriteAllBytesAsync(filePath, pdfBytes);
+
+                // 3. Crear correo
+                var email = new EmailMessage
+                {
+                    Subject = $"Historial completo del Cliente: {Cliente.Nombre}",
+                    Body = "Adjunto encontrará el PDF con los detalles de su Historial completo.",
+                    To = new List<string> { correo }
+                };
+
+                email.Attachments.Add(new EmailAttachment(filePath));
+
+                // 4. Abrir app de correo (Gmail/Outlook)
+                await Email.ComposeAsync(email);
+            }
+            catch (Exception ex)
+            {
+                await JS.InvokeVoidAsync("Swal.fire", new
+                {
+                    title = "Error al enviar",
+                    text = ex.Message,
+                    icon = "error"
+                });
+            }
+        }
+        private async Task OnFileSelected(InputFileChangeEventArgs e)
+        {
+            PdfFile = e.File;
+            PdfNombre = PdfFile.Name;
+
+            if (PdfFile.Size > 5 * 1024 * 1024)
+            {
+                await JS.InvokeVoidAsync("Swal.fire", new
+                {
+                    title = "Archivo demasiado grande",
+                    text = "El PDF no puede superar los 5 MB.",
+                    icon = "error"
+                });
+
+                PdfFile = null;
+                PdfNombre = null;
+            }
+        }
+        private async Task<byte[]> ConvertirPdfSubidoABytes()
+        {
+            if (PdfFile == null)
+                return null;
+
+            using var stream = PdfFile.OpenReadStream(10 * 1024 * 1024); // 10 MB máximo
+            using var ms = new MemoryStream();
+            await stream.CopyToAsync(ms);
+            return ms.ToArray();
+        }
+        protected async Task EnviarPdfSubido(string correo)
+        {
+            if (PdfFile == null)
+            {
+                await JS.InvokeVoidAsync("Swal.fire", new
+                {
+                    title = "Error",
+                    text = "Debes seleccionar un PDF primero.",
+                    icon = "error"
+                });
+                return;
+            }
+
+            try
+            {
+                var pdfBytes = await ConvertirPdfSubidoABytes();
+
+                string folder = FileSystem.AppDataDirectory;
+                string filePath = Path.Combine(folder, PdfNombre);
+                await File.WriteAllBytesAsync(filePath, pdfBytes);
+
+                var email = new EmailMessage
+                {
+                    Subject = "Documento solicitado",
+                    Body = "Adjunto encontrarás el PDF que seleccionaste.",
+                    To = new List<string> { correo }
+                };
+
+                email.Attachments.Add(new EmailAttachment(filePath));
+
+                await Email.ComposeAsync(email);
+            }
+            catch (Exception ex)
+            {
+                await JS.InvokeVoidAsync("Swal.fire", new
+                {
+                    title = "Error",
+                    text = ex.Message,
+                    icon = "error"
+                });
+            }
         }
 
     }

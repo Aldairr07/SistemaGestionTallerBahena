@@ -1,7 +1,13 @@
 ﻿@using ProyectoTallerBahena.App.Services
 @inject ErrorService ErrorService
 @page "/agregarcliente"
-<h3>Agregar Cliente</h3>
+<h3 class="fw-bold mb-4 p-3 shadow-sm rounded-start text-center"
+    style="color:#c02828; /* vino oscuro */
+           background-color:#f8f9fa;
+           border-left: 5px solid #c02828;
+           box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    CLIENTE
+</h3>
 
 @if (!this.IsSaved)
 {
@@ -9,56 +15,65 @@
         <DataAnnotationsValidator />
         <ValidationSummary />
 
-        <div class="row mb-3">
-            <label for="Nombre" class="col-form-label col-md-3"> Nombre </label>
-            <div class="col-md-8">
-                <InputText id="Nombre" class="form-control"
-                           @bind-Value="Cliente.Nombre"
-                           placeholder="Introduce el Nombre"
-                           oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')" />            
-                           <ValidationMessage For="@(() => Cliente.Nombre)" />
+        <div class="card shadow-sm rounded p-4 mb-4">
+            <h5 class="card-title mb-4">Datos del Cliente</h5>
+
+            <div class="mb-3 row align-items-center">
+                <label for="Nombre" class="col-md-3 col-form-label fw-semibold">Nombre</label>
+                <div class="col-md-9">
+                    <InputText id="Nombre" class="form-control form-control-sm"
+                               @bind-Value="Cliente.Nombre"
+                               placeholder="Introduce el Nombre"
+                               oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')" />
+                    <ValidationMessage For="@(() => Cliente.Nombre)" />
+                </div>
+            </div>
+
+            <div class="mb-3 row align-items-center">
+                <label for="Telefono" class="col-md-3 col-form-label fw-semibold">Teléfono</label>
+                <div class="col-md-9">
+                    <InputText id="Telefono" class="form-control form-control-sm"
+                               @bind-Value="@Cliente.Telefono"
+                               placeholder="Introduce el número de teléfono"
+                               oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+                    <ValidationMessage For="@(() => Cliente.Telefono)" />
+                </div>
+            </div>
+
+            <div class="mb-3 row align-items-center">
+                <label for="Email" class="col-md-3 col-form-label fw-semibold">Correo electrónico</label>
+                <div class="col-md-9">
+                    <InputText id="Email" class="form-control form-control-sm"
+                               @bind-Value="@Cliente.Email"
+                               placeholder="Introduce el correo electrónico" />
+                    <ValidationMessage For="@(() => Cliente.Email)" />
+                </div>
+            </div>
+
+            <div class="mb-3 row align-items-center">
+                <label for="RFC" class="col-md-3 col-form-label fw-semibold">RFC</label>
+                <div class="col-md-9">
+                    <InputText id="RFC" class="form-control form-control-sm"
+                               @bind-Value="@Cliente.RFC"
+                               placeholder="Introduce el RFC" />
+                </div>
+            </div>
+
+            <div class="mb-3 row align-items-center">
+                <label for="FechaNacimiento" class="col-md-3 col-form-label fw-semibold">Fecha de nacimiento</label>
+                <div class="col-md-9">
+                    <InputDate id="FechaNacimiento" class="form-control form-control-sm"
+                               @bind-Value="@Cliente.FechaNacimiento" />
+                </div>
             </div>
         </div>
 
-        <div class="row mb-3">
-            <label for="Telefono" class="col-form-label col-md-3"> Teléfono </label>
-            <div class="col-md-8">
-                <InputText id="Telefono" class="form-control"
-                           @bind-Value="@Cliente.Telefono"
-                           placeholder="Introduce el número de teléfono"
-                           oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
-                <ValidationMessage For="@(() => Cliente.Telefono)" />
-            </div>
-        </div>
 
-        <div class="row mb-3">
-            <label for="Email" class="col-form-label col-md-3"> Correo electrónico </label>
-            <div class="col-md-8">
-                <InputText id="Email" class="form-control"
-                           @bind-Value="@Cliente.Email"
-                           placeholder="Introduce el correo electrónico" />
-            </div>
-        </div>
-
-        <div class="row mb-3">
-            <label for="RFC" class="col-form-label col-md-3"> RFC </label>
-            <div class="col-md-8">
-                <InputText id="RFC" class="form-control"
-                           @bind-Value="@Cliente.RFC"
-                           placeholder="Introduce el RFC" />
-            </div>
-        </div>
-
-        <div class="row mb-3">
-            <label for="FechaNacimiento" class="col-form-label col-md-3"> Fecha de nacimiento </label>
-            <div class="col-md-8">
-                <InputDate id="FechaNacimiento" class="form-control"
-                           @bind-Value="@Cliente.FechaNacimiento" />
-            </div>
-        </div>
-
-        <div>
-            <button type="submit" class="btn btn-outline-primary"> Guardar Información </button>
+        <div class="d-flex justify-content-start mt-3">
+            <button type="submit" class="btn btn-primary shadow-sm px-4 py-2 rounded-3">
+                <i class="bi bi-save-fill me-2"></i>
+                Guardar Información
+            </button>
         </div>
     </EditForm>
 }
