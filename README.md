@@ -89,18 +89,13 @@ La base de datos SQLite (`taller.db`) se crea automáticamente la primera vez qu
 
 ## Capturas
 
-<!-- Agrega tus capturas en la carpeta docs/capturas y ajusta los nombres de archivo -->
 | Inicio | Panel de control |
 |---|---|
-| ![Inicio](<img width="1916" height="976" alt="image" src="https://github.com/user-attachments/assets/432d6492-7e0d-418e-877d-92ab65d07826" />
-) | ![Panel de control](<img width="1917" height="955" alt="image" src="https://github.com/user-attachments/assets/beec89c0-379f-4b66-a55e-f9836a220e6d" />
-) |
+| ![Inicio](https://github.com/user-attachments/assets/432d6492-7e0d-418e-877d-92ab65d07826) | ![Panel de control](https://github.com/user-attachments/assets/beec89c0-379f-4b66-a55e-f9836a220e6d) |
 
 | Detalle de cliente | Registro de servicio |
 |---|---|
-| ![Detalle de cliente](<img width="1890" height="966" alt="image" src="https://github.com/user-attachments/assets/d15679f9-b231-49fc-bc35-0b11d3c784b8" />
-) | ![Servicio](<img width="1872" height="865" alt="image" src="https://github.com/user-attachments/assets/cd3ffc18-2db7-447c-9bc1-9f365e0676ef" />
-) |
+| ![Detalle de cliente](https://github.com/user-attachments/assets/d15679f9-b231-49fc-bc35-0b11d3c784b8) | ![Registro de servicio](https://github.com/user-attachments/assets/cd3ffc18-2db7-447c-9bc1-9f365e0676ef) |
 
 ## Autores
 
